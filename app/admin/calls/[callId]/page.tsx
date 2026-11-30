@@ -1224,7 +1224,7 @@ export default function CallDetail() {
               {g.ended.read}
             </p>
           )}
-          {g.opener && <OpenerCard o={g.opener} seek={seek} />}
+          {g.opener && <OpenerCard o={g.opener} seek={seek} compliance={g.compliance} />}
           {!!call.live_notes?.length && (
             <>
               <h2>Notes from listening in</h2>

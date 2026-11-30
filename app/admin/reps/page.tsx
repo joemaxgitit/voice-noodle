@@ -12,6 +12,7 @@ import { useMode } from "@/lib/superMode";
 import "../calls/calls.css";
 import "../training/training.css";
 import "./reps.css";
+import { openerDisclaimers } from "@/lib/gradeOpener";
 
 type Person = { id: string; full_name: string | null; role: string; team: string | null; active: boolean };
 type CallLite = {
@@ -39,8 +40,7 @@ type OpenerLite = {
   outcome_manual: string | null;
   secs: { status?: string }[] | null;
   ap: number | null;
-  cs: number | null;
-  ct: number | null;
+  comp: { item: string; status: string }[] | null;
 };
 const clock = (secs: number) => `${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, "0")}`;
 const avg1 = (xs: number[]) => (xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : null);
@@ -125,7 +125,7 @@ export default function Reps() {
     if (openerIds.length) {
       const oc = await supabase
         .from("calls")
-        .select("rep_id, created_at, call_date, outcome, outcome_manual, secs:grade->sections, ap:grade->opener->script_pct, cs:grade->opener->compliance_said, ct:grade->opener->compliance_total")
+        .select("rep_id, created_at, call_date, outcome, outcome_manual, secs:grade->sections, ap:grade->opener->script_pct, comp:grade->compliance")
         .in("script_id", openerIds)
         .eq("status", "graded")
         .neq("source", "roleplay")
@@ -232,8 +232,9 @@ export default function Reps() {
           if (!reached.length) return null;
           return (100 * reached.reduce((n, x) => n + (x.status === "hit" ? 1 : x.status === "partial" ? 0.5 : 0), 0)) / reached.length;
         };
-        const said = op.reduce((n, c) => n + (Number(c.cs) || 0), 0);
-        const of = op.reduce((n, c) => n + (Number(c.ct) || 0), 0);
+        // Disclaimers = the consent questions at the end; calls that never got there don't count.
+        const said = op.reduce((n, c) => n + openerDisclaimers(c.comp).said, 0);
+        const of = op.reduce((n, c) => n + openerDisclaimers(c.comp).total, 0);
         const res = (c: OpenerLite) => c.outcome_manual ?? c.outcome;
         const opener = {
           n: op.length,
@@ -345,7 +346,7 @@ export default function Reps() {
               {head("name", "Rep")}
               {head("oScript", "Script", "num", "How much of the opener script the rep covered, by section, on graded calls in the last 30 days. Sections the call never reached are left out.")}
               {head("oApp", <>Application<br />verification</>, "num rx-wrap", "Application questions asked plus the read-backs (second phone, email spelled back, date of birth, last 4 of SSN), last 30 days.")}
-              {head("oDisc", "Disclaimers", "num", "Disclaimers said out of those the call reached (soft pull, permission to submit, 3rd-party contact, texts, FS on our team), last 30 days.")}
+              {head("oDisc", "Disclaimers", "num", "The consent questions at the end of the application (permission to submit, contact permission, texts): said out of those the call reached, last 30 days. Calls that ended before them don't count.")}
               {head("oSub", <>Submitted<br />(sale)</>, "num rx-wrap", "Calls marked Sale (application submitted) in the last 30 days, including ones later approved.")}
               {head("oLoan", <>Loan<br />approved</>, "num rx-wrap", "Calls marked Loan approved in the last 30 days. Set it on the call page once the loan comes back approved.")}
             </tr>

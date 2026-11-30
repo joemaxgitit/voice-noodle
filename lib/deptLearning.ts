@@ -1,5 +1,6 @@
 import type { Grade, SectionResult } from "@/lib/calls";
 import { clientKey } from "@/lib/journey";
+import { isOpenerConsent } from "@/lib/gradeOpener";
 
 /*
   Self-tuning for Service and Openers (Sales has its own: lib/insights.ts).
@@ -105,7 +106,8 @@ function featuresOf(dept: LearnDept, c: LearnCall): Map<string, { group: string;
   };
   if (typeof c.score === "number") put("Overall", dept === "openers" ? "Application verification %" : "Script score", c.score / 100);
   for (const s of g.sections ?? []) put("Script sections", s.section, secPts(s.status));
-  for (const x of g.compliance ?? []) if (x.status !== "not_reached") put("Disclaimers", x.item, x.status === "yes" ? 1 : 0);
+  // Openers: the consent questions are the disclaimers; the soft pull and FS line are other required lines.
+  for (const x of g.compliance ?? []) if (x.status !== "not_reached") put(dept === "openers" && !isOpenerConsent(x.item) ? "Required lines" : "Disclaimers", x.item, x.status === "yes" ? 1 : 0);
   put("Overall", "Flags raised", (g.flags ?? []).length ? 1 : 0);
   const o = g.opener;
   if (dept === "openers" && o) {

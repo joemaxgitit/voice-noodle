@@ -53,6 +53,23 @@ export const OPENER_COMPLIANCE = [
   "The Financial Specialist is part of our team at LionSide",
 ];
 
+/**
+ * The disclaimers, as the opener manager counts them: the consent questions at
+ * the end of the application (permission to submit, contact permission,
+ * texts -- the Spanish script asks contact and texts in one). The soft pull
+ * and "the FS is part of our team" are still graded as required lines, but
+ * aren't disclaimers.
+ */
+export const isOpenerConsent = (item: string) => /^permission/i.test(item.trim());
+/** Consents said of those the call reached, from a grade's compliance rows (works on every grade, old or new). */
+export function openerDisclaimers(compliance: { item: string; status: string }[] | null | undefined): { said: number; total: number } {
+  const rows = compliance ?? [];
+  // By name; if the grader reworded the names, by position in OPENER_COMPLIANCE (rows 2-4).
+  const consents = rows.some((c) => isOpenerConsent(c.item)) ? rows.filter((c) => isOpenerConsent(c.item)) : rows.length === OPENER_COMPLIANCE.length ? rows.slice(1, 4) : [];
+  const reached = consents.filter((c) => c.status !== "not_reached");
+  return { said: reached.filter((c) => c.status === "yes").length, total: reached.length };
+}
+
 export type OpenerRebuttal = {
   at: number | null;
   /** What the client said, in a few words. */
@@ -315,8 +332,9 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     let_go_early: { early: !!lg.early, note: s(lg.note), time: t(lg.time) },
     control: s(raw.control),
     script_pct: of ? Math.round((100 * pts) / of) : null,
-    compliance_said: reachedC.filter((c) => c.status === "yes").length,
-    compliance_total: reachedC.length,
+    // Disclaimers = the consent questions only (openerDisclaimers).
+    compliance_said: reachedC.filter((c) => isOpenerConsent(c.item) && c.status === "yes").length,
+    compliance_total: reachedC.filter((c) => isOpenerConsent(c.item)).length,
     rebuttals_good: rebuttals.filter((r) => r.used_approved === "yes" && r.tie_down === "yes" && r.asked_concerns !== "no").length,
   };
 

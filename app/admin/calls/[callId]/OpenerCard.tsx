@@ -1,13 +1,16 @@
 "use client";
 
 import type { OpenerParts } from "@/lib/gradeOpener";
+import { openerDisclaimers } from "@/lib/gradeOpener";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const pct = (n: number, of: number) => (of ? Math.round((100 * n) / of) : null);
 const band = (n: number | null) => (n == null ? "" : n >= 85 ? "good" : n >= 65 ? "fair" : "poor");
 
 /** An opener call's grade: the application questions, read-backs, compliance count and rebuttals. */
-export default function OpenerCard({ o, seek }: { o: OpenerParts; seek: (t: number) => void }) {
+export default function OpenerCard({ o, seek, compliance }: { o: OpenerParts; seek: (t: number) => void; compliance?: { item: string; status: string }[] }) {
+  // Disclaimers = the consent questions at the end (counted from the rows, so older grades read the same way).
+  const disc = compliance ? openerDisclaimers(compliance) : { said: o.compliance_said, total: o.compliance_total };
   const At = ({ t }: { t: number | null }) =>
     t == null ? null : (
       <button className="time-link" onClick={() => seek(t)}>
@@ -16,16 +19,18 @@ export default function OpenerCard({ o, seek }: { o: OpenerParts; seek: (t: numb
     );
   const missedQ = o.questions.filter((q) => q.asked === "no" || q.asked === "partly");
   const reachedR = o.readbacks.filter((r) => r.done !== "not_reached");
-  const comp = pct(o.compliance_said, o.compliance_total);
+  const comp = pct(disc.said, disc.total);
   return (
     <>
       <h2>Opener call</h2>
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
         {o.script_pct != null && <span className={`pill ${band(o.script_pct)}`}>Script {o.script_pct}%</span>}
-        {o.compliance_total > 0 && (
-          <span className={`pill ${o.compliance_said === o.compliance_total ? "good" : "poor"}`}>
-            Compliance {o.compliance_said}/{o.compliance_total}
+        {disc.total > 0 ? (
+          <span className={`pill ${disc.said === disc.total ? "good" : "poor"}`}>
+            Disclaimers {disc.said}/{disc.total}
           </span>
+        ) : (
+          <span className="pill">Disclaimers not reached</span>
         )}
         {o.rebuttals.length > 0 && (
           <span className={`pill ${band(pct(o.rebuttals_good, o.rebuttals.length))}`}>

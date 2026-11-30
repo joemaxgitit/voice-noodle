@@ -1,4 +1,5 @@
 import { ROADMAP, scoreOf, slpScoreOf, OUTCOME_LABEL, ENDED_LABEL, type Ended, type Grade, type Outcome } from "@/lib/calls";
+import { openerDisclaimers } from "@/lib/gradeOpener";
 
 /*
   The answer key: calls a manager has graded by hand, once. Every new grader
@@ -152,8 +153,10 @@ export function compare(key: BenchKey, g: Grade, coachMatch: number | null): Ben
     add("app_pct", String(key.app_pct), v === null ? "" : String(v), v === null ? 0 : near(key.app_pct, v, 8, 15));
   }
   if (key.disclaimers) {
-    const tot = o?.compliance_total ?? 0;
-    const r = tot ? (o?.compliance_said ?? 0) / tot : null;
+    // The consent questions only, counted from the rows (older grades included).
+    const disc = openerDisclaimers(g.compliance);
+    const tot = disc.total;
+    const r = tot ? disc.said / tot : null;
     const gv = r === null ? "" : r >= 0.999 ? "all" : r >= 0.5 ? "some" : "few";
     const order = ["few", "some", "all"];
     const d = gv ? Math.abs(order.indexOf(gv) - order.indexOf(key.disclaimers)) : 9;
