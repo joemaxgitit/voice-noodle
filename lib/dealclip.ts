@@ -19,6 +19,8 @@ const isoOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.
 export const DAYS_OFF = new Set<string>([
   "2026-11-26", // Thanksgiving
   "2026-11-27", // the day after
+  "2026-12-24", // Christmas Eve
+  "2026-12-25", // Christmas Day
 ]);
 const isWork = (d: Date) => d.getDay() !== 0 && d.getDay() !== 6 && !DAYS_OFF.has(isoOf(d));
 
