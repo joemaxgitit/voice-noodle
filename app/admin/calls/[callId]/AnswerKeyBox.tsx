@@ -28,7 +28,7 @@ export default function AnswerKeyBox({
   dept?: "sales" | "service" | "openers";
 }) {
   const mode = useMode();
-  const allowed = dept === "sales" ? mode.superAdmin : true;
+  const allowed = dept === "sales" ? !!mode.answerKey : true;
   const [k, setK] = useState<BenchKey>({});
   const [saved, setSaved] = useState<BenchKey | null>(null);
   const [open, setOpen] = useState(false);

@@ -78,7 +78,7 @@ export default function Insights() {
 function SalesInsights() {
   const supabase = createClient();
   // Which tab is open: kept in the address (?tab=) so links and the back button land on it.
-  const { superAdmin } = useMode();
+  const { answerKey } = useMode();
   const [tab, setTab] = useState<InsightTab>("working");
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("tab") as InsightTab | null;
@@ -683,7 +683,7 @@ function SalesInsights() {
           <span className="muted" style={{ fontSize: 13 }}>{fixes.length - fixN} older</span>
         </div>
       )}
-          {superAdmin && <AnswerKey />}
+          {answerKey && <AnswerKey />}
         </>
       )}
     </main>

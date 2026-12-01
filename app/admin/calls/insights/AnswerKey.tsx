@@ -96,7 +96,7 @@ export default function AnswerKey() {
       .then(({ data }) => setResults((data || []) as Result[]));
   }, [supabase, open, runs]);
 
-  if (mode.loaded && !mode.superAdmin) {
+  if (mode.loaded && !mode.answerKey) {
     return (
       <div>
         <h2>Answer key</h2>
