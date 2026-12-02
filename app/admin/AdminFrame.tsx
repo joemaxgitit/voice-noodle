@@ -10,6 +10,7 @@ import { setDeptView, useDeptView, type DeptView } from "@/lib/deptView";
 import { deptOfTeam } from "@/lib/training";
 import { setLang, useLang } from "@/lib/lang";
 import { setViewAs } from "@/lib/viewAs";
+import { contestFor, contestOn } from "@/lib/contest";
 import "./admin-frame.css";
 
 /*
@@ -18,7 +19,7 @@ import "./admin-frame.css";
   unchanged and keeps its own data, buttons and behaviour.
 */
 
-type Item = { href: string; label: string; icon: keyof typeof ICONS; match: (p: string) => boolean; salesOnly?: boolean; extra?: boolean; superAdminOnly?: boolean };
+type Item = { href: string; label: string; icon: keyof typeof ICONS; match: (p: string) => boolean; salesOnly?: boolean; extra?: boolean; superAdminOnly?: boolean; contest?: boolean };
 
 const GROUPS: { title: string; items: Item[] }[] = [
   {
@@ -29,6 +30,8 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: "Team",
     items: [
       { href: "/admin/reps", label: "Reps", icon: "people", match: (p) => p.startsWith("/admin/reps") },
+      // Pat's December contest: Max and Pat only, gone after Dec 16 (lib/contest.ts).
+      { href: "/admin/contest", label: "December contest", icon: "chart", match: (p) => p.startsWith("/admin/contest"), contest: true },
       { href: "/admin/rotation", label: "Rotation", icon: "rotate", match: (p) => p.startsWith("/admin/rotation"), salesOnly: true, extra: true },
       { href: "/admin/dealclip", label: "Deal Clip", icon: "chart", match: (p) => p.startsWith("/admin/dealclip"), salesOnly: true, extra: true, superAdminOnly: true },
       { href: "/admin/coaching", label: "Coaching trends", icon: "chart", match: (p) => p.startsWith("/admin/coaching"), extra: true, superAdminOnly: true },
@@ -238,7 +241,7 @@ export default function AdminFrame({ children }: { children: ReactNode }) {
   // Who's signed in: service managers don't have rotation or the Deal Clip.
   const view = useDeptView();
   const lang = useLang();
-  const [who, setWho] = useState<{ label: string; service: boolean; superAdmin: boolean; team?: string | null; admin?: boolean; loaded?: boolean }>({ label: "Manager", service: false, superAdmin: false });
+  const [who, setWho] = useState<{ label: string; service: boolean; superAdmin: boolean; team?: string | null; admin?: boolean; loaded?: boolean; contest?: boolean }>({ label: "Manager", service: false, superAdmin: false });
   const mode = useMode();
   useEffect(() => {
     const supabase = createClient();
@@ -247,7 +250,7 @@ export default function AdminFrame({ children }: { children: ReactNode }) {
         data: { session },
       } = await supabase.auth.getSession();
       if (!session) return;
-      const { data } = await supabase.from("profiles").select("role, team").eq("id", session.user.id).single();
+      const { data } = await supabase.from("profiles").select("role, team, full_name").eq("id", session.user.id).single();
       const { data: sa } = await supabase.from("profiles").select("super_admin").eq("id", session.user.id).maybeSingle();
       // Service and opener managers don't have the sales-only pages (rotation, Deal Clip...).
       const service = data?.role === "manager" && (data?.team === "ams" || data?.team === "openers");
@@ -260,7 +263,7 @@ export default function AdminFrame({ children }: { children: ReactNode }) {
             : service
               ? "Service manager"
               : "Sales manager";
-      setWho({ label, service, superAdmin: !!(sa as { super_admin?: boolean } | null)?.super_admin, team: data?.team ?? null, admin: data?.role === "admin", loaded: true });
+      setWho({ label, service, superAdmin: !!(sa as { super_admin?: boolean } | null)?.super_admin, team: data?.team ?? null, admin: data?.role === "admin", loaded: true, contest: contestOn() && contestFor({ superAdmin: !!(sa as { super_admin?: boolean } | null)?.super_admin, role: data?.role, name: (data as { full_name?: string | null } | null)?.full_name }) });
     })();
   }, []);
 
@@ -361,7 +364,7 @@ export default function AdminFrame({ children }: { children: ReactNode }) {
               ))}
             </div>
           )}
-          {GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !(i.salesOnly && (who.service || view === "service" || view === "openers")) && !(i.extra && !mode.superMode) && !(i.superAdminOnly && !who.superAdmin)) }))
+          {GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !(i.salesOnly && (who.service || view === "service" || view === "openers")) && !(i.extra && !mode.superMode) && !(i.superAdminOnly && !who.superAdmin) && !(i.contest && !who.contest)) }))
             // A heading with nothing under it (Meetings, for everyone but the super admin) isn't shown.
             .filter((g) => g.items.length)
             .map((g) => (
