@@ -6,7 +6,7 @@ import { useMode } from "@/lib/superMode";
 import { displayName } from "@/lib/kpi";
 import { fmtDay, fmtHours, readDay } from "@/lib/rotation";
 import { readSheet } from "@/lib/xlsx";
-import { drawBoard } from "@/lib/contestImage";
+import { BOARD_ROWS, drawBoard } from "@/lib/contestImage";
 import { CONTEST, contestDays, contestFor, pacificToday, rankDay, type DayRow } from "@/lib/contest";
 import "../calls/calls.css";
 import "../reps/reps.css";
@@ -125,16 +125,16 @@ export default function Contest() {
     setTimeout(() => setMidCopied(false), 2000);
   }
 
-  /** The standings on the Christmas board image: top 10, ready to copy or download. */
+  /** The standings on the Christmas board image: everyone (up to 14 rows), ready to copy or download. */
   async function makeBoard() {
     if (!mid) return;
     setImgMsg("Making the image…");
     try {
       const d = new Date(`${pacificToday()}T12:00:00`);
-      const date = `${d.toLocaleDateString("en-US", { weekday: "short" })}, ${d.toLocaleDateString("en-US", { month: "short" })} ${d.getDate()} • ${mid.at}`.toUpperCase();
+      const date = `${d.toLocaleDateString("en-US", { weekday: "short" })}, ${d.toLocaleDateString("en-US", { month: "short" })} ${d.getDate()} • standings as of ${mid.at}`.toUpperCase();
       const blob = await drawBoard(
         date,
-        midList.slice(0, 10).map((x) => ({ name: x.name, pts: String(x.pts.total), dials: String(x.row.calls ?? 0), talk: fmtHours(x.row.talk_hours), deals: String(x.row.deals ?? 0) }))
+        midList.slice(0, BOARD_ROWS).map((x) => ({ name: x.name, pts: String(x.pts.total), dials: String(x.row.calls ?? 0), talk: fmtHours(x.row.talk_hours), deals: String(x.row.deals ?? 0) }))
       );
       if (boardImg) URL.revokeObjectURL(boardImg.url);
       setBoardImg({ url: URL.createObjectURL(blob), blob });
