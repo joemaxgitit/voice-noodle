@@ -6,6 +6,7 @@ import { useMode } from "@/lib/superMode";
 import { displayName } from "@/lib/kpi";
 import { fmtDay, fmtHours, readDay } from "@/lib/rotation";
 import { readSheet } from "@/lib/xlsx";
+import { drawBoard } from "@/lib/contestImage";
 import { CONTEST, contestDays, contestFor, pacificToday, rankDay, type DayRow } from "@/lib/contest";
 import "../calls/calls.css";
 import "../reps/reps.css";
@@ -28,6 +29,8 @@ export default function Contest() {
   const [mid, setMid] = useState<{ at: string; rows: DayRow[] } | null>(null);
   const [midErr, setMidErr] = useState("");
   const [midCopied, setMidCopied] = useState(false);
+  const [boardImg, setBoardImg] = useState<{ url: string; blob: Blob } | null>(null);
+  const [imgMsg, setImgMsg] = useState("");
 
   useEffect(() => {
     void (async () => {
@@ -122,6 +125,34 @@ export default function Contest() {
     setTimeout(() => setMidCopied(false), 2000);
   }
 
+  /** The standings on the Christmas board image: top 10, ready to copy or download. */
+  async function makeBoard() {
+    if (!mid) return;
+    setImgMsg("Making the image…");
+    try {
+      const d = new Date(`${pacificToday()}T12:00:00`);
+      const date = `${d.toLocaleDateString("en-US", { weekday: "short" })}, ${d.toLocaleDateString("en-US", { month: "short" })} ${d.getDate()} • ${mid.at}`.toUpperCase();
+      const blob = await drawBoard(
+        date,
+        midList.slice(0, 10).map((x) => ({ name: x.name, pts: String(x.pts.total), dials: String(x.row.calls ?? 0), talk: fmtHours(x.row.talk_hours), deals: String(x.row.deals ?? 0) }))
+      );
+      if (boardImg) URL.revokeObjectURL(boardImg.url);
+      setBoardImg({ url: URL.createObjectURL(blob), blob });
+      setImgMsg("");
+    } catch (e) {
+      setImgMsg(e instanceof Error ? e.message : String(e));
+    }
+  }
+  async function copyBoard() {
+    if (!boardImg) return;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": boardImg.blob })]);
+      setImgMsg("Copied -- paste it in the team chat.");
+    } catch {
+      setImgMsg("This browser won't copy images -- use Download instead.");
+    }
+  }
+
   const copyText = [
     `December contest winners (${CONTEST.start.slice(5).replace("-", "/")}–${CONTEST.end.slice(5).replace("-", "/")}), $${CONTEST.prize} a day`,
     ...winners.map((d) => `${short(d.day)}: ${d.list[0].name} — ${d.list[0].pts.total} pts`),
@@ -150,6 +181,10 @@ export default function Contest() {
             <>
               <div className="row" style={{ justifyContent: "space-between", alignItems: "center", marginTop: 10, gap: 8, flexWrap: "wrap" }}>
                 <b>As of {mid.at}</b>
+                <span className="row" style={{ gap: 8 }}>
+                <button className="btn" onClick={() => void makeBoard()}>
+                  Make the image
+                </button>
                 <button
                   className="btn primary"
                   onClick={() => {
@@ -158,7 +193,23 @@ export default function Contest() {
                 >
                   {midCopied ? "Copied" : "Copy for the team chat"}
                 </button>
+                </span>
               </div>
+              {imgMsg && <p className="muted" style={{ margin: "6px 0 0" }}>{imgMsg}</p>}
+              {boardImg && (
+                <div style={{ marginTop: 10 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={boardImg.url} alt="December contest standings" style={{ width: "100%", borderRadius: 10 }} />
+                  <div className="row" style={{ gap: 8, marginTop: 8 }}>
+                    <button className="btn primary" onClick={() => void copyBoard()}>
+                      Copy image
+                    </button>
+                    <a className="btn" href={boardImg.url} download={`december-contest-${pacificToday()}.png`} style={{ textDecoration: "none" }}>
+                      Download
+                    </a>
+                  </div>
+                </div>
+              )}
               <table className="rx-table" style={{ marginTop: 6 }}>
                 <thead>
                   <tr>
