@@ -85,7 +85,7 @@ export default function Contest() {
   }
   // Today's partial numbers on top of the saved days before it (for the December-deals tie-break).
   const midList = mid && rows ? rankDay(pacificToday(), [...rows.filter((r) => r.day < pacificToday()), ...mid.rows], nameOf).filter((s) => s.pts.total > 0 || (s.row.calls ?? 0) > 0) : [];
-  // For Teams: the original lines, with a blank line between reps so it reads easily.
+  // For Teams: one line per rep with a divider line between them, like the table on the page.
   const midText = mid
     ? [
         `December contest, ${fmtDay(pacificToday())}: standings as of ${mid.at}`,
@@ -94,7 +94,7 @@ export default function Contest() {
         midList
           .slice(0, 10)
           .map((x, i) => `${i + 1}. ${x.name}: ${x.pts.total} pts (${x.row.calls ?? 0} dials, ${fmtHours(x.row.talk_hours)} talk, ${x.row.deals ?? 0} deal${x.row.deals === 1 ? "" : "s"})`)
-          .join("\n\n"),
+          .join("\n------------------------------\n"),
       ].join("\n")
     : "";
 
