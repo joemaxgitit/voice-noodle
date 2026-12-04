@@ -98,6 +98,30 @@ export default function Contest() {
       ].join("\n")
     : "";
 
+  /** Copies the standings as a table, the same look as the Deal Clip (plain text underneath for chats that don't take tables). */
+  async function copyMid() {
+    if (!mid) return;
+    const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const td = "border:1px solid #bbb;padding:4px 8px";
+    const title = `December Contest · ${fmtDay(pacificToday())} · as of ${mid.at}`;
+    const COLS = ["Points", "Deals", "Dials", "Talk"];
+    const html =
+      `<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px">` +
+      `<tr><td align="left" style="${td};text-align:left;background:#222;color:#fff;font-weight:bold"><b>${esc(title)}</b></td>${COLS.map((c) => `<th style="${td};background:#222;color:#fff">${c}</th>`).join("")}</tr>` +
+      midList
+        .map((x, i) => `<tr><td align="left" style="${td};text-align:left">${i + 1}. ${esc(x.name)}</td>${[String(x.pts.total), String(x.row.deals ?? 0), String(x.row.calls ?? 0), fmtHours(x.row.talk_hours)].map((c) => `<td style="${td};text-align:center">${c}</td>`).join("")}</tr>`)
+        .join("") +
+      `<tr><td colspan="5" style="${td};text-align:left;color:#555">$${CONTEST.prize} to today's top score · 1 pt per ${CONTEST.perDials} dials · 1 per ${CONTEST.perTalkHours} hrs talk · ${CONTEST.perDeal} per deal</td></tr>` +
+      `</table>`;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([midText], { type: "text/plain" }) })]);
+    } catch {
+      await navigator.clipboard.writeText(midText);
+    }
+    setMidCopied(true);
+    setTimeout(() => setMidCopied(false), 2000);
+  }
+
   const copyText = [
     `December contest winners (${CONTEST.start.slice(5).replace("-", "/")}–${CONTEST.end.slice(5).replace("-", "/")}), $${CONTEST.prize} a day`,
     ...winners.map((d) => `${short(d.day)}: ${d.list[0].name} — ${d.list[0].pts.total} pts`),
@@ -129,10 +153,7 @@ export default function Contest() {
                 <button
                   className="btn primary"
                   onClick={() => {
-                    void navigator.clipboard.writeText(midText).then(() => {
-                      setMidCopied(true);
-                      setTimeout(() => setMidCopied(false), 1500);
-                    });
+                    void copyMid();
                   }}
                 >
                   {midCopied ? "Copied" : "Copy for the team chat"}
