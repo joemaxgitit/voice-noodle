@@ -7,7 +7,8 @@ import { displayName } from "@/lib/kpi";
 import { fmtDay, fmtHours, readDay } from "@/lib/rotation";
 import { readSheet } from "@/lib/xlsx";
 import { BOARD_ROWS, drawBoard } from "@/lib/contestImage";
-import { CONTEST, contestDays, contestFor, pacificToday, rankDay, type DayRow } from "@/lib/contest";
+import { CONTEST, contestDays, contestFor, pacificToday, rankDay, readMonth, withMonth, type DayRow, type MonthStat } from "@/lib/contest";
+import { displayName as tidyName, matchRep } from "@/lib/kpi";
 import "../calls/calls.css";
 import "../reps/reps.css";
 
@@ -28,6 +29,7 @@ export default function Contest() {
   const [people, setPeople] = useState<{ id: string; full_name: string | null; kpi_name?: string | null }[]>([]);
   const [mid, setMid] = useState<{ at: string; rows: DayRow[] } | null>(null);
   const [midErr, setMidErr] = useState("");
+  const [month, setMonth] = useState<{ file: string; stats: Map<string, MonthStat> } | null>(null);
   const [midCopied, setMidCopied] = useState(false);
   const [boardImg, setBoardImg] = useState<{ url: string; blob: Blob } | null>(null);
   const [imgMsg, setImgMsg] = useState("");
@@ -87,7 +89,18 @@ export default function Contest() {
     }
   }
   // Today's partial numbers on top of the saved days before it (for the December-deals tie-break).
-  const midList = mid && rows ? rankDay(pacificToday(), [...rows.filter((r) => r.day < pacificToday()), ...mid.rows], nameOf).filter((s) => s.pts.total > 0 || (s.row.calls ?? 0) > 0) : [];
+  async function readMonthFile(f: File) {
+    setMidErr("");
+    try {
+      const grid = readSheet(f.name, new Uint8Array(await f.arrayBuffer()));
+      // Same key as the day's rows: the rep's account when the name matches one, else the tidied name.
+      const stats = readMonth(grid, (n) => matchRep(n, people) ?? tidyName(n).toLowerCase());
+      setMonth({ file: f.name, stats });
+    } catch (e) {
+      setMidErr(`Couldn't read ${f.name}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  const midList = mid && rows ? withMonth(rankDay(pacificToday(), [...rows.filter((r) => r.day < pacificToday()), ...mid.rows], nameOf), month?.stats ?? null).filter((s) => s.pts.total > 0 || (s.row.calls ?? 0) > 0) : [];
   // For Teams: one line per rep with a divider line between them, like the table on the page.
   const midText = mid
     ? [
@@ -175,7 +188,16 @@ export default function Contest() {
           <p className="muted" style={{ margin: "4px 0 8px", fontSize: 14 }}>
             Upload today&rsquo;s dashboard any time during the shift to see where the contest stands right now, then copy it for the team chat. Nothing is saved &mdash; Rotation and the final results still come from the end-of-day report.
           </p>
-          <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => e.target.files?.[0] && void readMid(e.target.files[0])} />
+          <div className="retention-fields">
+            <label className="field">
+              <span>Today&rsquo;s dashboard</span>
+              <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => e.target.files?.[0] && void readMid(e.target.files[0])} />
+            </label>
+            <label className="field">
+              <span>This month&rsquo;s dashboard (optional, for ties: December deals, then closing ratio)</span>
+              <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => e.target.files?.[0] && void readMonthFile(e.target.files[0])} />
+            </label>
+          </div>
           {midErr && <div className="error">{midErr}</div>}
           {mid && (
             <>
