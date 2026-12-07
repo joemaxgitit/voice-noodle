@@ -118,6 +118,87 @@ export default function MasteryTab() {
   const dayOf = (id: string) => classDayOf(id, regular, moves);
   const capacity = Number(form?.capacity) || 0;
 
+  /** The roster as it is on screen (team filter and this week's moves included), saved as a PNG. */
+  const saveRosterImage = () => {
+    const cols = COLS.filter((c) => c.day || shownReps.some((r) => dayOf(r.id) === 0)).map((c) => {
+      const inCol = shownReps.filter((r) => dayOf(r.id) === c.day).sort((a, b) => (a.full_name || "").localeCompare(b.full_name || ""));
+      const teacher = c.day ? mycTeacherName(form, c.day, (id) => firstName(personById(id))) : "";
+      return {
+        label: c.label,
+        sub: c.day ? `${fmtDate(addDays(week, c.day - 1), { month: "short", day: "numeric" })} · ${teacher || "no instructor"}` : "Not in class",
+        reps: inCol.map((r) => ({
+          name: r.full_name || "Unnamed",
+          note: moves.has(r.id) ? `This week only${regular.get(r.id) ? ` · usually ${DAY_NAME[regular.get(r.id)!].slice(0, 3)}` : ""}` : "",
+        })),
+      };
+    });
+    const S = 2, W = 300, PAD = 32, GAP = 16, ROW = 30, NOTE = 16;
+    const colH = (c: (typeof cols)[number]) => 74 + c.reps.reduce((h, r) => h + ROW + (r.note ? NOTE : 0), 0) + 12;
+    const top = 118;
+    const width = PAD * 2 + cols.length * W + (cols.length - 1) * GAP;
+    const height = top + Math.max(...cols.map(colH)) + PAD;
+    const cv = document.createElement("canvas");
+    cv.width = width * S;
+    cv.height = height * S;
+    const g = cv.getContext("2d")!;
+    g.scale(S, S);
+    const F = "Inter, Segoe UI, Helvetica, Arial, sans-serif";
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, width, height);
+    g.fillStyle = "#0f1f3d";
+    g.font = `800 26px ${F}`;
+    g.fillText("Master Your Craft", PAD, 50);
+    g.font = `600 16px ${F}`;
+    g.fillStyle = "#4b5563";
+    const teamName = team === "all" ? "" : team === "closers" ? " · Sales reps" : team === "ams" ? " · Account managers" : " · Openers";
+    g.fillText(`${fmtWeek(week)}${form?.title ? ` · ${form.title}` : ""}${teamName}`, PAD, 78);
+    g.font = `500 13px ${F}`;
+    g.fillStyle = "#9ca3af";
+    g.fillText("Mon, Tue, Wed · 1:30 – 2:00 PM", PAD, 98);
+    cols.forEach((c, i) => {
+      const x = PAD + i * (W + GAP);
+      const h = colH(c);
+      g.fillStyle = "#f3f5f9";
+      g.beginPath();
+      g.roundRect(x, top, W, h, 12);
+      g.fill();
+      g.fillStyle = "#0f1f3d";
+      g.font = `800 18px ${F}`;
+      g.fillText(c.label, x + 16, top + 30);
+      g.font = `700 14px ${F}`;
+      g.textAlign = "right";
+      g.fillText(String(c.reps.length), x + W - 16, top + 30);
+      g.textAlign = "left";
+      g.font = `500 13px ${F}`;
+      g.fillStyle = "#6b7280";
+      g.fillText(c.sub, x + 16, top + 52);
+      let y = top + 74;
+      for (const r of c.reps) {
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        g.roundRect(x + 10, y, W - 20, ROW - 4 + (r.note ? NOTE : 0), 8);
+        g.fill();
+        g.fillStyle = "#111827";
+        g.font = `600 14px ${F}`;
+        g.fillText(r.name, x + 20, y + 18);
+        if (r.note) {
+          g.fillStyle = "#b45309";
+          g.font = `600 12px ${F}`;
+          g.fillText(r.note, x + 20, y + 18 + NOTE);
+        }
+        y += ROW + (r.note ? NOTE : 0);
+      }
+    });
+    cv.toBlob((b) => {
+      if (!b) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = `master-your-craft-${week}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, "image/png");
+  };
+
   // ---------------------------------------------------------------- week setup
 
   async function saveWeek(publish?: boolean) {
@@ -474,6 +555,9 @@ export default function MasteryTab() {
               <button aria-pressed={mode === "week"} onClick={() => setMode("week")}>Move this week</button>
               <button aria-pressed={mode === "regular"} onClick={() => setMode("regular")}>Change regular day</button>
             </div>
+            <button className="tr-sm" onClick={saveRosterImage}>
+              Save as image
+            </button>
             <button className={`tr-sm ${taking ? "primary" : ""}`} onClick={() => setTaking(!taking)}>
               {taking ? "Done taking attendance" : "Take attendance"}
             </button>
