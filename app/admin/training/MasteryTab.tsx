@@ -273,6 +273,30 @@ export default function MasteryTab() {
     load();
   }
 
+  /** Locks in the roster as it shows now: every "this week only" move becomes that rep's regular day. */
+  async function saveAsRegular() {
+    const moved = classReps.filter((r) => moves.has(r.id));
+    if (!moved.length) return;
+    if (!confirm(`Save the roster as it is now? ${moved.length} rep${moved.length === 1 ? "" : "s"} moved this week will keep that day every week from now on.`)) return;
+    setError("");
+    const now = new Date().toISOString();
+    const up = moved.filter((r) => moves.get(r.id)! > 0).map((r) => ({ rep_id: r.id, org_id: orgId, day: moves.get(r.id)!, updated_by: me, updated_at: now }));
+    const off = moved.filter((r) => moves.get(r.id) === 0).map((r) => r.id);
+    if (up.length) {
+      const { error } = await supabase.from("mastery_regular").upsert(up);
+      if (error) return setError(error.message);
+    }
+    if (off.length) {
+      const { error } = await supabase.from("mastery_regular").delete().in("rep_id", off);
+      if (error) return setError(error.message);
+    }
+    const { error } = await supabase.from("mastery_moves").delete().eq("week_start", week).in("rep_id", moved.map((r) => r.id));
+    if (error) return setError(error.message);
+    setSaved(`Roster saved -- ${moved.length} rep${moved.length === 1 ? "" : "s"} now on their new day every week.`);
+    setTimeout(() => setSaved(""), 4000);
+    load();
+  }
+
   // ---------------------------------------------------------------- moving reps
 
   async function move(rep: Person, to: number) {
@@ -555,6 +579,11 @@ export default function MasteryTab() {
               <button aria-pressed={mode === "week"} onClick={() => setMode("week")}>Move this week</button>
               <button aria-pressed={mode === "regular"} onClick={() => setMode("regular")}>Change regular day</button>
             </div>
+            {classReps.some((r) => moves.has(r.id)) && (
+              <button className="tr-sm primary" onClick={() => void saveAsRegular()}>
+                Save roster as regular
+              </button>
+            )}
             <button className="tr-sm" onClick={saveRosterImage}>
               Save as image
             </button>
