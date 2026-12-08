@@ -123,6 +123,49 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
               )}
             </p>
             {d.test?.last_test && <p style={{ margin: "6px 0 0" }}>{d.test.last_test}</p>}
+            {d.breakdown?.length > 0 && (
+              <>
+                <p className="muted" style={{ margin: "12px 0 4px", fontSize: 13 }}>
+                  Where the grader and your answer key differ, lowest first. Taken from each call&rsquo;s current grade, so it can differ a little from the test above.
+                  Open a call to check it: if the grader is wrong, use &ldquo;Not right?&rdquo;; if your answer was off, fix the answer key.
+                </p>
+                <table className="rx-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th className="num">Agrees</th>
+                      <th>Calls where it differs (you vs grader)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.breakdown.map((b) => (
+                      <tr key={b.item}>
+                        <td>{b.label}</td>
+                        <td className="num" title={`${b.n} calls`}>
+                          <span className={`pill ${b.agree >= 80 ? "good" : b.agree >= 50 ? "" : "poor"}`}>{b.agree}%</span>
+                          <small className="muted"> of {b.n}</small>
+                        </td>
+                        <td>
+                          {b.misses.length ? (
+                            <div style={{ display: "grid", gap: 3 }}>
+                              {b.misses.map((m) => (
+                                <a key={m.call_id} href={`/admin/calls/${m.call_id}`} style={{ fontSize: 13 }}>
+                                  {m.rep || "Unknown rep"}
+                                  {m.client ? ` · ${m.client}` : ""}: you <b>{m.key}</b>, grader <b>{m.grader}</b>
+                                  {m.close ? <small className="muted"> (close)</small> : null}
+                                </a>
+                              ))}
+                            </div>
+                          ) : (
+                            <span className="muted">All match</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
           </section>
 
           <section className="card" style={{ marginTop: 14 }}>

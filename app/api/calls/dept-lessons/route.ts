@@ -81,6 +81,39 @@ async function testLessons(supabase: Supa, apiKey: string, dept: LearnDept, less
   return { agreement: agreementOf(all.flat()), usd };
 }
 
+export type KeyBreakdown = {
+  item: string;
+  label: string;
+  agree: number;
+  n: number;
+  misses: { call_id: string; client: string | null; rep: string | null; key: string; grader: string; close: boolean }[];
+};
+
+/**
+ * Item by item: how often each call's saved grade matches the answer key, and
+ * the calls where it doesn't. Read from the grades already on the calls -- no
+ * re-grading, no cost. (The % in the lesson test re-grades with the new lessons,
+ * so the two can differ a little.)
+ */
+async function breakdownOf(supabase: Supa, keyed: Awaited<ReturnType<typeof keyedCalls>>): Promise<KeyBreakdown[]> {
+  if (!keyed.length) return [];
+  const { data } = await supabase.from("calls").select("id, client_label, rep_name, grade, profiles:rep_id(full_name)").in("id", keyed.map((k) => k.call_id));
+  const byId = new Map(((data || []) as unknown as { id: string; client_label: string | null; rep_name: string | null; grade: Parameters<typeof compare>[1] | null; profiles: { full_name: string | null } | null }[]).map((c) => [c.id, c]));
+  const acc = new Map<string, KeyBreakdown & { sum: number }>();
+  for (const k of keyed) {
+    const c = byId.get(k.call_id);
+    if (!c?.grade) continue;
+    for (const it of compare(k.key, c.grade, null)) {
+      const a = acc.get(it.item) ?? { item: it.item, label: it.label, agree: 0, n: 0, sum: 0, misses: [] };
+      a.n++;
+      a.sum += it.score;
+      if (it.score < 1) a.misses.push({ call_id: k.call_id, client: c.client_label, rep: c.profiles?.full_name || c.rep_name, key: it.key, grader: it.grader, close: it.score > 0 });
+      acc.set(it.item, a);
+    }
+  }
+  return [...acc.values()].map(({ sum, ...a }) => ({ ...a, agree: Math.round((100 * sum) / a.n) })).sort((a, b) => a.agree - b.agree);
+}
+
 const lessonsHash = (lessons: string | null | undefined, keyed: { call_id: string }[]) =>
   // The lessons and which calls are in the key: either changing means testing again.
   `${rulesHash((lessons ?? "").split("\n").map((rule) => ({ rule })))}:${rulesHash(keyed.map((k) => ({ rule: k.call_id })).sort((a, b) => a.rule.localeCompare(b.rule)))}`;
@@ -92,6 +125,7 @@ export async function GET(request: Request) {
   if (!isDept(dept)) return NextResponse.json({ error: "Which department?" }, { status: 400 });
   const { labeled, total } = await gather(ctx.supabase, dept);
   const { data: g, error } = await ctx.supabase.from("dept_guidance").select("lessons, good_n, bad_n, updated_at").eq("dept", dept).maybeSingle();
+  const keyed = await keyedCalls(ctx.supabase, dept);
   return NextResponse.json({
     setup: error && /dept_guidance|lead_results/.test(error.message) ? "Run supabase/dept-learning.sql in the Supabase SQL Editor first." : null,
     total,
@@ -101,7 +135,8 @@ export async function GET(request: Request) {
     metrics: deptMetrics(dept, labeled).slice(0, 30),
     lessons: (g as { lessons: string | null } | null)?.lessons ?? null,
     updated_at: (g as { updated_at: string } | null)?.updated_at ?? null,
-    keyed: (await keyedCalls(ctx.supabase, dept)).length,
+    keyed: keyed.length,
+    breakdown: await breakdownOf(ctx.supabase, keyed),
     keyMin: BENCH_MIN,
     test: await ctx.supabase
       .from("dept_guidance")
@@ -268,6 +303,7 @@ export type DeptLessonsView = {
   lessons: string | null;
   updated_at: string | null;
   keyed: number;
+  breakdown: KeyBreakdown[];
   keyMin: number;
   test: { key_agreement: number | null; last_test: string | null } | null;
 };
