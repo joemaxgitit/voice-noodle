@@ -1,7 +1,7 @@
 "use client";
 
 import type { OpenerParts } from "@/lib/gradeOpener";
-import { openerDisclaimers } from "@/lib/gradeOpener";
+import { openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const pct = (n: number, of: number) => (of ? Math.round((100 * n) / of) : null);
@@ -33,8 +33,8 @@ export default function OpenerCard({ o, seek, compliance }: { o: OpenerParts; se
           <span className="pill">Disclaimers not reached</span>
         )}
         {o.rebuttals.length > 0 && (
-          <span className={`pill ${band(pct(o.rebuttals_good, o.rebuttals.length))}`}>
-            Rebuttals {o.rebuttals_good}/{o.rebuttals.length} done right
+          <span className={`pill ${band(pct(o.rebuttals.filter(rebuttalIsGood).length, o.rebuttals.length))}`}>
+            Rebuttals {o.rebuttals.filter(rebuttalIsGood).length}/{o.rebuttals.length} done right
           </span>
         )}
         {o.let_go_early.early && <span className="pill poor">Let the client go early</span>}

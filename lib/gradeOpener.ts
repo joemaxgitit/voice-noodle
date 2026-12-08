@@ -54,21 +54,28 @@ export const OPENER_COMPLIANCE = [
 ];
 
 /**
- * The disclaimers, as the opener manager counts them: the consent questions at
- * the end of the application (permission to submit, contact permission,
- * texts -- the Spanish script asks contact and texts in one). The soft pull
- * and "the FS is part of our team" are still graded as required lines, but
- * aren't disclaimers.
+ * The disclaimers, as the opener manager counts them: the two required consent
+ * questions (permission to submit, and permission for lenders to contact them).
+ * Text-message consent, the soft pull and "the FS is part of our team" are
+ * still graded as required lines, but aren't disclaimers. Read from the rows,
+ * so it applies to every call already graded too.
  */
-export const isOpenerConsent = (item: string) => /^permission/i.test(item.trim());
+export const isOpenerConsent = (item: string) => /^permission/i.test(item.trim()) && !/text/i.test(item);
 /** Consents said of those the call reached, from a grade's compliance rows (works on every grade, old or new). */
 export function openerDisclaimers(compliance: { item: string; status: string }[] | null | undefined): { said: number; total: number } {
   const rows = compliance ?? [];
-  // By name; if the grader reworded the names, by position in OPENER_COMPLIANCE (rows 2-4).
-  const consents = rows.some((c) => isOpenerConsent(c.item)) ? rows.filter((c) => isOpenerConsent(c.item)) : rows.length === OPENER_COMPLIANCE.length ? rows.slice(1, 4) : [];
+  // By name; if the grader reworded the names, by position in OPENER_COMPLIANCE (rows 2-3).
+  const consents = rows.some((c) => isOpenerConsent(c.item)) ? rows.filter((c) => isOpenerConsent(c.item)) : rows.length === OPENER_COMPLIANCE.length ? rows.slice(1, 3) : [];
   const reached = consents.filter((c) => c.status !== "not_reached");
   return { said: reached.filter((c) => c.status === "yes").length, total: reached.length };
 }
+
+/**
+ * A rebuttal handled well, as the opener manager judges it: a real answer to the
+ * worry (the approved rebuttal or close to it) and the concern asked about first
+ * when there was a chance to. A tie-down isn't required.
+ */
+export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => r.used_approved !== "no" && r.asked_concerns !== "no";
 
 export type OpenerRebuttal = {
   at: number | null;
@@ -236,7 +243,7 @@ RULES
 - PERSISTENCE (the manager's rule): never just accept a stall or a "no" the first time. The rep asks what their questions or concerns are, gives the matching rebuttal, and keeps going. Only when the client gives the SAME objection a second time is it real -- then booking a set callback (or letting them go) is the right move, not a mistake.
 - let_go_early: true when the rep accepted a callback or let the client go before the client had given that same objection twice -- for example on the first "call me back" or "not interested", or without asking their concerns and giving the matching rebuttal. Not "early" when the same objection came back after a rebuttal, or when the client has no client ID or isn't the client and the rep handled it the way the library says.
 - control: two plain sentences on pace, energy and dead air. The library says to set urgency with tonality and pace when a client says they're too busy -- note if the rep did. Long silences while typing are worth one mention only if they cost the call.
-- outcome: submitted (application submitted), callback (a set callback time), callback_vague (call back with no set time), not_interested, no_id (wouldn't or couldn't give the client ID), not_authorized (wasn't the client and no permission), hung_up, interrupted, other. outcome_note: one sentence.
+- outcome: submitted (application submitted), callback (a set callback time), callback_vague (call back with no set time), not_interested, no_id (wouldn't or couldn't give the client ID), not_authorized (wasn't the client and no permission), hung_up (the call ends before the application is done and the client is gone: they hang up, the line drops, or the recording just stops mid-call -- the manager counts all of these as hung up), interrupted (only when the client clearly says they have to go right now, e.g. at work or driving, and the call is ended on purpose), other. outcome_note: one sentence.
 - coach_now: the TOP 2 things to coach, most important first, each tied to a moment (time in seconds, the quote, what happened, why it matters on an opener call, what to do on the next call, a 2-minute drill, and what to listen for next time). second is null only if the call clearly shows just one. strengths: up to 3 things done well, each with a time. Coach what loses submissions first (letting go early, skipped consents, skipped questions that block the submit), then rebuttal delivery, then pace and read-backs.
 - speaker_roles: which transcript speaker is the rep, the client, or someone else.
 - summary: two or three plain sentences. furthest_point: the last script section the call reached.
@@ -335,7 +342,7 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     // Disclaimers = the consent questions only (openerDisclaimers).
     compliance_said: reachedC.filter((c) => isOpenerConsent(c.item) && c.status === "yes").length,
     compliance_total: reachedC.filter((c) => isOpenerConsent(c.item)).length,
-    rebuttals_good: rebuttals.filter((r) => r.used_approved === "yes" && r.tie_down === "yes" && r.asked_concerns !== "no").length,
+    rebuttals_good: rebuttals.filter(rebuttalIsGood).length,
   };
 
   return {
