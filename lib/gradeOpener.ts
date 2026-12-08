@@ -41,6 +41,24 @@ export const OPENER_QUESTIONS = [
   "Last 4 of SSN",
 ];
 
+/**
+ * Application verification, as the opener manager scores it: from confirming
+ * the client's name and address through the last 4 of the SSN, plus the
+ * read-backs. The PIN and "speaking with the client" come before it, and the
+ * middle name is no longer required, so those don't count. Worked out from the
+ * rows, so it applies to every call already graded.
+ */
+const APP_SKIP = /^(invitation id|confirmed they're speaking|middle name)/i;
+export function openerAppPct(o: Pick<OpenerParts, "questions" | "readbacks"> | null | undefined): number | null {
+  if (!o) return null;
+  const q = (o.questions ?? []).filter((x) => x.asked !== "not_reached" && !APP_SKIP.test(x.item.trim()));
+  const r = (o.readbacks ?? []).filter((x) => x.done !== "not_reached");
+  const of = q.length + r.length;
+  if (!of) return null;
+  const pts = q.reduce((n, x) => n + (x.asked === "yes" ? 1 : x.asked === "partly" ? 0.5 : 0), 0) + r.filter((x) => x.done === "yes").length;
+  return Math.round((100 * pts) / of);
+}
+
 /** Things they must repeat back to the client. */
 export const OPENER_READBACKS = ["Second phone number", "Email (spelled back)", "Date of birth", "Last 4 of SSN"];
 
@@ -146,8 +164,8 @@ export const OPENER_SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["section", "status", "evidence", "time", "coaching"],
-        properties: { section: str, status: { type: "string", enum: ["hit", "partial", "missed", "not_reached"] }, evidence: str, time: timeT, coaching: str },
+        required: ["section", "status", "credit", "evidence", "time", "coaching"],
+        properties: { section: str, status: { type: "string", enum: ["hit", "partial", "missed", "not_reached"] }, credit: { type: "integer" }, evidence: str, time: timeT, coaching: str },
       },
     },
     questions: {
@@ -236,8 +254,8 @@ ${opts.script}
 
 RULES
 - If the rep said it and it is in the script or the rebuttal library, it is approved wording -- never flag it, even strong claims like "We can GUARANTEE it won't affect your credit score". Only flag claims that are NOT in the script or the library (for example promising a specific rate or that they are approved for a loan, or saying the FS is not part of our team).
-- sections: one row per sequence section above, by its exact title: ${opts.sections.join(" | ")}. hit = all of it done, partial = some, missed = skipped while the call got past it, not_reached = the call ended before it. evidence: a short quote or what happened. coaching: one sentence, "" if nothing to fix.
-- questions: one row per item in this exact list and order: ${OPENER_QUESTIONS.join(" | ")}. asked yes/partly/no, or not_reached if the call ended before it. A question the client answered before being asked (they volunteered it) counts as yes. time: seconds where it was asked.
+- sections: one row per sequence section above, by its exact title: ${opts.sections.join(" | ")}. hit = all of it done, partial = some, missed = skipped while the call got past it, not_reached = the call ended before it (never held against the rep). credit: 0-100, how much of the section's required information the rep delivered and how accurately, weighted by importance -- the manager's way, not a strict deduction per missed line: everything delivered = 100; the main points covered but something minor missed = 80-90 (e.g. intro and soft-pull explanation right but "multiple loan options and one low monthly payment" skipped still gets most of the credit); about half delivered = about 50; little or nothing = 0-20; not_reached = 0. evidence: a short quote or what happened. coaching: one sentence, "" if nothing to fix.
+- questions: one row per item in this exact list and order: ${OPENER_QUESTIONS.join(" | ")}. asked yes/partly/no, or not_reached if the call ended before it. A question the client answered before being asked (they volunteered it) counts as yes when the rep confirmed it back (partly if the rep just let it go by unconfirmed). The middle name is no longer required. time: seconds where it was asked.
 - readbacks: one row per item in this exact list: ${OPENER_READBACKS.join(" | ")}. done = the rep repeated it back to the client to confirm (spelling the email back counts for the email).
 - compliance: one row per item in this exact list: ${OPENER_COMPLIANCE.join(" | ")}. yes = said in substance as written (the meaning must be intact: soft pull AND no effect on the score; permission to SUBMIT; permission for lenders / 3rd parties to contact by PHONE AND EMAIL; TEXT messages; the FS is part of our team). no = skipped or changed in a way that loses the meaning while the call got that far. not_reached = the call ended before it. evidence: the quote.
 - rebuttals: every time the client pushed back, stalled or hesitated ("let me think about it", "call me back", "not interested", "is this a scam", "I don't want to give my social", "talk to my spouse"...). asked_concerns: did the rep first ask "What questions or concerns do you have?" (or close to it) where the library says to -- "n/a" for questions that just need an answer. matched: the library rebuttal that fits, by its title, or "" if none does. used_approved: did they give that rebuttal (yes / partly / no -- "no" if they argued, made something up or caved). tie_down: did they end with a tie-down ("okay?", "sound good?", "fair enough?"). result: kept_going (the application continued), callback (a callback was set), lost (client left), unclear.
@@ -268,6 +286,7 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     evidence: s(r.evidence),
     time: t(r.time),
     coaching: s(r.coaching),
+    ...(typeof r.credit === "number" ? { credit: Math.max(0, Math.min(100, Math.round(r.credit))) } : {}),
   }));
   const questions = arr(raw.questions).map((r) => ({ item: s(r.item), asked: yes(r.asked, ["yes", "partly", "no", "not_reached"], "no") as OpenerParts["questions"][number]["asked"], time: t(r.time), note: s(r.note) }));
   const readbacks = arr(raw.readbacks).map((r) => ({ item: s(r.item), done: yes(r.done, ["yes", "no", "not_reached"], "no") as OpenerParts["readbacks"][number]["done"], time: t(r.time) }));
@@ -293,11 +312,6 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     .filter((f) => !f.in_script);
   const lg = (raw.let_go_early || {}) as Record<string, unknown>;
 
-  // Script %: the application questions (asked = 1, partly = 1/2) plus read-backs, over those the call reached.
-  const reachedQ = questions.filter((q) => q.asked !== "not_reached");
-  const reachedR = readbacks.filter((r) => r.done !== "not_reached");
-  const pts = reachedQ.reduce((n, q) => n + (q.asked === "yes" ? 1 : q.asked === "partly" ? 0.5 : 0), 0) + reachedR.filter((r) => r.done === "yes").length;
-  const of = reachedQ.length + reachedR.length;
   const reachedC = compliance.filter((c) => c.status !== "not_reached");
 
   const cn = (raw.coach_now || {}) as Record<string, unknown>;
@@ -339,7 +353,7 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     rebuttals,
     let_go_early: { early: !!lg.early, note: s(lg.note), time: t(lg.time) },
     control: s(raw.control),
-    script_pct: of ? Math.round((100 * pts) / of) : null,
+    script_pct: openerAppPct({ questions, readbacks }),
     // Disclaimers = the consent questions only (openerDisclaimers).
     compliance_said: reachedC.filter((c) => isOpenerConsent(c.item) && c.status === "yes").length,
     compliance_total: reachedC.filter((c) => isOpenerConsent(c.item)).length,

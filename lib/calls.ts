@@ -50,6 +50,8 @@ export type SectionResult = {
   evidence: string;
   time: number | null;
   coaching: string;
+  /** Openers: 0-100, how much of the section's required information was delivered, weighted by importance. Scores by this when present. */
+  credit?: number;
 };
 
 export type ComplianceResult = {
@@ -868,7 +870,7 @@ export function scoreOf(grade: Grade): number | null {
   const reached = grade.sections.filter((s) => s.status !== "not_reached");
   if (reached.length === 0) return null;
   const points = reached.reduce(
-    (sum, s) => sum + (s.status === "hit" ? 1 : s.status === "partial" ? 0.5 : 0),
+    (sum, s) => sum + (typeof s.credit === "number" ? Math.max(0, Math.min(100, s.credit)) / 100 : s.status === "hit" ? 1 : s.status === "partial" ? 0.5 : 0),
     0
   );
   return Math.round((100 * points) / reached.length);

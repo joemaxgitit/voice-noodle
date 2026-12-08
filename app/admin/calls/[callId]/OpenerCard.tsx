@@ -1,7 +1,7 @@
 "use client";
 
 import type { OpenerParts } from "@/lib/gradeOpener";
-import { openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
+import { openerAppPct, openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const pct = (n: number, of: number) => (of ? Math.round((100 * n) / of) : null);
@@ -24,7 +24,7 @@ export default function OpenerCard({ o, seek, compliance }: { o: OpenerParts; se
     <>
       <h2>Opener call</h2>
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-        {o.script_pct != null && <span className={`pill ${band(o.script_pct)}`}>Script {o.script_pct}%</span>}
+        {openerAppPct(o) != null && <span className={`pill ${band(openerAppPct(o)!)}`}>Script {openerAppPct(o)}%</span>}
         {disc.total > 0 ? (
           <span className={`pill ${disc.said === disc.total ? "good" : "poor"}`}>
             Disclaimers {disc.said}/{disc.total}

@@ -1,5 +1,5 @@
 import { ROADMAP, scoreOf, slpScoreOf, OUTCOME_LABEL, ENDED_LABEL, type Ended, type Grade, type Outcome } from "@/lib/calls";
-import { openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
+import { openerAppPct, openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
 
 /*
   The answer key: calls a manager has graded by hand, once. Every new grader
@@ -149,7 +149,8 @@ export function compare(key: BenchKey, g: Grade, coachMatch: number | null): Ben
   }
   const o = g.opener;
   if (typeof key.app_pct === "number") {
-    const v = typeof o?.script_pct === "number" ? o.script_pct : null;
+    // From the rows, so a change to what counts reaches every call already graded.
+    const v = o ? openerAppPct(o) : null;
     add("app_pct", String(key.app_pct), v === null ? "" : String(v), v === null ? 0 : near(key.app_pct, v, 8, 15));
   }
   if (key.disclaimers) {
