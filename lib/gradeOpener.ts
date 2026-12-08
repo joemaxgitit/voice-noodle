@@ -72,10 +72,11 @@ export function openerDisclaimers(compliance: { item: string; status: string }[]
 
 /**
  * A rebuttal handled well, as the opener manager judges it: a real answer to the
- * worry (the approved rebuttal or close to it) and the concern asked about first
- * when there was a chance to. A tie-down isn't required.
+ * worry with the approved rebuttal, and the concern asked about first when there
+ * was a chance to. A tie-down isn't required; a rebuttal only partly like the
+ * approved one doesn't count as good.
  */
-export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => r.used_approved !== "no" && r.asked_concerns !== "no";
+export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => r.used_approved === "yes" && r.asked_concerns !== "no";
 
 export type OpenerRebuttal = {
   at: number | null;
