@@ -22,6 +22,9 @@ const WORDS: Record<LearnDept, { good: string; bad: string; intro: string; id: s
   },
 };
 
+/** "+25" or "x0.9 +30": how the grader's score is moved onto the manager's. */
+const fmtCal = (c: { a: number; b: number }) => (c.b === 1 ? `${c.a >= 0 ? "+" : ""}${Math.round(c.a)}` : `×${c.b} ${c.a >= 0 ? "+" : "−"}${Math.abs(Math.round(c.a))}`);
+
 /** One row's lean: positive when good calls do more of the good thing. */
 const lean = (m: DeptMetric) => (m.gap === null ? null : LOWER_IS_BETTER.has(m.label) ? -m.gap : m.gap);
 
@@ -173,6 +176,18 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
               )}
             </p>
             {d.test?.last_test && <p style={{ margin: "6px 0 0" }}>{d.test.last_test}</p>}
+            {d.calibration && (d.calibration.script || d.calibration.app) && (
+              <p style={{ margin: "6px 0 0", fontSize: 14 }}>
+                Scores calibrated to your scale:{" "}
+                {[
+                  d.calibration.script && `script score ${fmtCal(d.calibration.script)} (off by ${d.calibration.script.err_raw} → ${d.calibration.script.err_cal} points on average, ${d.calibration.script.n} calls)`,
+                  d.calibration.app && `application verification ${fmtCal(d.calibration.app)} (off by ${d.calibration.app.err_raw} → ${d.calibration.app.err_cal}, ${d.calibration.app.n} calls)`,
+                ]
+                  .filter(Boolean)
+                  .join("; ")}
+                . Re-learned every time this page loads; new grades use it.
+              </p>
+            )}
             {d.regradeIds?.length > 0 && (
               <p style={{ margin: "8px 0 0" }}>
                 <button className="tr-sm" disabled={/^(Regrading|Retuning)/.test(tuning)} onClick={() => void regrade()}>

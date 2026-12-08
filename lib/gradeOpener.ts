@@ -49,14 +49,17 @@ export const OPENER_QUESTIONS = [
  * rows, so it applies to every call already graded.
  */
 const APP_SKIP = /^(invitation id|confirmed they're speaking|middle name)/i;
-export function openerAppPct(o: Pick<OpenerParts, "questions" | "readbacks"> | null | undefined): number | null {
+export function openerAppPct(o: (Pick<OpenerParts, "questions" | "readbacks"> & { app_cal?: { a: number; b: number } | null }) | null | undefined, raw = false): number | null {
   if (!o) return null;
   const q = (o.questions ?? []).filter((x) => x.asked !== "not_reached" && !APP_SKIP.test(x.item.trim()));
   const r = (o.readbacks ?? []).filter((x) => x.done !== "not_reached");
   const of = q.length + r.length;
   if (!of) return null;
   const pts = q.reduce((n, x) => n + (x.asked === "yes" ? 1 : x.asked === "partly" ? 0.5 : 0), 0) + r.filter((x) => x.done === "yes").length;
-  return Math.round((100 * pts) / of);
+  const v = Math.round((100 * pts) / of);
+  // Moved onto the manager's scale (lib/calibration.ts).
+  const cal = raw ? null : o.app_cal;
+  return cal ? Math.max(0, Math.min(100, Math.round(cal.a + cal.b * v))) : v;
 }
 
 /** Things they must repeat back to the client. */
@@ -94,6 +97,8 @@ export function openerDisclaimers(compliance: { item: string; status: string }[]
  * was a chance to. A tie-down isn't required; a rebuttal only partly like the
  * approved one doesn't count as good.
  */
+/** 0-1 for the answer key's good / mixed / poor: the approved rebuttal = 1, partly = 1/2, none or no concern asked = 0. */
+export const rebuttalCredit = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => (r.asked_concerns === "no" ? 0 : r.used_approved === "yes" ? 1 : r.used_approved === "partly" ? 0.5 : 0);
 export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => r.used_approved === "yes" && r.asked_concerns !== "no";
 
 export type OpenerRebuttal = {
@@ -111,6 +116,8 @@ export type OpenerRebuttal = {
 
 export type OpenerParts = {
   version: number;
+  /** The line that moves application verification onto the manager's scale (lib/calibration.ts). */
+  app_cal?: { a: number; b: number } | null;
   questions: { item: string; asked: "yes" | "partly" | "no" | "not_reached"; time: number | null; note: string }[];
   readbacks: { item: string; done: "yes" | "no" | "not_reached"; time: number | null }[];
   rebuttals: OpenerRebuttal[];

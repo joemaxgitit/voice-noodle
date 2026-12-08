@@ -7,6 +7,9 @@ import { clientKey } from "@/lib/journey";
 import { prepareGrade } from "@/lib/gradeCall";
 import { coachMatch, keyedCalls } from "@/lib/benchmarkServer";
 import { BENCH_MIN, BENCH_TOLERANCE, agreementOf, compare, rulesHash } from "@/lib/benchmark";
+import { fitCal, type DeptCalibration } from "@/lib/calibration";
+import { openerAppPct } from "@/lib/gradeOpener";
+import { scoreOf } from "@/lib/calls";
 import { DEPT_MIN, DEPT_WORDS, LOWER_IS_BETTER, deptMetrics, digestCall, labelCalls, type LearnCall, type LearnDept, type LeadResult } from "@/lib/deptLearning";
 
 export const runtime = "nodejs";
@@ -114,6 +117,36 @@ async function breakdownOf(supabase: Supa, keyed: Awaited<ReturnType<typeof keye
   return [...acc.values()].map(({ sum, ...a }) => ({ ...a, agree: Math.round((100 * sum) / a.n) })).sort((a, b) => a.agree - b.agree);
 }
 
+/**
+ * Learns from the answer key how far the grader's scores run from the
+ * manager's, and saves the line that corrects it (lib/calibration.ts). Free:
+ * it reads the grades already on the calls. Openers only for now.
+ */
+async function refreshCalibration(supabase: Supa, orgId: string, dept: LearnDept, keyed: Awaited<ReturnType<typeof keyedCalls>>): Promise<DeptCalibration | null> {
+  if (dept !== "openers" || !keyed.length) return null;
+  const { data } = await supabase.from("calls").select("id, grade").in("id", keyed.map((k) => k.call_id));
+  const grades = new Map(((data || []) as { id: string; grade: Parameters<typeof compare>[1] | null }[]).map((c) => [c.id, c.grade]));
+  const script: [number, number][] = [];
+  const app: [number, number][] = [];
+  for (const k of keyed) {
+    const g = grades.get(k.call_id);
+    if (!g) continue;
+    const s = scoreOf(g, true);
+    if (typeof k.key.script === "number" && s !== null) script.push([s, k.key.script]);
+    const a = openerAppPct(g.opener, true);
+    if (typeof k.key.app_pct === "number" && a !== null) app.push([a, k.key.app_pct]);
+  }
+  const cal: DeptCalibration = { at: new Date().toISOString() };
+  const sc = fitCal(script);
+  const ap = fitCal(app);
+  if (sc) cal.script = sc;
+  if (ap) cal.app = ap;
+  const { error } = await supabase.from("dept_guidance").update({ calibration: cal }).eq("dept", dept);
+  if (error) return null;
+  void orgId;
+  return cal;
+}
+
 const lessonsHash = (lessons: string | null | undefined, keyed: { call_id: string }[]) =>
   // The lessons and which calls are in the key: either changing means testing again.
   `${rulesHash((lessons ?? "").split("\n").map((rule) => ({ rule })))}:${rulesHash(keyed.map((k) => ({ rule: k.call_id })).sort((a, b) => a.rule.localeCompare(b.rule)))}`;
@@ -126,6 +159,7 @@ export async function GET(request: Request) {
   const { labeled, total, ids } = await gather(ctx.supabase, dept);
   const { data: g, error } = await ctx.supabase.from("dept_guidance").select("lessons, good_n, bad_n, updated_at").eq("dept", dept).maybeSingle();
   const keyed = await keyedCalls(ctx.supabase, dept);
+  const calibration = await refreshCalibration(ctx.supabase, ctx.orgId, dept, keyed);
   return NextResponse.json({
     setup: error && /dept_guidance|lead_results/.test(error.message) ? "Run supabase/dept-learning.sql in the Supabase SQL Editor first." : null,
     total,
@@ -136,6 +170,7 @@ export async function GET(request: Request) {
     lessons: (g as { lessons: string | null } | null)?.lessons ?? null,
     updated_at: (g as { updated_at: string } | null)?.updated_at ?? null,
     keyed: keyed.length,
+    calibration,
     // Every graded call of this department plus the answer-key calls: what "Regrade" re-grades.
     regradeIds: [...new Set([...ids, ...keyed.map((k) => k.call_id)])],
     breakdown: await breakdownOf(ctx.supabase, keyed),
@@ -181,7 +216,8 @@ export async function POST(request: Request) {
 
   // The manager's answer key: where the grader and the manager disagree, so the lessons can correct how calls are scored too.
   const keyedNow = await keyedCalls(supabase, dept);
-  const calib = (await breakdownOf(supabase, keyedNow)).filter((b) => b.misses.length);
+  // Score numbers (script score, application verification) are moved onto the manager's scale by calibration, not by lessons.
+  const calib = (await breakdownOf(supabase, keyedNow)).filter((b) => b.misses.length && b.item !== "script" && b.item !== "app_pct");
   const calibBlock = calib.length
     ? `\n\n<answer_key>\nThe manager graded ${keyedNow.length} of these calls by hand. Where the grader's scoring differed from the manager's (manager vs grader, per call):\n${calib
         .map((b) => `${b.label}: agrees ${b.agree}% of ${b.n}\n${b.misses.map((m) => `  - manager "${m.key}", grader "${m.grader}"${m.close ? " (close)" : ""}`).join("\n")}`)
@@ -213,7 +249,8 @@ Rules:
 - Disclaimers and word-for-word script lines are legal requirements. Never write a lesson that makes skipping, rushing or softening them acceptable, even if calls that skipped them did well.
 - Never reward pressure, overstated claims, or pushing a client who was confused or said no clearly.
 - A result also depends on the lead and on luck: only state a lesson when the difference is clear, and say "early pattern" when the numbers are small.
-- No names of reps or clients.`;
+- No names of reps or clients.
+- Never write a lesson about score numbers or how high or low to score (script score, application verification %): those are calibrated to the manager's scale separately.`;
 
   const res = await fetch(`${process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com"}/v1/messages`, {
     method: "POST",
@@ -314,6 +351,7 @@ export type DeptLessonsView = {
   lessons: string | null;
   updated_at: string | null;
   keyed: number;
+  calibration: DeptCalibration | null;
   regradeIds: string[];
   breakdown: KeyBreakdown[];
   keyMin: number;

@@ -1,5 +1,5 @@
 import { ROADMAP, scoreOf, slpScoreOf, OUTCOME_LABEL, ENDED_LABEL, type Ended, type Grade, type Outcome } from "@/lib/calls";
-import { openerAppPct, openerDisclaimers, rebuttalIsGood } from "@/lib/gradeOpener";
+import { openerAppPct, openerDisclaimers, rebuttalCredit } from "@/lib/gradeOpener";
 
 /*
   The answer key: calls a manager has graded by hand, once. Every new grader
@@ -166,7 +166,7 @@ export function compare(key: BenchKey, g: Grade, coachMatch: number | null): Ben
   if (key.rebuttals) {
     const rb = o?.rebuttals ?? [];
     // From the rows, so a change to what counts as good reaches every call already graded.
-    const good = rb.filter(rebuttalIsGood).length;
+    const good = rb.reduce((n, r) => n + rebuttalCredit(r), 0);
     const gv = !rb.length ? "none" : good / rb.length >= 0.75 ? "good" : good / rb.length >= 0.4 ? "mixed" : "poor";
     const order = ["poor", "mixed", "good"];
     const d = key.rebuttals === "none" || gv === "none" ? (key.rebuttals === gv ? 0 : 9) : Math.abs(order.indexOf(gv) - order.indexOf(key.rebuttals));

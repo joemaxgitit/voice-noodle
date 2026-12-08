@@ -1,5 +1,6 @@
 import { paceNotes, paceOf } from "./pace";
-import { finishOpener, openerPrompt, OPENER_SCHEMA } from "./gradeOpener";
+import { finishOpener, openerAppPct, openerPrompt, OPENER_SCHEMA } from "./gradeOpener";
+import type { DeptCalibration } from "./calibration";
 import { jsonrepair } from "jsonrepair";
 import { clockify, hardshipScoreOf, lineScoreOf, type CoachNow, type Ended, type LoanAsk, type Objection } from "@/lib/calls";
 
@@ -2104,6 +2105,14 @@ async function gradeOpenerCall(
     }
     let result = finishOpener(raw);
     if (!result.sections.length) throw new Error("The grade came back empty. Try again.");
+    // Onto the opener manager's scale, as learned from the answer key (lib/calibration.ts). Before supabase/dept-calibration.sql: raw.
+    const { data: calRow } = await supabase.from("dept_guidance").select("calibration").eq("dept", "openers").maybeSingle().then((r) => r, () => ({ data: null }));
+    const cal = (calRow as { calibration: DeptCalibration | null } | null)?.calibration ?? null;
+    if (cal?.script) result.score_cal = { a: cal.script.a, b: cal.script.b };
+    if (result.opener) {
+      if (cal?.app) result.opener.app_cal = { a: cal.app.a, b: cal.app.b };
+      result.opener.script_pct = openerAppPct(result.opener);
+    }
     result = clockify(result);
     const repSpeaker = (result.speaker_roles || []).find((x) => x.role === "rep")?.speaker ?? null;
     result.pace = paceOf(p.transcript, repSpeaker, result.sections);

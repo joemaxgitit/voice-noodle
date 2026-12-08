@@ -372,6 +372,8 @@ export const hardshipTargetLabel = (target?: string) =>
   target === "renew" ? "target 2–4 min (renew)" : target === "cut_short" ? "not timed -- the client had to go" : "target 8–12 min";
 
 export type Grade = {
+  /** Openers: the line that moves the script score onto the manager's scale (lib/calibration.ts). */
+  score_cal?: { a: number; b: number } | null;
   speaker_roles: { speaker: string; role: Role }[];
   summary: string;
   furthest_point: string;
@@ -866,14 +868,17 @@ export function resolveRoles(
  * client hung up, the call was transferred) are left out rather than counted
  * as misses -- otherwise every short call grades as a failure.
  */
-export function scoreOf(grade: Grade): number | null {
+export function scoreOf(grade: Grade, raw = false): number | null {
   const reached = grade.sections.filter((s) => s.status !== "not_reached");
   if (reached.length === 0) return null;
   const points = reached.reduce(
     (sum, s) => sum + (typeof s.credit === "number" ? Math.max(0, Math.min(100, s.credit)) / 100 : s.status === "hit" ? 1 : s.status === "partial" ? 0.5 : 0),
     0
   );
-  return Math.round((100 * points) / reached.length);
+  const v = Math.round((100 * points) / reached.length);
+  // Openers: moved onto the manager's scale (lib/calibration.ts).
+  const cal = raw ? null : grade.score_cal;
+  return cal ? Math.max(0, Math.min(100, Math.round(cal.a + cal.b * v))) : v;
 }
 
 /** 0-100 from the emotional roadmap: landed = full, partly = half. Stages the
