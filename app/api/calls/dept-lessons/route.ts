@@ -177,6 +177,15 @@ export async function POST(request: Request) {
     .map((m) => `${m.group} / ${m.label}${LOWER_IS_BETTER.has(m.label) ? " (lower is better)" : ""}: good calls ${m.good}% (${m.nGood}) vs bad calls ${m.bad}% (${m.nBad})`)
     .join("\n");
 
+  // The manager's answer key: where the grader and the manager disagree, so the lessons can correct how calls are scored too.
+  const keyedNow = await keyedCalls(supabase, dept);
+  const calib = (await breakdownOf(supabase, keyedNow)).filter((b) => b.misses.length);
+  const calibBlock = calib.length
+    ? `\n\n<answer_key>\nThe manager graded ${keyedNow.length} of these calls by hand. Where the grader's scoring differed from the manager's (manager vs grader, per call):\n${calib
+        .map((b) => `${b.label}: agrees ${b.agree}% of ${b.n}\n${b.misses.map((m) => `  - manager "${m.key}", grader "${m.grader}"${m.close ? " (close)" : ""}`).join("\n")}`)
+        .join("\n")}\n</answer_key>`
+    : "";
+
   const prompt = `You are helping ${w.who} learn what separates good calls from bad ones, judged by what actually happened afterwards. The calls are ${w.calls}. Every call below was already graded against the company's script.
 
 GOOD = ${w.good}. BAD = ${w.bad}.
@@ -192,10 +201,10 @@ ${good.slice(0, PER_GROUP).map((c, i) => `#${i + 1}\n${digestCall(c)}`).join("\n
 
 <bad_calls>
 ${bad.slice(0, PER_GROUP).map((c, i) => `#${i + 1}\n${digestCall(c)}`).join("\n\n")}
-</bad_calls>
+</bad_calls>${calibBlock}
 
-Write 3 to 8 lessons the call grader can apply to future calls of this kind. Each lesson:
-- one plain sentence about what the rep did (or what the client showed) that tends to come before a good or a bad result;
+Write 3 to 10 lessons the call grader can apply to future calls of this kind.${calib.length ? ` Include, first, a lesson for each answer-key item where the grader is clearly off from the manager (a consistent lean, e.g. the grader calls rebuttals "good" where the manager says "mixed"): say how to score that item so it matches the manager's standard. The manager's answer key is the standard for how to score; don't contradict it.` : ""} Each lesson:
+- one plain sentence about what the rep did (or what the client showed) that tends to come before a good or a bad result, or how to score an item to match the manager;
 - support: the evidence in a few words, with counts where you can ("tie-down after the rebuttal in 9/12 good calls vs 3/11 bad").
 Rules:
 - Only patterns that genuinely differ between the groups. Don't restate the script or general advice.
@@ -255,7 +264,7 @@ Rules:
     the manager at least about as often as with the lessons before. Each test
     re-grades every keyed call (about 20 cents a call).
   */
-  const keyed = await keyedCalls(supabase, dept);
+  const keyed = keyedNow;
   if (keyed.length >= BENCH_MIN) {
     const { data: cur } = await supabase.from("dept_guidance").select("lessons, key_agreement, key_hash").eq("dept", dept).maybeSingle();
     const c = cur as { lessons: string | null; key_agreement: number | null; key_hash: string | null } | null;

@@ -5,18 +5,20 @@ import { createClient } from "@/lib/supabase/client";
 import { LOWER_IS_BETTER, type DeptMetric, type LearnDept } from "@/lib/deptLearning";
 import type { DeptLessonsView } from "@/app/api/calls/dept-lessons/route";
 
-const WORDS: Record<LearnDept, { good: string; bad: string; intro: string }> = {
+const WORDS: Record<LearnDept, { good: string; bad: string; intro: string; id: string }> = {
   openers: {
     good: "Submitted",
     bad: "Pending",
+    id: "a lead ID or phone number",
     intro:
-      "Every opener call is matched by lead ID. Submitted: the application was submitted (or the loan approved, or Sales enrolled the lead). Pending: anything else -- not interested, a callback, a hang-up, a call that ended mid-application -- until that lead gets submitted on a later call. No client ID and not-the-client calls don't count either way.",
+      "Every opener call is matched to the client by lead ID or phone number. Submitted: the application was submitted (or the loan approved, or Sales enrolled the lead). Pending: anything else -- not interested, a callback, a hang-up, a call that ended mid-application -- until that lead gets submitted on a later call. No client ID and not-the-client calls don't count either way.",
   },
   service: {
     good: "Stayed",
     bad: "Cancelled",
+    id: "a client ID or phone number",
     intro:
-      "Every account-manager call is matched by lead ID to what the client did next. Stayed: 6+ payments, graduated, or still with us 90 days after the call. Cancelled: the client cancelled after the call (or within a week before it -- a save that didn't work).",
+      "Every account manager call is matched to the client by client ID or phone number, then to what the client did next. Stayed: the client made 6+ payments, graduated, or is still in the program 90 days after the call. Cancelled: the client cancelled after the call, or within a week before it (a retention call that didn't save them).",
   },
 };
 
@@ -32,7 +34,30 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
   const supabase = createClient();
   const [d, setD] = useState<DeptLessonsView | null>(null);
   const [error, setError] = useState("");
+  const [tuning, setTuning] = useState("");
+  const [reload, setReload] = useState(0);
   const w = WORDS[dept];
+
+  /** Writes new lessons now (outcomes + the answer key), tested on the answer key before they go live. */
+  async function retune() {
+    if (!d) return;
+    const est = 0.15 + (d.keyed >= d.keyMin ? d.keyed * 2 * 0.2 : 0);
+    if (!confirm(`Retune the grader now from ${d.good + d.bad} calls with results and ${d.keyed} answer-key calls? About $${est.toFixed(2)}. New lessons only go live if they agree with the answer key at least as well as now.`)) return;
+    setTuning("Retuning -- this takes a few minutes. Keep this page open.");
+    const token = (await supabase.auth.getSession()).data.session?.access_token ?? "";
+    const res = await fetch("/api/calls/dept-lessons", { method: "POST", headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ dept, auto: false }) });
+    const j = (await res.json().catch(() => ({}))) as { error?: string; skipped?: string; held?: boolean; candidate?: number; current?: number; saved?: boolean };
+    setTuning(
+      j.error
+        ? `Couldn't retune: ${j.error}`
+        : j.skipped
+          ? `Not retuned: ${j.skipped}.`
+          : j.held
+            ? `New lessons held back: ${j.candidate}% agreement with them vs ${j.current}% now. The current lessons stay.`
+            : "Done -- new lessons are live."
+    );
+    setReload((n) => n + 1);
+  }
 
   useEffect(() => {
     let off = false;
@@ -49,7 +74,7 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
       off = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dept]);
+  }, [dept, reload]);
 
   return (
     <main className="shell" style={{ maxWidth: 1000 }}>
@@ -79,13 +104,21 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
             </p>
             {(d.good < d.min || d.bad < d.min) && (
               <p className="muted" style={{ marginBottom: 0 }}>
-                The grader starts learning once there are {d.min} of each ({Math.max(0, d.min - d.good)} more {w.good.toLowerCase()} and {Math.max(0, d.min - d.bad)} more {w.bad.toLowerCase()} to go). Calls without a lead ID can&rsquo;t be matched.
+                The grader starts learning once there are {d.min} of each ({Math.max(0, d.min - d.good)} more {w.good.toLowerCase()} and {Math.max(0, d.min - d.bad)} more {w.bad.toLowerCase()} to go). Calls without {w.id} can&rsquo;t be matched.
               </p>
             )}
           </section>
 
           <section className="card" style={{ marginTop: 14 }}>
-            <b>What the grader learned</b>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+              <b>What the grader learned</b>
+              {d.good >= d.min && d.bad >= d.min && (
+                <button className="tr-sm" disabled={tuning.startsWith("Retuning")} onClick={() => void retune()}>
+                  Retune now
+                </button>
+              )}
+            </div>
+            {tuning && <p style={{ margin: "6px 0 0" }}>{tuning}</p>}
             {d.lessons ? (
               <>
                 <ul style={{ margin: "8px 0 0", paddingLeft: 18, display: "grid", gap: 6 }}>
