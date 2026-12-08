@@ -38,6 +38,23 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
   const [reload, setReload] = useState(0);
   const w = WORDS[dept];
 
+  /** Re-grades every call of this department with today's rules and lessons, one every 15 seconds. */
+  async function regrade() {
+    if (!d?.regradeIds.length) return;
+    const n = d.regradeIds.length;
+    if (!confirm(`Regrade all ${n} ${dept === "openers" ? "opener" : "service"} calls with the current rules and lessons? About $${(n * 0.2).toFixed(2)}, and about ${Math.ceil((n * 15) / 60) + 2} minutes. Keep this page open.`)) return;
+    const token = (await supabase.auth.getSession()).data.session?.access_token ?? "";
+    let failed = 0;
+    for (let i = 0; i < n; i++) {
+      setTuning(`Regrading ${i + 1} of ${n}… keep this page open.`);
+      const res = await fetch("/api/calls/grade", { method: "POST", headers: { Authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ callId: d.regradeIds[i], full: true }) }).catch(() => null);
+      if (!res || !res.ok) failed++;
+      if (i < n - 1) await new Promise((r) => setTimeout(r, 15_000));
+    }
+    setTuning(`Sent all ${n} calls${failed ? ` (${failed} didn't start -- try again later)` : ""}. Grades finish over the next couple of minutes; refresh to see the new numbers.`);
+    setTimeout(() => setReload((x) => x + 1), 120_000);
+  }
+
   /** Writes new lessons now (outcomes + the answer key), tested on the answer key before they go live. */
   async function retune() {
     if (!d) return;
@@ -113,7 +130,7 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
               <b>What the grader learned</b>
               {d.good >= d.min && d.bad >= d.min && (
-                <button className="tr-sm" disabled={tuning.startsWith("Retuning")} onClick={() => void retune()}>
+                <button className="tr-sm" disabled={/^(Regrading|Retuning)/.test(tuning)} onClick={() => void retune()}>
                   Retune now
                 </button>
               )}
@@ -156,6 +173,15 @@ export default function DeptInsights({ dept }: { dept: LearnDept }) {
               )}
             </p>
             {d.test?.last_test && <p style={{ margin: "6px 0 0" }}>{d.test.last_test}</p>}
+            {d.regradeIds?.length > 0 && (
+              <p style={{ margin: "8px 0 0" }}>
+                <button className="tr-sm" disabled={/^(Regrading|Retuning)/.test(tuning)} onClick={() => void regrade()}>
+                  Regrade all {d.regradeIds.length} calls
+                </button>{" "}
+                <small className="muted">With today&rsquo;s rules and lessons, so the breakdown below shows where things stand now.</small>
+              </p>
+            )}
+            {/^(Regrading|Sent all)/.test(tuning) && <p style={{ margin: "6px 0 0" }}>{tuning}</p>}
             {d.breakdown?.length > 0 && (
               <>
                 <p className="muted" style={{ margin: "12px 0 4px", fontSize: 13 }}>

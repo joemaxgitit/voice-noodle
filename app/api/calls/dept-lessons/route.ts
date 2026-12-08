@@ -31,7 +31,7 @@ const isDept = (d: unknown): d is LearnDept => d === "service" || d === "openers
 async function gather(supabase: Supa, dept: LearnDept) {
   const { data: sc } = await supabase.from("scripts").select("id, team");
   const ids = ((sc || []) as { id: string; team: string | null }[]).filter((s) => (dept === "openers" ? s.team === "openers" : s.team === "ams")).map((s) => s.id);
-  if (!ids.length) return { labeled: [], total: 0 };
+  if (!ids.length) return { labeled: [], total: 0, ids: [] as string[] };
   const q = (cols: string) =>
     supabase.from("calls").select(cols).in("script_id", ids).eq("status", "graded").neq("source", "roleplay").not("grade", "is", null).order("created_at", { ascending: false }).limit(600);
   // The phone column comes with supabase/call-phone.sql; before that, lead IDs only.
@@ -50,7 +50,7 @@ async function gather(supabase: Supa, dept: LearnDept) {
     const { data: r } = await supabase.rpc("phone_results", { p_phones: phones.slice(i, i + 300) });
     for (const x of (r || []) as (Omit<LeadResult, "lead"> & { phone: string })[]) leads.set(`p:${x.phone}`, { ...x, lead: `p:${x.phone}` });
   }
-  return { labeled: labelCalls(dept, calls, leads), total: calls.length };
+  return { labeled: labelCalls(dept, calls, leads), total: calls.length, ids: calls.map((c) => c.id) };
 }
 
 /**
@@ -123,7 +123,7 @@ export async function GET(request: Request) {
   if (ctx instanceof NextResponse) return ctx;
   const dept = new URL(request.url).searchParams.get("dept");
   if (!isDept(dept)) return NextResponse.json({ error: "Which department?" }, { status: 400 });
-  const { labeled, total } = await gather(ctx.supabase, dept);
+  const { labeled, total, ids } = await gather(ctx.supabase, dept);
   const { data: g, error } = await ctx.supabase.from("dept_guidance").select("lessons, good_n, bad_n, updated_at").eq("dept", dept).maybeSingle();
   const keyed = await keyedCalls(ctx.supabase, dept);
   return NextResponse.json({
@@ -136,6 +136,8 @@ export async function GET(request: Request) {
     lessons: (g as { lessons: string | null } | null)?.lessons ?? null,
     updated_at: (g as { updated_at: string } | null)?.updated_at ?? null,
     keyed: keyed.length,
+    // Every graded call of this department plus the answer-key calls: what "Regrade" re-grades.
+    regradeIds: [...new Set([...ids, ...keyed.map((k) => k.call_id)])],
     breakdown: await breakdownOf(ctx.supabase, keyed),
     keyMin: BENCH_MIN,
     test: await ctx.supabase
@@ -312,6 +314,7 @@ export type DeptLessonsView = {
   lessons: string | null;
   updated_at: string | null;
   keyed: number;
+  regradeIds: string[];
   breakdown: KeyBreakdown[];
   keyMin: number;
   test: { key_agreement: number | null; last_test: string | null } | null;
