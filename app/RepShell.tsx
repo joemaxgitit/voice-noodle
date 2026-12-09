@@ -269,6 +269,10 @@ export default function RepShell({
             {!(data?.scripts || []).some((sc) => sc.id === loops[0]?.script_id) && group("loops", "Loops", "loop", loops)}
           </div>
 
+          {/* The official scripts as PDFs, to read and print (lib/library.ts). Sales for now. */}
+          {data && data.team !== "ams" && data.team !== "openers" && (
+            <div className="af-group">{item("library", "/library", es ? "Biblioteca de guiones" : "Script library", "script", path.startsWith("/library"))}</div>
+          )}
           {/* Only for a rep a manager has put into training. */}
           {/* Only once a manager has sent feedback on a call. */}
           {!!data?.feedback && (
