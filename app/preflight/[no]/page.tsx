@@ -93,7 +93,7 @@ export default function PreflightExercise() {
       </Link>
       <h1 style={{ marginBottom: 4 }}>{client.name}</h1>
       <p className="muted" style={{ marginTop: 0 }}>
-        {client.city} · age {client.age} · CRM ID <b>{client.crm_id}</b> · Bolton tab: <b>{usd(client.bolton.payment)} × {client.bolton.term}</b>
+        {client.city} · age {client.age} · CRM ID <b>{client.crm_id}</b>
       </p>
 
       {result && (
@@ -120,8 +120,8 @@ export default function PreflightExercise() {
             </a>
             ).
           </li>
-          <li>Work the Debt / Creditors tab below: push every unsecured debt over $100 to Yes, push No what can&rsquo;t be enrolled, fix wrong balances and Whose, and add any debt the CRM missed.</li>
-          <li>Write your Special Notes, the story, and your preflight numbers, then hand it in.</li>
+          <li>Work the Debt / Creditors tab below: push every unsecured debt over $100 to Yes, push No what can&rsquo;t be enrolled (joint accounts stay No until we have the other person&rsquo;s credit report), fix wrong balances and Whose, and add any debt the CRM missed.</li>
+          <li>Get the Bolton quote from the CRM&rsquo;s Bolton tab, then write your Special Notes, the story, and your preflight numbers, and hand it in.</li>
         </ol>
       </section>
 

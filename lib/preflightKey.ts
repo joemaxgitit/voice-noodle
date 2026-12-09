@@ -3,6 +3,8 @@ export type PreflightKey = {
   rows: Record<string, { push: "Yes" | "No"; bal: number }>;
   missing: { acct: string; bal: number; pay: number; cred: string };
   numbers: Record<string, number>;
+  /** The real Bolton quote from the CRM, once known; until then the rep's own quote is used for the Bolton-based numbers. */
+  bolton?: { payment: number; term: number };
 };
 export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
  "1": {
@@ -28,7 +30,7 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
     "bal": 2945
    },
    "542418669021": {
-    "push": "Yes",
+    "push": "No",
     "bal": 1455
    },
    "4128440019936620": {
@@ -127,18 +129,14 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "cred": "MEDICAL DATA SYS"
   },
   "numbers": {
-   "accts": 15,
-   "balance": 15875,
-   "minimum": 460,
+   "accts": 14,
+   "balance": 14420,
+   "minimum": 415,
    "true_total": 17845,
    "true_payment": 510,
-   "program_cost": 9525,
-   "ytp": 16,
-   "dn": 63500,
-   "savings_monthly": 142.5,
-   "savings_total": 4275,
-   "program_savings": 6350,
-   "two_pct": 317.5
+   "ytp": 14,
+   "dn": 57680,
+   "two_pct": 288.4
   }
  },
  "2": {
@@ -260,12 +258,8 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "minimum": 425,
    "true_total": 14195,
    "true_payment": 465,
-   "program_cost": 7490.88,
    "ytp": 12,
    "dn": 49940,
-   "savings_monthly": 112.88,
-   "savings_total": 2709.12,
-   "program_savings": 4994.12,
    "two_pct": 249.7
   }
  },
@@ -360,12 +354,8 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "minimum": 395,
    "true_total": 22315,
    "true_payment": 440,
-   "program_cost": 12048.12,
    "ytp": 20,
    "dn": 80320,
-   "savings_monthly": 60.33,
-   "savings_total": 2171.88,
-   "program_savings": 8031.88,
    "two_pct": 401.6
   }
  },
@@ -373,11 +363,11 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
   "rows": {
    "3747281190": {
     "push": "Yes",
-    "bal": 2140
+    "bal": 1140
    },
    "798142201163": {
     "push": "No",
-    "bal": 2140
+    "bal": 1140
    },
    "412065993318": {
     "push": "No",
@@ -401,14 +391,14 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "601100734418": {
     "push": "Yes",
-    "bal": 6845
+    "bal": 2845
    },
    "UP7742910385": {
     "push": "Yes",
-    "bal": 5960
+    "bal": 2960
    },
    "542418833107": {
-    "push": "Yes",
+    "push": "No",
     "bal": 5120
    },
    "3308812274": {
@@ -421,7 +411,7 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "4128660031527740": {
     "push": "Yes",
-    "bal": 3710
+    "bal": 1710
    },
    "414720091168": {
     "push": "No",
@@ -429,11 +419,11 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "517805774412": {
     "push": "Yes",
-    "bal": 2940
+    "bal": 1940
    },
    "604578214496": {
     "push": "Yes",
-    "bal": 2310
+    "bal": 1310
    },
    "5280442216093318": {
     "push": "Yes",
@@ -457,7 +447,7 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "000264418873": {
     "push": "Yes",
-    "bal": 2385
+    "bal": 1385
    },
    "446542007731": {
     "push": "Yes",
@@ -465,7 +455,7 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "4447961183327012": {
     "push": "Yes",
-    "bal": 1268
+    "bal": 768
    },
    "444796118332": {
     "push": "No",
@@ -497,28 +487,24 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    },
    "LC88201377": {
     "push": "Yes",
-    "bal": 7925
+    "bal": 2925
    }
   },
   "missing": {
    "acct": "LC88201377",
-   "bal": 7925,
+   "bal": 2925,
    "pay": 0,
    "cred": "LENDINGCLUB BANK"
   },
   "numbers": {
-   "accts": 15,
-   "balance": 45258,
-   "minimum": 1135,
-   "true_total": 59495,
-   "true_payment": 1535,
-   "program_cost": 27168,
-   "ytp": 45,
-   "dn": 181032,
-   "savings_monthly": 569,
-   "savings_total": 27312,
-   "program_savings": 18090,
-   "two_pct": 905.16
+   "accts": 14,
+   "balance": 21638,
+   "minimum": 585,
+   "true_total": 40995,
+   "true_payment": 1139,
+   "ytp": 22,
+   "dn": 86552,
+   "two_pct": 432.76
   }
  },
  "5": {
@@ -608,12 +594,8 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "minimum": 50,
    "true_total": 22725,
    "true_payment": 155,
-   "program_cost": 8940,
    "ytp": 15,
    "dn": 59600,
-   "savings_monthly": -322.5,
-   "savings_total": -7740,
-   "program_savings": 5960,
    "two_pct": 298
   }
  }

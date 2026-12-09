@@ -8,10 +8,12 @@
   as the CRM starts them -- mistakes planted on purpose.
 */
 export type CrmRow = [string, string, string, string, "Yes" | "No", number, number, number];
-export type PreflightClient = { no: number; name: string; city: string; age: number; crm_id: string; bolton: { payment: number; term: number }; rows: CrmRow[] };
+export type PreflightClient = { no: number; name: string; city: string; age: number; crm_id: string; rows: CrmRow[] };
 
 /** The numbers a rep fills in, in Special Notes order. */
 export const NUMBER_FIELDS: { key: string; label: string; money?: boolean }[] = [
+  { key: "bolton_payment", label: "Bolton payment (from the CRM)", money: true },
+  { key: "bolton_term", label: "Bolton term (months)" },
   { key: "true_total", label: "True unsecured total", money: true },
   { key: "true_payment", label: "True unsecured payment", money: true },
   { key: "program_cost", label: "Bolton program cost", money: true },
@@ -33,10 +35,6 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
   "city": "Columbus, OH",
   "age": 44,
   "crm_id": "000001",
-  "bolton": {
-   "payment": 317.5,
-   "term": 30
-  },
   "rows": [
    [
     "ROCKET MORTGAGE",
@@ -316,10 +314,6 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
   "city": "Phoenix, AZ",
   "age": 33,
   "crm_id": "000002",
-  "bolton": {
-   "payment": 312.12,
-   "term": 24
-  },
   "rows": [
    [
     "DESERT VISTA CU",
@@ -579,10 +573,6 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
   "city": "Tampa, FL",
   "age": 52,
   "crm_id": "000003",
-  "bolton": {
-   "payment": 334.67,
-   "term": 36
-  },
   "rows": [
    [
     "SUNCOAST CU",
@@ -772,10 +762,6 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
   "city": "Round Rock, TX",
   "age": 55,
   "crm_id": "000004",
-  "bolton": {
-   "payment": 566,
-   "term": 48
-  },
   "rows": [
    [
     "JEFFERSNCP",
@@ -783,7 +769,7 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "3747281190",
     "Yes",
-    2140,
+    1140,
     0,
     0
    ],
@@ -793,7 +779,7 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "798142201163",
     "Yes",
-    2140,
+    1140,
     0,
     2500
    ],
@@ -853,9 +839,9 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "601100734418",
     "Yes",
-    6245,
-    205,
-    7000
+    2245,
+    85,
+    3000
    ],
    [
     "UPSTART",
@@ -863,8 +849,8 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "UP7742910385",
     "Yes",
-    5960,
-    236,
+    2960,
+    118,
     0
    ],
    [
@@ -903,9 +889,9 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "4128660031527740",
     "Yes",
-    3710,
-    112,
-    4000
+    1710,
+    52,
+    2000
    ],
    [
     "JPMCB CARD",
@@ -923,9 +909,9 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "517805774412",
     "Yes",
-    2940,
-    98,
-    3000
+    1940,
+    65,
+    2000
    ],
    [
     "SYNCB/AMAZON",
@@ -933,9 +919,9 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "604578214496",
     "Yes",
-    2310,
-    80,
-    2500
+    1310,
+    45,
+    1500
    ],
    [
     "BLUEBONNET1",
@@ -993,9 +979,9 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "000264418873",
     "No",
-    2385,
-    75,
-    3500
+    1385,
+    45,
+    1500
    ],
    [
     "WELLS FARGO",
@@ -1013,7 +999,7 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "Individual",
     "4447961183327012",
     "Yes",
-    1268,
+    768,
     0,
     0
    ],
@@ -1095,10 +1081,6 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
   "city": "Fayetteville, NC",
   "age": 67,
   "crm_id": "000005",
-  "bolton": {
-   "payment": 372.5,
-   "term": 24
-  },
   "rows": [
    [
     "PHH MORTGAGE",
