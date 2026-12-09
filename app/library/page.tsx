@@ -16,7 +16,10 @@ export default function Library() {
   const data = useShell(readViewAs()?.id);
   const frame = useRef<HTMLIFrameElement>(null);
   const dept = deptOfTeam(data?.team);
-  const docs = LIBRARY.filter((d) => d.dept === dept);
+  // The language being read comes first; the other one follows.
+  const all = LIBRARY.filter((d) => d.dept === dept);
+  const mine = (d: (typeof all)[number]) => (d.lang ?? "en") === (es ? "es" : "en");
+  const docs = [...all.filter(mine), ...all.filter((d) => !mine(d))];
 
   const print = (slug: string) => {
     const f = frame.current;
@@ -41,7 +44,11 @@ export default function Library() {
       {!data && <p className="muted">{es ? "Cargando…" : "Loading…"}</p>}
       {data && !docs.length && <p className="muted">{es ? "Todavía no hay nada aquí." : "Nothing here yet."}</p>}
       <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
-        {docs.map((d) => (
+        {docs.map((d, i) => (
+          <div key={d.slug} style={{ display: "contents" }}>
+          {i > 0 && mine(docs[i - 1]) && !mine(d) && (
+            <h2 style={{ fontSize: 16, margin: "12px 0 0" }}>{(d.lang ?? "en") === "es" ? "Español" : "English"}</h2>
+          )}
           <section key={d.slug} className="card row" style={{ justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div>
               <b>{d.title}</b>
@@ -58,6 +65,7 @@ export default function Library() {
               </button>
             </span>
           </section>
+          </div>
         ))}
       </div>
       <iframe ref={frame} title="print" style={{ position: "fixed", width: 0, height: 0, border: 0, right: 0, bottom: 0 }} />
