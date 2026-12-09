@@ -221,6 +221,10 @@ function ScriptTree({ path, dept }: { path: string; dept: DeptView }) {
               "script",
               <>
                 {link(`/admin?script=${sc.id}`, "All sections", curScript === sc.id && !curModule)}
+                {/* The whole script on one page, to read or print (the rep side's full script). */}
+                <a href={`/script/${sc.id}`} target="_blank" rel="noopener" className="rs-sublink">
+                  <span>Full script ↗</span>
+                </a>
                 {mods.map((m) => link(`/admin?script=${sc.id}&module=${m.id}`, m.title, curModule === m.id))}
               </>
             )}
