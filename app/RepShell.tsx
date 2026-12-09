@@ -271,6 +271,10 @@ export default function RepShell({
 
           {/* Every published training video for their team (lib/training.ts materials). */}
           <div className="af-group">{item("videos", "/videos", es ? "Capacitación" : "Training", "cap", path.startsWith("/videos"))}</div>
+          {/* Preflight practice: five practice clients to work the Debt tab and preflight numbers on (lib/preflight.ts). Sales only. */}
+          {data && data.team !== "ams" && data.team !== "openers" && (
+            <div className="af-group">{item("preflight", "/preflight", es ? "Práctica de preflight" : "Preflight practice", "table", path.startsWith("/preflight"))}</div>
+          )}
           {/* The official scripts as PDFs, to read and print (lib/library.ts). Sales for now. */}
           {data && data.team !== "ams" && data.team !== "openers" && (
             <div className="af-group">{item("library", "/library", es ? "Biblioteca de guiones" : "Script library", "script", path.startsWith("/library"))}</div>

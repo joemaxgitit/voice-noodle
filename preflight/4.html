@@ -1,0 +1,2607 @@
+<!-- MCL_BEGIN_REPORT:CREDIT_REPORT -->
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <title>INFILE CREDIT REPORT</title>
+    <style type="text/css">body
+{
+	font-size: 9pt;
+	font-family: Arial;
+}
+.reportbody
+{
+	font-size: 9pt;
+	color: Black;
+	font-family: Arial, 'Arial Narrow'
+}
+.reportlabel
+{
+	font-weight: bold;
+	font-size: 8pt;
+	color: Black;
+	font-family: Arial;
+}
+.reportsection
+{
+	font-weight: bold;
+	font-size: 9pt;
+	margin-bottom: 0px;
+	color: White;
+	font-family: Arial;
+	background-color: darkcyan;
+}
+.reporttitle
+{
+	font-size: 12pt;
+	color: Black;
+	font-family: 'Arial Black';
+}
+td.invoiceheader
+{
+	font-weight: normal;
+	font-size: 12pt;
+	color: Black;
+	font-family: 'Courier New', Arial;
+}
+.reportheaderlabel
+{
+	font-weight: bold;
+	font-size: 7pt;
+	color: Black;
+	line-height: 7pt;
+	font-family: Arial;
+	background-color: lightblue;
+}
+td
+{
+	font-size: 9pt;
+	color: Black;
+	font-family: Arial;
+}
+.reportbody2
+{
+	font-size: 9pt;
+	color: Black;
+	padding-top: 0px;
+	background-color: seashell;
+}
+.historytable
+{
+}
+.footer
+{
+	font-size: 6pt;
+	color: Black;
+	line-height: 6pt;
+	font-family: 'Arial Narrow';
+}
+.reportTableBorder 
+{ 
+	border-collapse: separate; 
+	border-right: groove 1px DarkGray; 
+	border-bottom: groove 1px DarkGray; 
+}
+.reportTableBorder td, .reportTableBorder th 
+{ 
+	border: groove 1px white; 
+}
+.reportTableNoBorder 
+{ 
+	border: 0px; 
+}
+.reportTableNoBorder td, .reportTableNoBorder th 
+{ 
+	border: 0px; 
+}
+.cbcreportsection
+{
+	font-weight: bold;
+	font-size: 8.5pt;
+}
+.cbc-report-section-divider
+{
+	height: 2px;
+	border-width: 0;
+	color: Black;
+	background-color: Black;
+}
+BODY
+{
+    FONT-SIZE: 9pt;
+    FONT-FAMILY: Arial
+}
+.reportbody
+{
+    FONT-SIZE: 9pt;
+    COLOR: black;
+    FONT-FAMILY: Arial, 'Arial Narrow'
+}
+.reportlabel
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 8pt;
+    COLOR: black;
+    FONT-FAMILY: Arial
+}
+.reportsection
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 9pt;
+    MARGIN-BOTTOM: 0px;
+    COLOR: white;
+    FONT-FAMILY: 'Arial';
+    BACKGROUND-COLOR: darkcyan
+}
+.reporttitle
+{
+    FONT-SIZE: 12pt;
+    COLOR: black;
+    FONT-FAMILY: 'Arial Black'
+}
+TD.invoiceheader
+{
+    FONT-WEIGHT: normal;
+    FONT-SIZE: 12pt;
+    COLOR: black;
+    FONT-FAMILY: 'Courier New', Arial
+}
+.reportheaderlabel
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 7pt;
+    COLOR: black;
+    LINE-HEIGHT: 7pt;
+    FONT-FAMILY: Arial;
+    BACKGROUND-COLOR: lightblue
+}
+TD
+{
+    FONT-SIZE: 9pt;
+    COLOR: black;
+    FONT-FAMILY: Arial
+}
+.reportbody2
+{
+    FONT-SIZE: 9pt;
+    COLOR: black;
+    PADDING-TOP: 0px;
+    BACKGROUND-COLOR: seashell
+}
+.historytable
+{
+}
+.footer
+{
+    FONT-SIZE: 6pt;
+    COLOR: black;
+    LINE-HEIGHT: 6pt;
+    FONT-FAMILY: 'Arial Narrow'
+}</style><style type="text/css">
+				/*&lt;![CDATA[*/
+				.mcl-table-format  { border-width: 0; width: 100%; border-collapse: collapse; }.reportbody  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.reportlabel  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.reporthyperlink  { color: blue; text-decoration: underline; }.reportsection  { font-weight: bold; font-size: 9pt; color: white; font-family: Arial; background-color: darkcyan; }.reporttitle  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.invoiceheader  { font-weight: normal; font-size: 12pt; color: black; font-family: 'Courier New', Arial; }.reportheaderlabel  { font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; background-color: lightblue; }.reportbody2  { font-size: 9pt; color: black; background-color: seashell; }.footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.reportTableBorder  { border-collapse: separate; border-right-style: groove; border-right-width: 1px; border-right-color: DarkGray; border-bottom-style: groove; border-bottom-width: 1px; border-bottom-color: DarkGray; }.reportTableBorder th, .reportTableBorder td { border-style: groove; border-width: 1px; border-color: white; border-right-color: white; border-bottom-color: white; }.reportTableBorder block { border-top-style: none; border-right-style: none; border-bottom-style: none; border-left-style: none; }.reportTableNoBorder  { border-width: 0px; }.reportTableNoBorder th, .reportTableNoBorder td { border-width: 0px; }.noWrap  { white-space: pre; }.mcl-report-section  { background-color: darkcyan; font-weight: bold; font-size: 9pt; color: white; font-family: Arial; }.mcl-report-header-label  { background-color: lightblue; font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; }.mcl-report-body2  { background-color: seashell; font-size: 9pt; color: black; }.mcl-tradeline-header td { border-collapse: collapse; border-top-style: solid; border-top-color: darkcyan; border-top-width: 1px; border-right-style: solid; border-right-color: darkcyan; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: darkcyan; border-bottom-width: 1px; border-left-style: solid; border-left-color: darkcyan; border-left-width: 1px; }.mcl-section-content-width-ncute  { width: 60%; }.mcl-tu-credit-summary-label  { text-align: right; }.mcl-cell-padding td { padding-top: 2px; padding-bottom: 2px; padding-left: 2px; padding-right: 2px; }.mcl-cell-more-padding td { padding-top: 2px; padding-bottom: 5px; padding-left: 2px; padding-right: 2px; }.mcl-cell-no-padding td { padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-report-body  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.mcl-report-label  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.mcl-hyperlink  { color: blue; text-decoration: underline; }.mcl-hyperlink-help  { color: blue; text-decoration: none; }.mcl-report-title  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.mcl-MLA-disclaimer_dagger  { font-size: 9pt; color: black; font-family: 'Arial Narrow', Arial; font-weight: bold; }.mcl-MLA-disclaimer  { font-size: 8pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-attribute-summary-cell  { font-size: 9pt; }.mcl-checkbox  { width: 14px; height: 14px; outline-color: Black; }.mcl-report-body-ncute  { font-size: 8pt; color: Black; font-family: Arial, 'Arial Narrow'; }.mcl-cell-padding-ncute td { padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; }.mcl-cell-border-ncute td { border-top-style: solid; border-top-color: Gainsboro; border-top-width: 1px; border-right-style: solid; border-right-color: Gainsboro; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: Gainsboro; border-bottom-width: 1px; border-left-style: solid; border-left-color: Gainsboro; border-left-width: 1px; }.mcl-cell-border-ncute block { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-cell-shade-ncute td { background-color: #ECECEC; }.mcl-report-label-ncute  { font-weight: bold; font-size: 10pt; color: Black; font-family: Arial; }.mcl-table-ie-compatibility-ncute  { border-collapse: collapse; margin-left: auto; margin-right: auto; }
+				/*]]&gt;*/
+			</style>
+    <script type="text/javascript">
+      <!--
+				
+				// formPostUtil.js parallels the C# implementation of FormPostUtil
+
+// formPostUtil namespace
+var formPostUtil;
+if (typeof formPostUtil === "undefined") // prevent the formPostUtil variable from being defined more than once. This if-statement is akin to #ifndef in C++ when it comes to including header files.
+	formPostUtil =
+    {
+        /// <summary>
+        /// For MVC. Calls submit on post refresh form.
+        /// </summary>
+        postRefresh: function (/*Window*/ a_window, /*string*/ a_sTarget)
+        {
+            var form = a_window.document.forms["postRefreshForm"];
+
+            var bAvoidSettingTarget = false;
+            if (a_sTarget == "_self")
+            {
+                // The intent here is to detect if the window is a modal dialog.
+                // We assume the window is a modal dialog if it contains <base target='_self' /> within the <head>.
+                // We avoid setting the target attribute so that the form post may rely on <base target='_self' /> 
+                // to target the modal dialog; otherwise, a new popup window gets created if we set target = '_self' 
+                // for the modal dialog.
+                var elemHead = a_window.document.getElementsByTagName("head")[0];
+                if ( elemHead != null )
+                {
+                    var elemBase = elemHead.getElementsByTagName("base")[0];
+                    if ( elemBase != null && elemBase.getAttribute("target") == "_self")
+                        bAvoidSettingTarget = true;
+                }
+            }
+	
+            if (a_sTarget != null && a_sTarget != "" && !bAvoidSettingTarget)
+                form.target = a_sTarget;
+
+            form.submit();
+        },
+
+    	/// <summary>
+    	/// splits a url into its path and argument components
+    	/// </summary>
+    	splitUrl: function (/*string*/ a_sUrl) {
+    		var sPath = "";
+    		var sArgs = "";
+    		var nSplitIndex = a_sUrl.indexOf("?");
+    		if ((nSplitIndex < 0) || (nSplitIndex == a_sUrl.length - 1)) {
+    			sPath = a_sUrl;
+    		}
+    		else if (nSplitIndex == 0) {
+    			sArgs = a_sUrl;
+    		}
+    		else {
+    			var arrSplitUrl = a_sUrl.split("?");
+    			sPath = arrSplitUrl[0];
+    			sArgs = arrSplitUrl[1];
+    		}
+    		return { sPath: sPath, sArgs: sArgs };
+    	},
+
+    	/// <summary>
+    	/// Make an object out of the full url with query arguments
+    	/// </summary>
+    	makeQueryObject: function(/*string*/ a_sUrl)
+    	{
+    		var oReturnValue = {};
+    		var sArgs = this.splitUrl(a_sUrl).sArgs;
+    		var arrNameValuePairs = this.parseQueryArgs(sArgs);
+    		if (arrNameValuePairs == null)
+    			arrNameValuePairs = new Array();
+
+    		for (var i = 0; i < arrNameValuePairs.length; ++i) {
+    			var nameValuePair = arrNameValuePairs[i];
+    			oReturnValue[nameValuePair.Name] = decodeURIComponent(nameValuePair.Value);
+    		}
+    		return oReturnValue;
+    	},
+
+    	/// <summary>
+    	/// Redirects to an Angular page, expecting a single form value of name jsonPayload
+		/// and value of a stringified JSON object.
+    	/// </summary>
+    	/// <param name="a_windowObj">A reference to the window object</param>
+    	/// <param name="a_sBaseURL">The Base URL to go to</param>
+    	/// <param name="a_sTarget">The window target to post to</param>
+		/// <param name="a_oJsonFormPayload">The JS object that will be stringified and added to the payload</param>
+    	redirectToAngularPage: function (/*object*/a_windowObj, /*string*/a_sBaseURL, /*string*/a_sTarget, /*object*/a_oJsonFormPayload) {
+
+			// Add the form dynamically to the page
+    		var frm = a_windowObj.document.createElement("form");
+    		frm.setAttribute("method", "post");
+    		frm.setAttribute("action", a_sBaseURL);
+    		if (a_sTarget != null && a_sTarget != "")
+    			frm.setAttribute("target", a_sTarget);
+
+			// Add the single input with the json payload
+    		var input = a_windowObj.document.createElement("input");
+    		input.type = "hidden";
+    		input.name = "jsonPayload";
+    		input.value = JSON.stringify(a_oJsonFormPayload);
+    		frm.appendChild(input);
+
+			// Submit and cleanup
+    		a_windowObj.document.body.appendChild(frm);
+    		frm.submit();
+    		try {
+    			a_windowObj.document.body.removeChild(frm); // remove the form because it is no longer needed
+    		}
+    		catch (ex) { }
+    	},
+
+    	/// <summary>
+    	/// Redirects to another page.
+    	/// </summary>
+    	/// <param name="a_windowObj">A reference to the window object</param>
+    	/// <param name="a_sAction">The URL to go to</param>
+    	/// <param name="a_sTarget">The window target to post to</param>
+    	redirect: function(/*object*/a_windowObj, /*string*/a_sAction, /*string*/a_sTarget) {
+    		// Split URL
+    		
+    		var oSplitUrl = this.splitUrl(a_sAction);
+			
+    		var sPath = oSplitUrl.sPath;
+    		var sArgs = oSplitUrl.sArgs;
+
+			
+    		var arrNameValuePairs = this.parseQueryArgs(sArgs);
+    		if (arrNameValuePairs == null)
+    			arrNameValuePairs = new Array();
+
+    		var frm = a_windowObj.document.createElement("form");
+    		frm.setAttribute("method", "post");
+    		frm.setAttribute("action", sPath);
+    		if (a_sTarget != null && a_sTarget != "")
+    			frm.setAttribute("target", a_sTarget);
+
+    		for (var i = 0; i < arrNameValuePairs.length; ++i) {
+    			var nameValuePair = arrNameValuePairs[i];
+    			var input = a_windowObj.document.createElement("input");
+    			input.type = "hidden";
+    			input.name = nameValuePair.Name;
+    			input.value = decodeURIComponent(nameValuePair.Value); // expect the value to be url encoded, so url decode the value here.
+    			frm.appendChild(input);
+    		}
+
+    		a_windowObj.document.body.appendChild(frm);
+    		frm.submit();
+    		try
+    		{
+    			a_windowObj.document.body.removeChild(frm); // remove the form because it is no longer needed
+    		}
+    		catch(ex) {}
+    	},
+
+    	/// <summary>
+    	/// Returns an array of NameValuePair objects if the query arguments are valid; otherwise, returns null.
+    	/// </summary>
+    	/*private*/parseQueryArgs: function( /*string*/a_sQueryArgs) {
+    		if ((a_sQueryArgs == null) || (a_sQueryArgs.length == 0)) return null;
+
+    		var arrNameValueStrings = a_sQueryArgs.split("&");
+
+    		var arrNameValues = new Array();
+    		for (var i = 0; i < arrNameValueStrings.length; ++i) {
+    			var sNameValueString = arrNameValueStrings[i];
+    			if (sNameValueString.length > 0) // if name-value string contains data (i.e. the following is possible: base_url?&arg0=val0&arg1=val1)
+    			{
+    				var arrNameAndValue = sNameValueString.split("=");
+    				if (arrNameAndValue.length != 2) return null; // invalid query string
+
+    				var sName = arrNameAndValue[0];
+    				var sValue = arrNameAndValue[1];
+    				if (sName == null || sName.length == 0) return null; // invalid query param name
+    				arrNameValues.push(new this.NameValuePair(sName, sValue));
+    			}
+    		}
+
+    		return arrNameValues;
+    	},
+
+    	/// <summary>
+    	/// Class for constructing a name-value pair
+    	/// </summary>
+    	/*private*/NameValuePair: function( /*string*/a_sName, /*string*/a_sValue) {
+    		this.Name = a_sName;
+    		this.Value = a_sValue;
+    	}
+    };
+
+				var oPopup = null ;
+				function openPopup(sURL)
+				{
+					// Reuse the popup window may cause problem with some client application (Point 7.0)
+					oPopup = window.open("", "Popup", "resizable=yes,scrollbars=yes,menubar=yes,toolbar=yes") ;
+					oPopup.focus();
+						
+					formPostUtil.redirect( window, sURL, "Popup" );
+				}
+				function openPopupNoFormPost(sURL)
+				{
+					// need to user query args if we want to support redirecting from login page
+					oPopup = window.open(sURL, "Popup", "resizable=yes,scrollbars=yes,menubar=yes,toolbar=yes") ;
+					oPopup.focus();
+				}
+
+				function closePopup()
+				{
+					// Use the closed property to see if the window has been closed.
+					if (oPopup && !oPopup.closed)
+					{
+						oPopup.close() ;
+					}
+				}
+				
+			-->
+    </script>
+    <script type="text/javascript">
+      <!--
+				function externalTotalCostInvoice()
+				{
+					var sURL = '#';
+					var rgParams = createRemoteParams();
+					doRemotePopup(sURL, rgParams);
+				}
+				function openTotalCost()
+				{
+					var sURL = '/shared/reports/TotalCostInvoice.aspx?creditorderid=' + encodeURIComponent('20488517');
+					openPopup(sURL);
+				}
+			-->
+    </script>
+  </head>
+  <body class="reportbody">
+    <span>
+      <div>
+        <div style="height:40px;"></div>
+
+        <table cellspacing="0" class="mcl-table-format">
+          <tr style="vertical-align:bottom;">
+            <td class="mcl-report-title">
+              <div class="mcl-report-body" style="font-weight:normal;">P.O. BOX 40417, COLUMBUS, OH 43240</div>
+              <div class="mcl-report-body" style="text-align:justify;font-weight:normal;white-space:pre-wrap;">Phone:	800-555-0142</div>
+              <div class="mcl-report-body" style="text-align:justify;font-weight:normal;white-space:pre-wrap;">Fax:		800-555-0143</div>
+            </td>
+            <td class="mcl-report-title" style="text-align:right;width:19em;">
+              <div>INFILE CREDIT REPORT</div><div class="mcl-report-body" style="font-weight:normal;font-size:7pt;">SAMPLE - TRAINING USE ONLY</div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <table cellspacing="0" cellpadding="0" style="width:100%;">
+        <thead>
+          <tr>
+            <td>
+              <div class="mcl-report-section">
+                <br />
+              </div>
+              <table cellspacing="0" class="mcl-table-format mcl-cell-padding">
+                <colgroup>
+                  <col style="width:17%;">
+                  </col>
+                  <col style="width:8%;">
+                  </col>
+                  <col style="width:25%;">
+                  </col>
+                  <col style="width:15%;">
+                  </col>
+                  <col style="width:10%;">
+                  </col>
+                  <col style="width:10%;">
+                  </col>
+                  <col style="width:15%;">
+                  </col>
+                </colgroup>
+                <tr>
+                  <td class="mcl-report-label" style="min-width:120px;">FILE #</td>
+                  <td class="mcl-report-body">20488517</td>
+                  <td class="mcl-report-body">
+                    <span class="mcl-report-label">  FNMA #  </span>
+                  </td>
+                  <td class="mcl-report-label" style="min-width:100px;">DATE COMPLETED</td>
+                  <td class="mcl-report-body" style="min-width:80px;">12/4/2026</td>
+                  <td class="mcl-report-label" style="min-width:67px;">RQD' BY</td>
+                  <td class="mcl-report-body" style="vertical-align:top;">K ESPINOZA</td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">SEND TO</td>
+                  <td colspan="2" class="mcl-report-body">LIONSIDE FINANCIAL - TRAINING</td>
+                  <td class="mcl-report-label">DATE ORDERED</td>
+                  <td class="mcl-report-body">12/4/2026</td>
+                  <td colspan="2" class="mcl-report-label">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">
+                  </td>
+                  <td colspan="2" class="mcl-report-body">
+							CUST. # LSF000000TR</td>
+                  <td class="mcl-report-label">REPOSITORIES</td>
+                  <td class="mcl-report-body">EF*</td>
+                  <td class="mcl-report-label">PRPD' BY</td>
+                  <td class="mcl-report-body">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">
+                  </td>
+                  <td colspan="2" class="mcl-report-body">TRAINING DEPARTMENT</td>
+                  <td class="mcl-report-label">PRICE</td>
+                  <td class="mcl-report-body">
+                    $2.50
+                  </td>
+                  <td class="mcl-report-label">LOAN TYPE</td>
+                  <td class="mcl-report-body">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">
+                  </td>
+                  <td colspan="2" class="mcl-report-body">INTERNAL USE ONLY</td>
+                  <td class="mcl-report-label">REF. #</td>
+                  <td colspan="3" class="mcl-report-body">PF-TRAIN-0001</td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">PROPERTY ADDRESS</td>
+                  <td colspan="6" class="mcl-report-body">
+                  </td>
+                </tr>
+              </table>
+              <table cellspacing="0" class="mcl-report-section mcl-table-format" style="text-align:center;">
+                <colgroup>
+                  <col style="width:50%;">
+                  </col>
+                  <col style="width:50%;">
+                  </col>
+                </colgroup>
+                <tr>
+                  <td class="mcl-report-section">APPLICANT</td>
+                  <td class="mcl-report-section">CO-APPLICANT</td>
+                </tr>
+              </table>
+              <table cellspacing="0" class="mcl-table-format mcl-cell-padding">
+                <colgroup>
+                  <col style="width:16%;">
+                  </col>
+                  <col style="width:15%;">
+                  </col>
+                  <col style="width:5%;">
+                  </col>
+                  <col style="width:14%;">
+                  </col>
+                  <col style="width:16%;">
+                  </col>
+                  <col style="width:15%;">
+                  </col>
+                  <col style="width:5%;">
+                  </col>
+                  <col style="width:14%;">
+                  </col>
+                </colgroup>
+                <tr>
+                  <td class="mcl-report-label" style="min-width:120px;">APPLICANT</td>
+                  <td colspan="3" class="mcl-report-body">PRATT, DENISE  </td>
+                  <td class="mcl-report-label" style="min-width:100px;">CO-APPLICANT</td>
+                  <td colspan="3" class="mcl-report-body">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">SOC SEC #</td>
+                  <td class="mcl-report-body" style="min-width:100px;">
+                  </td>
+                  <td class="mcl-report-label" style="min-width:30px;">DOB</td>
+                  <td class="mcl-report-body" style="min-width:97px;">7/19/1971</td>
+                  <td class="mcl-report-label">SOC SEC #</td>
+                  <td class="mcl-report-body" style="min-width:100px;">
+                  </td>
+                  <td class="mcl-report-label" style="min-width:30px;">DOB</td>
+                  <td class="mcl-report-body" style="min-width:97px;">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mcl-report-label">MARITAL STATUS</td>
+                  <td colspan="3" class="mcl-report-body">
+                  </td>
+                  <td class="mcl-report-label">DEPENDENTS </td>
+                  <td colspan="3" class="mcl-report-body">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span>
+                <table cellspacing="0" class="mcl-table-format mcl-cell-padding">
+                  <colgroup>
+                    <col style="width:16%;">
+                    </col>
+                    <col style="width:49%;">
+                    </col>
+                    <col style="width:7%;">
+                    </col>
+                    <col style="width:28%;">
+                    </col>
+                  </colgroup>
+                  <tr style="vertical-align:top;">
+                    <td class="mcl-report-label">CURRENT ADDRESS</td>
+                    <td class="mcl-report-body">2207 BRUSHY CREEK LOOP APT 14B, ROUND ROCK, TX 78664</td>
+                    <td class="mcl-report-label">LENGTH</td>
+                    <td class="mcl-report-body">
+                    </td>
+                  </tr>
+                  <tr style="vertical-align:top;">
+                    <td class="mcl-report-label">PREVIOUS ADDRESS</td>
+                    <td class="mcl-report-body">
+                    </td>
+                    <td class="mcl-report-label">LENGTH</td>
+                    <td class="mcl-report-body">
+                    </td>
+                  </tr>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">SCORE MODELS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-body">EQUIFAX/VANTAGESCORE 4.0 -
+					DENISE MARIE PRATT - *****4417<br />SCORE: 
+				<span style="font-weight:bold;">528</span><br />FACTORS - 00010; 00038; 00068; 00024; FA<br /></div>
+                        <hr>
+                        </hr>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">TRADE SUMMARY</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;">
+                              <span>The merge process is automated and the report may include some duplications and/or omissions. Inquiries regarding any disputed items should be directed to customer service.</span>
+                            </td>
+                          </tr>
+                        </table>  - <table cellspacing="0" class="mcl-table-format mcl-cell-padding" align="center" style="width:71%;padding-top:2px;padding-bottom:2px;padding-left:2px;padding-right:2px;text-align:right;"><colgroup><col style="width:16%;"></col><col style="width:11%;"></col><col style="width:11%;"></col><col style="width:11%;"></col><col style="width:11%;"></col><col style="width:11%;"></col></colgroup><tr class="mcl-report-label" style="vertical-align:top;"><td></td><td>#</td><td>BALANCE</td><td>HIGH CREDIT</td><td>PAYMENTS</td><td>PAST DUE</td></tr><tr><td class="mcl-report-label">MORTGAGE</td><td class="mcl-report-body">1</td><td class="mcl-report-body">0</td><td class="mcl-report-body">212000</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td></tr><tr><td class="mcl-report-label">AUTO</td><td class="mcl-report-body">2</td><td class="mcl-report-body">16240</td><td class="mcl-report-body">55900</td><td class="mcl-report-body">438</td><td class="mcl-report-body">0</td></tr><tr><td class="mcl-report-label">EDUCATION</td><td class="mcl-report-body">1</td><td class="mcl-report-body">18450</td><td class="mcl-report-body">21000</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td></tr><tr><td class="mcl-report-label">OTHER INSTALLMENT</td><td class="mcl-report-body">4</td><td class="mcl-report-body">23340</td><td class="mcl-report-body">28200</td><td class="mcl-report-body">655</td><td class="mcl-report-body">7925</td></tr><tr><td class="mcl-report-label">OPEN</td><td class="mcl-report-body">5</td><td class="mcl-report-body">6153</td><td class="mcl-report-body">6153</td><td class="mcl-report-body">0</td><td class="mcl-report-body">6153</td></tr><tr><td class="mcl-report-label">REVOLVING</td><td class="mcl-report-body">21</td><td class="mcl-report-body">40826</td><td class="mcl-report-body">61850</td><td class="mcl-report-body">1200</td><td class="mcl-report-body">3957</td></tr><tr><td class="mcl-report-label">OTHER</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td><td class="mcl-report-body">0</td></tr><tr><td class="mcl-report-label">TOTAL</td><td class="mcl-report-body">34</td><td class="mcl-report-body">105009</td><td class="mcl-report-body">385103</td><td class="mcl-report-body">2293</td><td class="mcl-report-body">18035</td></tr><tr><td colspan="6"><hr></hr></td></tr><tr><td colspan="2" class="mcl-report-label">SECURED DEBT</td><td class="mcl-report-body">21380</td><td colspan="2" class="mcl-report-label">OLDEST TRADELINE</td><td class="mcl-report-body">09/90</td></tr><tr><td colspan="2" class="mcl-report-label">UNSECURED DEBT</td><td class="mcl-report-body">65179</td><td colspan="2" class="mcl-report-label">REVOLVING CREDIT UTILIZATION</td><td class="mcl-report-body" title="REVOLVING CREDIT UTILIZATION = REVOLVING CREDIT BALANCE / REVOLVING CREDIT LIMIT (Credit Limit amounts for collections, charge offs, bankruptcies, and closed accounts are excluded)">71%</td></tr><tr><td colspan="3" class="mcl-report-label"></td><td colspan="2" class="mcl-report-label">TOTAL DEBT/HIGH CREDIT</td><td class="mcl-report-body" title="Debt/High Credit ratio = Balance / High Credit (High Credit from accounts that are collections, chargeoff, bankruptcy, or closed are excluded)">75%</td></tr></table></td>
+                    </tr>
+                  </tbody>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">OPEN ACCOUNTS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" cellpadding="0" class="mcl-report-body mcl-cell-padding" style="width:100%;border-collapse:collapse;">
+                          <colgroup>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:20%;">
+                            </col>
+                            <col style="width:7%;">
+                            </col>
+                            <col style="width:6%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:4%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:12%;">
+                            </col>
+                          </colgroup>
+                          <thead>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td rowspan="2" class="mcl-report-header-label">
+											E<br />C<br />O<br />A
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											W<br />H<br />O<br />S<br />E
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">CREDITOR</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											DATE<br />REPORTED
+										</td>
+                              <td class="mcl-report-header-label">DATE OPENED</td>
+                              <td class="mcl-report-header-label">HIGH CREDIT OR LIMIT</td>
+                              <td class="mcl-report-header-label">BALANCE</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											PAST<br />DUE
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											MO<br />REV
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">30</td>
+                              <td rowspan="2" class="mcl-report-header-label">60</td>
+                              <td rowspan="2" class="mcl-report-header-label">90+</td>
+                              <td class="mcl-report-header-label">STATUS</td>
+                            </tr>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td class="mcl-report-header-label">DLA</td>
+                              <td class="mcl-report-header-label">ACCT TYPE</td>
+                              <td class="mcl-report-header-label">TERMS</td>
+                              <td class="mcl-report-header-label">SOURCE</td>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr id="TradeLine_1" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">LONGHORN FCU<br />00418827331L01</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">05/23<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$24500<br />AUTO</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$16240<br />72 
+					
+							$438</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">42</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">I1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_2" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>AUTOMOBILE; SECURED</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_4" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">LONGHORN FCU<br />4417220018839204</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">08/19<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$6500<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$6180<br /> 
+					
+							$186</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">88</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_5" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_7" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">DISCOVER BANK<br />601100734418</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">04/14<br />10/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$7000<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$6845<br /> 
+					
+							$205</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$205</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">1</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R2<br />30 DAYS PAST DUE<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_8" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 1</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>11/26-30</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_10" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">UPSTART NETW<br />UP7742910385</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">03/24<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$8000<br />INST</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$5960<br />60 
+					
+							$236</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">32</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">I1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_11" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>FIXED RATE; UNSECURED</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_13" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">J</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">CITI CARDS<br />542418833107</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">06/11<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$5500<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$5120<br /> 
+					
+							$154</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_14" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_16" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">ONEMAIN<br />3308812274</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">06/25<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$6000<br />INST</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$5140<br />48 
+					
+							$205</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">17</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">I1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_17" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>SECURED; FIXED RATE</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_19" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">MARINER FIN<br />1150664820</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/24<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$5200<br />INST</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$4315<br />36 
+					
+							$214</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">24</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">I1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_20" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>FIXED RATE; UNSECURED</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_22" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">BLUEBONNET CU<br />4128660031527740</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">09/17<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$4000<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$3710<br /> 
+					
+							$112</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_23" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_25" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">A</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">JPMCB CARD<br />414720091168</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">01/16<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$12000<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$3480<br /> 
+					
+							$90</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_26" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>AUTHORIZED USER; CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_28" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">CAPITAL ONE<br />517805774412</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">02/24<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$3000<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2940<br /> 
+					
+							$98</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">33</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_29" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_31" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">SYNCB/AMAZON<br />604578214496</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">02/24<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2500<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2310<br /> 
+					
+							$80</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">33</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_32" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CHARGE</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_34" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">BLUEBONNET CU<br />5280442216093318</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">03/22<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2000<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1865<br /> 
+					
+							$60</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">56</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_35" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_37" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">TBOM/MILESTN<br />5235601447793</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">08/25<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$700<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$655<br /> 
+					
+							$40</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">15</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_38" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_40" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">SYNCB/PPC<br />604411897320</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">05/19<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1000<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$64<br /> 
+					
+							$25</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">91</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_41" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CHARGE</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_43" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">AMEX<br />349911820044</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">10/13<br />09/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2000<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0<br /> 
+					
+							$0</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_44" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>CREDIT CARD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_46" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">DEPT OF ED/NELNET<br />90004417118320</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">09/90<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$21000<br />EDU</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$18450<br />120 
+					
+							$0</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">I1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_47" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>STUDENT LOAN - PAYMENT DEFERRED</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">CLOSED ACCOUNTS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" cellpadding="0" class="mcl-report-body mcl-cell-padding" style="width:100%;border-collapse:collapse;">
+                          <colgroup>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:20%;">
+                            </col>
+                            <col style="width:7%;">
+                            </col>
+                            <col style="width:6%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:4%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:12%;">
+                            </col>
+                          </colgroup>
+                          <thead>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td rowspan="2" class="mcl-report-header-label">
+											E<br />C<br />O<br />A
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											W<br />H<br />O<br />S<br />E
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">CREDITOR</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											DATE<br />REPORTED
+										</td>
+                              <td class="mcl-report-header-label">DATE OPENED</td>
+                              <td class="mcl-report-header-label">HIGH CREDIT OR LIMIT</td>
+                              <td class="mcl-report-header-label">BALANCE</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											PAST<br />DUE
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											MO<br />REV
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">30</td>
+                              <td rowspan="2" class="mcl-report-header-label">60</td>
+                              <td rowspan="2" class="mcl-report-header-label">90+</td>
+                              <td class="mcl-report-header-label">STATUS</td>
+                            </tr>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td class="mcl-report-header-label">DLA</td>
+                              <td class="mcl-report-header-label">ACCT TYPE</td>
+                              <td class="mcl-report-header-label">TERMS</td>
+                              <td class="mcl-report-header-label">SOURCE</td>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr id="TradeLine_1" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">BARCLAYS BANK DE<br />000264418873</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">05/15<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$3500<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2385<br /> 
+					
+							$75</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_2" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>ACCOUNT CLOSED BY CREDIT GRANTOR</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_4" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">WELLS FARGO CARD<br />446542007731</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">10/12<br />11/26</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2000<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1140<br /> 
+					
+							$40</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />AS AGREED<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_5" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0</div>
+                                <div>ACCOUNT CLOSED AT CONSUMER&#x27;S REQUEST</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_7" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">J</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">MR COOPER<br />0619347718</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">07/24</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">03/09<br />06/24</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$212000<br />MTG</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0<br />360 
+					
+							$0</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">M1<br />PAID<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_8" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>07/24; 0</div>
+                                <div>CONVENTIONAL REAL ESTATE MORTGAGE; PAID IN FULL - PROPERTY SOLD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_10" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">J</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">TOYOTA MOTOR CR<br />70441822900</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">02/23</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">01/18<br />01/23</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$31400<br />AUTO</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0<br />60 
+					
+							$0</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">60</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">I1<br />PAID<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_11" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>02/23; 0</div>
+                                <div>AUTOMOBILE</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_13" style="vertical-align:top;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">KOHLS/CAPONE<br />639305441196</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">08/24</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/10<br />07/24</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$1200<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0<br /> 
+					
+							$0</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />PAID<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_14" style="">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>08/24; 0</div>
+                                <div>ACCOUNT CLOSED AT CONSUMER&#x27;S REQUEST</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_16" style="vertical-align:top;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">SYNCB/JCP<br />600889112047</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">03/22</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">06/08<br />02/22</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$900<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0<br /> 
+					
+							$0</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">99</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R1<br />PAID<br /><span style="font-weight:normal;">EF</span></td>
+                            </tr>
+                            <tr id="TradeLine_17" style="">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>ACCOUNT CLOSED BY CREDIT GRANTOR</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">DEROGATORY ACCOUNTS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" cellpadding="0" class="mcl-report-body mcl-cell-padding" style="width:100%;border-collapse:collapse;">
+                          <colgroup>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:2%;">
+                            </col>
+                            <col style="width:20%;">
+                            </col>
+                            <col style="width:7%;">
+                            </col>
+                            <col style="width:6%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:8%;">
+                            </col>
+                            <col style="width:4%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:3%;">
+                            </col>
+                            <col style="width:12%;">
+                            </col>
+                          </colgroup>
+                          <thead>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td rowspan="2" class="mcl-report-header-label">
+											E<br />C<br />O<br />A
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											W<br />H<br />O<br />S<br />E
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">CREDITOR</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											DATE<br />REPORTED
+										</td>
+                              <td class="mcl-report-header-label">DATE OPENED</td>
+                              <td class="mcl-report-header-label">HIGH CREDIT OR LIMIT</td>
+                              <td class="mcl-report-header-label">BALANCE</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											PAST<br />DUE
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">
+											MO<br />REV
+										</td>
+                              <td rowspan="2" class="mcl-report-header-label">30</td>
+                              <td rowspan="2" class="mcl-report-header-label">60</td>
+                              <td rowspan="2" class="mcl-report-header-label">90+</td>
+                              <td class="mcl-report-header-label">STATUS</td>
+                            </tr>
+                            <tr class="mcl-report-section mcl-tradeline-header" style="text-align:center;vertical-align:middle;">
+                              <td class="mcl-report-header-label">DLA</td>
+                              <td class="mcl-report-header-label">ACCT TYPE</td>
+                              <td class="mcl-report-header-label">TERMS</td>
+                              <td class="mcl-report-header-label">SOURCE</td>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr id="TradeLine_1" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">LENDINGCLUB BANK<br />LC88201377</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">01/23<br />03/25</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$9000<br />INST</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$7925<br />36 
+					-</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$7925</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">26</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">5</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">I9<br />CHARGE OFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_2" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; ---------4444321------</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>8/25-120, 7/25-120, 6/25-120, 5/25-90, 4/25-60, 3/25-30</div>
+                                <div>CHARGED OFF ACCOUNT; AMOUNT IN HIGH CREDIT IS ORIGINAL LOAN AMOUNT</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_4" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">SYNCB/LOWES<br />798142201163</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">04/16<br />05/25</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2500<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2140<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$2140</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">99</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">4</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R9<br />CHARGE OFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_5" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; ---------444321-------</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>9/25-120, 8/25-120, 7/25-90, 6/25-60, 5/25-30</div>
+                                <div>CHARGED OFF ACCOUNT</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_7" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">JEFFERSNCP<br />3747281190</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">02/26<br />05/25</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2140<br />OPEN</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2140<br /> 
+					-</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$2140</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">10</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">10</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">O5<br />COLLECTION<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_8" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>CONSUMER DISPUTES THIS ACCOUNT INFORMATION; COLLECTION ACCOUNT; ORIGINAL CREDITOR: SYNCB/LOWES</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_10" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">LVNVFUNDG<br />4447961183327012</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">10/25<br />04/25</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1268<br />OPEN</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1268<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1268</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">14</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">14</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">O5<br />COLLECTION<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_11" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>CONSUMER DISPUTES THIS ACCOUNT INFORMATION; COLLECTION ACCOUNT; ORIGINAL CREDITOR: CREDIT ONE BANK</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_13" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">CREDIT ONE BANK<br />444796118332</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">10/25</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">03/21<br />04/25</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$1000<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0<br /> 
+					-</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">49</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">3</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R9<br />CHARGE OFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_14" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>10/25; ----4444321---</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>9/25-120, 8/25-120, 7/25-90, 6/25-60, 5/25-30</div>
+                                <div>CHARGED OFF ACCOUNT; ACCOUNT TRANSFERRED OR SOLD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_16" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">MEDCOLL SVCS<br />MC20044718</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">02/26<br />09/25</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$615<br />OPEN</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$615<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$615</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">10</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">0</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">10</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">O5<br />COLLECTION<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_17" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>CONSUMER DISPUTES THIS ACCOUNT INFORMATION; COLLECTION ACCOUNT; MEDICAL; ORIGINAL CREDITOR: ST DAVIDS RR MED CTR</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_19" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">FINGERHUT/WEBBK<br />6369920441782209</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">09/22<br />11/26</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$600<br />REV</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$380<br /> 
+					
+							$35</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">50</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">R1<br />CUR WAS 60<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_20" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; 0000021----------</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>6/26-60, 5/26-30</div>
+                                <div>CHARGE</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_22" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">MERRICK BANK<br />412065993318</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">07/17<br />09/20</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1350<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1612<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1612</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">38</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">6</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R9<br />CHARGE OFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_23" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>11/26; -------------------------4444321---</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>LAST LATE DATE 03/21</div>
+                                <div>CHARGED OFF ACCOUNT; AMOUNT IN HIGH CREDIT IS ORIGINAL CHARGE-OFF AMOUNT</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_25" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">PORTFOLIO RECOV<br />PR10933827</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/20<br />02/20</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$1284<br />OPEN</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$1284<br /> 
+					-</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$1284</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">72</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">72</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">O5<br />COLLECTION<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_26" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>COLLECTION ACCOUNT; ORIGINAL CREDITOR: COMENITY BANK/VICTORIA SECRET</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_28" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">COMENITY BANK/VCTRSSEC<br />585637210098</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">09/20</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">04/12<br />02/20</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1500<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">94</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">3</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R9<br />CHARGE OFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_29" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>09/20; ---4444321----</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>7/20-120, 6/20-120, 5/20-90, 4/20-60, 3/20-30</div>
+                                <div>CHARGED OFF ACCOUNT; ACCOUNT TRANSFERRED OR SOLD</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_31" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">MIDLANDCRE<br />321447720</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">11/26</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">03/22<br />05/21</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$846<br />OPEN</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$846<br /> 
+					-</td>
+                              <td class="mcl-report-body" style="text-align:right;padding-top:1em;">$846</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">57</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td class="mcl-report-body" style="text-align:center;padding-top:1em;">0</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">57</td>
+                              <td class="mcl-report-body" style="padding-top:1em;">O5<br />COLLECTION<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_32" style="font-weight:bold;">
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>COLLECTION ACCOUNT; ORIGINAL CREDITOR: SYNCB/OLD NAVY</div>
+                              </td>
+                            </tr>
+                            <tr id="TradeLine_34" style="vertical-align:top;font-weight:bold;">
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">B</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">CAPITAL ONE<br />517805330917</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">08/21</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">03/15<br />06/21</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$1100<br />REV</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0<br /> 
+					-</td>
+                              <td class="mcl-report-body2" style="text-align:right;padding-top:1em;">$0</td>
+                              <td class="mcl-report-body2" style="text-align:center;padding-top:1em;">76</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">1</td>
+                              <td style="color:red;font-weight:bold;background-color:silver;text-align:center;padding-top:1em;">4</td>
+                              <td class="mcl-report-body2" style="padding-top:1em;">R9<br />PAID CHGOFF<br /><span style="font-weight:normal;"><span style="font-weight:bold;">EF</span></span></td>
+                            </tr>
+                            <tr id="TradeLine_35" style="font-weight:bold;">
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td class="mcl-report-body2" style="padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                              </td>
+                              <td colspan="11" class="mcl-report-body2" style="vertical-align:top;padding-bottom:1em;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#808080;">
+                                <div>
+                                  <span style="font-weight:bold;">History: </span>08/21; -0444321-----</div>
+                                <div>
+                                  <span style="font-weight:bold;">Late Dates: </span>LAST LATE DATE 05/21</div>
+                                <div>ACCOUNT PAID FOR LESS THAN FULL BALANCE; PAID CHARGE OFF</div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">OTHER CREDIT HISTORY</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-body" style="text-align:center;">*** NONE ***</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">INQUIRIES (LAST 120 DAYS)</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div>
+                          <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                            <colgroup>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:14%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                            </colgroup>
+                            <tr>
+                              <td style="vertical-align:top;">EF</td>
+                              <td style="vertical-align:top;">B</td>
+                              <td style="vertical-align:top;">11/20/26</td>
+                              <td style="vertical-align:top;">MARINER FIN</td>
+                              <td style="vertical-align:top;">FINANCE</td>
+                            </tr>
+                          </table>
+                        </div>
+                        <div>
+                          <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                            <colgroup>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:14%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                            </colgroup>
+                            <tr>
+                              <td style="vertical-align:top;">EF</td>
+                              <td style="vertical-align:top;">B</td>
+                              <td style="vertical-align:top;">11/05/26</td>
+                              <td style="vertical-align:top;">SOFI BANK</td>
+                              <td style="vertical-align:top;">BANKING</td>
+                            </tr>
+                          </table>
+                        </div>
+                        <div>
+                          <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                            <colgroup>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:10%;">
+                              </col>
+                              <col style="width:14%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                              <col style="width:33%;">
+                              </col>
+                            </colgroup>
+                            <tr>
+                              <td style="vertical-align:top;">EF</td>
+                              <td style="vertical-align:top;">B</td>
+                              <td style="vertical-align:top;">10/02/26</td>
+                              <td style="vertical-align:top;">LONGHORN FCU</td>
+                              <td style="vertical-align:top;">CREDIT UNION</td>
+                            </tr>
+                          </table>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">SOURCE OF INFORMATION</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-no-padding" style="text-align:left;">
+                          <colgroup>
+                            <col style="width:4%;">
+                            </col>
+                            <col style="width:96%;">
+                            </col>
+                          </colgroup>
+                          <tr>
+                            <td>1</td>
+                            <td>EQUIFAX - PULLED ON: 12/04/26
+					- INFILE DATE: 06/14/90</td>
+                          </tr>
+                          <tr>
+                            <td>
+                            </td>
+                            <td>
+                              <span class="mcl-report-body">
+			NAME: DENISE MARIE PRATT DOB: 07/19/71<br /></span>
+                              <span class="mcl-report-body">
+			NAME: DENISE M HOLLOWAY<br /></span>
+                              <span class="mcl-report-body">
+			NAME: DENISE PRATT-HOLLOWAY<br /></span>
+                              <span class="mcl-report-body">
+			NAME: DENISE M PRATT<br /></span>
+                              <span class="mcl-report-body">
+			NAME: D HOLLOWAY<br /></span>
+                              <span class="mcl-report-body">
+			SSN: *****4417<br /></span>
+                              <span class="mcl-report-body">
+			ADDRESS: 2207 BRUSHY CREEK LOOP APT 14B, ROUND ROCK, TX 78664
+				- REPORTED 07/24 - 12/26<br /></span>
+                              <span class="mcl-report-body">
+			ADDRESS: 1600 N DESERT DR STE 210, TEMPE, AZ 85281
+				- REPORTED 10/26 - 11/26<br /></span>
+                              <span class="mcl-report-body">
+			ADDRESS: 1418 JUNIPER RIDGE CT, CEDAR PARK, TX 78613
+				- REPORTED 03/09 - 06/24<br /></span>
+                              <span class="mcl-report-body">
+			ADDRESS: 905 W 34TH ST APT 2, AUSTIN, TX 78705
+				- REPORTED 08/04 - 02/09<br /></span>
+                              <span class="mcl-report-body">
+			EMPLOYER: SELF EMPLOYED//
+				- REPORTED 10/25<br /></span>
+                              <span class="mcl-report-body">
+			EMPLOYER: ST DAVIDS HEALTHCARE//BILLING SPECIALIST
+				- REPORTED 05/18<br /></span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="2">
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">PUBLIC RECORDS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-body" style="text-align:center;">*** NONE ***</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">CREDITORS</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" class="mcl-table-format mcl-cell-padding">
+                          <colgroup>
+                            <col style="width:22%;">
+                            </col>
+                            <col style="width:65%;">
+                            </col>
+                            <col style="width:13%;">
+                            </col>
+                          </colgroup>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">AMEX</td>
+                            <td class="mcl-report-body">PO BOX 981535, EL PASO TX 79998</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0110</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">BARCLAYS BANK DELAWARE</td>
+                            <td class="mcl-report-body">PO BOX 8803, WILMINGTON DE 19899</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0111</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">BLUEBONNET CREDIT UNION</td>
+                            <td class="mcl-report-body">PO BOX 1450, GEORGETOWN TX 78627</td>
+                            <td class="mcl-report-body" style="text-align:right;">512-555-0112</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">CAPITAL ONE</td>
+                            <td class="mcl-report-body">PO BOX 30285, SALT LAKE CITY UT 84130</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0113</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">CITIBANK</td>
+                            <td class="mcl-report-body">PO BOX 6241, SIOUX FALLS SD 57117</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0114</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">COMENITY BANK</td>
+                            <td class="mcl-report-body">, </td>
+                            <td class="mcl-report-body" style="text-align:right;">MAIL ONLY</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">CREDIT ONE BANK NA</td>
+                            <td class="mcl-report-body">PO BOX 98873, LAS VEGAS NV 89193</td>
+                            <td class="mcl-report-body" style="text-align:right;">877-555-0115</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">DEPT OF ED/NELNET</td>
+                            <td class="mcl-report-body">PO BOX 82561, LINCOLN NE 68501</td>
+                            <td class="mcl-report-body" style="text-align:right;">888-555-0116</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">DISCOVER BANK</td>
+                            <td class="mcl-report-body">PO BOX 30943, SALT LAKE CITY UT 84130</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0117</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">FINGERHUT/WEBBANK</td>
+                            <td class="mcl-report-body">, </td>
+                            <td class="mcl-report-body" style="text-align:right;">320-555-0118</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">JEFFERSON CAPITAL SY</td>
+                            <td class="mcl-report-body">16 MCLELAND RD, ST CLOUD MN 56303</td>
+                            <td class="mcl-report-body" style="text-align:right;">833-555-0119</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">JPMCB CARD SERVICES</td>
+                            <td class="mcl-report-body">PO BOX 15369, WILMINGTON DE 19850</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0120</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">KOHLS/CAPONE</td>
+                            <td class="mcl-report-body">, </td>
+                            <td class="mcl-report-body" style="text-align:right;">MAIL ONLY</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">LENDINGCLUB BANK</td>
+                            <td class="mcl-report-body">595 MARKET ST STE 200, SAN FRANCISCO CA 94105</td>
+                            <td class="mcl-report-body" style="text-align:right;">888-555-0121</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">LONGHORN FEDERAL CREDIT UNION</td>
+                            <td class="mcl-report-body">PO BOX 26010, AUSTIN TX 78755</td>
+                            <td class="mcl-report-body" style="text-align:right;">512-555-0122</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">LVNVFUNDG</td>
+                            <td class="mcl-report-body">PO BOX 10497, GREENVILLE SC 29603</td>
+                            <td class="mcl-report-body" style="text-align:right;">866-555-0123</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">MARINER FINANCE</td>
+                            <td class="mcl-report-body">8211 TOWN CENTER DR, NOTTINGHAM MD 21236</td>
+                            <td class="mcl-report-body" style="text-align:right;">877-555-0124</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">MEDCOLL SVCS</td>
+                            <td class="mcl-report-body">, </td>
+                            <td class="mcl-report-body" style="text-align:right;">855-555-0125</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">MERRICK BANK</td>
+                            <td class="mcl-report-body">PO BOX 9201, OLD BETHPAGE NY 11804</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0126</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">MIDLAND CREDIT MANAG</td>
+                            <td class="mcl-report-body">, </td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0127</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">MR COOPER</td>
+                            <td class="mcl-report-body">8950 CYPRESS WATERS BLVD, COPPELL TX 75019</td>
+                            <td class="mcl-report-body" style="text-align:right;">888-555-0128</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">ONEMAIN</td>
+                            <td class="mcl-report-body">PO BOX 1010, EVANSVILLE IN 47706</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0129</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">PORTFOLIO RECOVERY</td>
+                            <td class="mcl-report-body">120 CORPORATE BLVD, NORFOLK VA 23502</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0130</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">SYNCB</td>
+                            <td class="mcl-report-body">PO BOX 965015, ORLANDO FL 32896</td>
+                            <td class="mcl-report-body" style="text-align:right;">866-555-0131</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">TBOM/MILESTONE</td>
+                            <td class="mcl-report-body">MAIL ONLY</td>
+                            <td class="mcl-report-body" style="text-align:right;">MAIL ONLY</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">TOYOTA MOTOR CREDIT</td>
+                            <td class="mcl-report-body">PO BOX 9786, CEDAR RAPIDS IA 52409</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0132</td>
+                          </tr>
+                          <tr class="mcl-report-body" style="vertical-align:top;">
+                            <td class="mcl-report-body">UPSTART NETWORK</td>
+                            <td class="mcl-report-body">PO BOX 1503, SAN CARLOS CA 94070</td>
+                            <td class="mcl-report-body" style="text-align:right;">855-555-0133</td>
+                          </tr>
+                          <tr class="mcl-report-body2" style="vertical-align:top;">
+                            <td class="mcl-report-body">WELLS FARGO CARD SER</td>
+                            <td class="mcl-report-body">PO BOX 14517, DES MOINES IA 50306</td>
+                            <td class="mcl-report-body" style="text-align:right;">800-555-0134</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">MISCELLANEOUS INFORMATION</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;"> - <span>SAMPLE REPORT - FICTIONAL CONSUMER - FOR INTERNAL TRAINING USE ONLY</span></td>
+                          </tr>
+                        </table>
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;"> - <span>For any inquiries regarding this report or services provided please contact us at 800-555-0142.</span></td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <span>
+                <table style="width: 100%; border-collapse: collapse;" cellspacing="0" cellpadding="0">
+                  <thead>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <div class="mcl-report-section" style="text-align:center;">DISCLAIMER</div>
+                      </td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border-collapse: separate;">
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;"> - <span><br />An asterisk (*) following the payment amount indicates the repositories have no payment data and that the amount was automatically calculated as a percentage of the account balance.<br /></span></td>
+                          </tr>
+                        </table>
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;"> - <span><br />This is a report containing information supplied by the repositories listed above. The merge process is automated and the report may include some duplications and/or omissions. Inquiries regarding any disputed items should be directed to the creditor reporting the item, or to the appropriate repository service center(s) listed below.<br /></span></td>
+                          </tr>
+                        </table>
+                        <table cellspacing="0" class="mcl-report-body mcl-table-format mcl-cell-padding">
+                          <tr>
+                            <td style="word-wrap:break-word;max-width:60em;text-align:center;"> - </td>
+                          </tr>
+                        </table>
+                        <div>
+                          <table cellspacing="0" class="mcl-report-body mcl-cell-padding" align="center" style="border-width:0;width:80%;text-align:left;">
+                            <tr style="vertical-align:top;">
+                              <td>EXPERIAN</td>
+                              <td>TRANSUNION</td>
+                              <td>EQUIFAX</td>
+                            </tr>
+                            <tr style="vertical-align:top;">
+                              <td>PO BOX 2002</td>
+                              <td>PO BOX 1000</td>
+                              <td>PO BOX 740241</td>
+                            </tr>
+                            <tr style="vertical-align:top;">
+                              <td>ALLEN, TX 75013</td>
+                              <td>CHESTER, PA 19016</td>
+                              <td>ATLANTA, GA 30374</td>
+                            </tr>
+                            <tr style="vertical-align:top;">
+                              <td>888-397-3742</td>
+                              <td>800-916-8800</td>
+                              <td>800-685-1111</td>
+                            </tr>
+                            <tr style="vertical-align:top;">
+                              <td>www.experian.com/reportaccess</td>
+                              <td>transunion.com/myoptions</td>
+                              <td>www.equifax.com/fcra</td>
+                            </tr>
+                          </table>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </span>
+              <div class="mcl-report-label" style="text-align:center;">
+                <br />*** END OF REPORT 12/4/2026 9:41:07 AM ***<br /></div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              <div class="mcl-report-label" style="text-align:center;">
+                <br />
+                <span style="font-size:x-small;">
+				ECOA KEY: B=BORROWER; C=CO-BORROWER; J=JOINT; U=UNDESIGNATED; A=AUTHORIZED USER; P=PARTICIPANT; S=CO-SIGNER; M=MAKER; X=DECEASED; I=INDIVIDUAL; T=TERMINATED
+			</span>
+                <hr>
+                </hr>P.O. BOX 40417, COLUMBUS, OH 43240 (P) 800-555-0142 (F) 800-555-0143 &#160;&#160;|&#160;&#160; SAMPLE REPORT - FOR TRAINING USE ONLY</div>
+              <div class="mcl-footer">
+			The information is furnished in response to an inquiry for the purpose of evaluating credit risks. It has been obtained from sources deemed reliable, the accuracy of which this organization does not guarantee. The inquirer has agreed to indemnify that reporting bureau for any damage arising from misuse of this information, and this report is furnished in reliance upon that indemnity. It must be held in strict confidence and complies with the provisions of Public Law 91-508, the Fair Credit Reporting Act. Reporting bureau certifies that all Residential Mortgage Credit Reports meet the standards prescribed by FNMA, FHMC, FHA, VA and the Farmers Home Administration.
+		</div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </span>
+  </body>
+</html>
+<!-- MCL_END_REPORT:CREDIT_REPORT -->
+<p style='page-break-after:always'>&nbsp;</p>
+<!-- MCL_BEGIN_REPORT:RISK_BASED_PRICING_DISCLOSURE_MORTGAGE_MERGED -->
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <title>Risk Based Pricing Disclosure</title>
+    <style type="text/css">
+				/*&lt;![CDATA[*/
+				.rbmerged-table-format  { border-width: 0; width: 100%; border-collapse: collapse; }.rbmerged-table-ie-compatibility  { border-collapse: collapse; margin-left: auto; margin-right: auto; }@media print{.rbmerged-address  { font-size: 8pt; }}@media print{.rbmerged-body  { font-size: 7pt; }}@media print{.rbmerged-table  { font-size: 7pt; }}@media print{.rbmerged-table td { font-size: 7pt; }}@media print{.rbmerged-section-content-space  { line-height: 7pt; height: 10px; }}@media print{.rbmerged-reportsection  { font-size: 8pt; }}.rbmerged-address  { font-size: 9pt; }.rbmerged-body  { font-size: 8pt; }.rbmerged-table  { font-size: 8pt; }.rbmerged-section-content-space  { line-height: 9pt; height: 16px; }.rbmerged-reportsection  { font-size: 9pt; }.rbmerged-table  { width: 100%; }.rbmerged-cell td { vertical-align: top; }.rbmerged-cell-border td { border-top-style: solid; border-top-color: Gray; border-top-width: 1px; border-right-style: solid; border-right-color: Gray; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: Gray; border-bottom-width: 1px; border-left-style: solid; border-left-color: Gray; border-left-width: 1px; }.rbmerged-cell-border block { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.rbmerged-cell-border ul { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; }.rbmerged-cell-no-border td { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; }.rbmerged-cell-padding td { padding-top: 2px; padding-bottom: 2px; padding-left: 3px; padding-right: 3px; }.rbmerged-column-label  { background-color: silver; font-weight: bold; }.rbmerged-reportsection  { font-weight: bold; font-size: 9pt; color: white; font-family: Arial; background-color: darkcyan; }.rbmerged-section-space  { line-height: 5pt; height: 8px; }.rbmerged-list  { list-style-position: inside; margin: 0; padding-top: 0.1em; padding-bottom: 0; padding-left: 3em; padding-right: 0; }.reportbody  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.reportlabel  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.reporthyperlink  { color: blue; text-decoration: underline; }.reportsection  { font-weight: bold; font-size: 9pt; color: white; font-family: Arial; background-color: darkcyan; }.reporttitle  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.invoiceheader  { font-weight: normal; font-size: 12pt; color: black; font-family: 'Courier New', Arial; }.reportheaderlabel  { font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; background-color: lightblue; }.reportbody2  { font-size: 9pt; color: black; background-color: seashell; }.footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.reportTableBorder  { border-collapse: separate; border-right-style: groove; border-right-width: 1px; border-right-color: DarkGray; border-bottom-style: groove; border-bottom-width: 1px; border-bottom-color: DarkGray; }.reportTableBorder th, .reportTableBorder td { border-style: groove; border-width: 1px; border-color: white; border-right-color: white; border-bottom-color: white; }.reportTableBorder block { border-top-style: none; border-right-style: none; border-bottom-style: none; border-left-style: none; }.reportTableNoBorder  { border-width: 0px; }.reportTableNoBorder th, .reportTableNoBorder td { border-width: 0px; }.noWrap  { white-space: pre; }.mcl-report-section  { background-color: darkcyan; font-weight: bold; font-size: 9pt; color: white; font-family: Arial; }.mcl-report-header-label  { background-color: lightblue; font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; }.mcl-report-body2  { background-color: seashell; font-size: 9pt; color: black; }.mcl-tradeline-header td { border-collapse: collapse; border-top-style: solid; border-top-color: darkcyan; border-top-width: 1px; border-right-style: solid; border-right-color: darkcyan; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: darkcyan; border-bottom-width: 1px; border-left-style: solid; border-left-color: darkcyan; border-left-width: 1px; }.mcl-section-content-width-ncute  { width: 60%; }.mcl-tu-credit-summary-label  { text-align: right; }.mcl-cell-padding td { padding-top: 2px; padding-bottom: 2px; padding-left: 2px; padding-right: 2px; }.mcl-cell-more-padding td { padding-top: 2px; padding-bottom: 5px; padding-left: 2px; padding-right: 2px; }.mcl-cell-no-padding td { padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-report-body  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.mcl-report-label  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.mcl-hyperlink  { color: blue; text-decoration: underline; }.mcl-hyperlink-help  { color: blue; text-decoration: none; }.mcl-report-title  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.mcl-MLA-disclaimer_dagger  { font-size: 9pt; color: black; font-family: 'Arial Narrow', Arial; font-weight: bold; }.mcl-MLA-disclaimer  { font-size: 8pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-attribute-summary-cell  { font-size: 9pt; }.mcl-checkbox  { width: 14px; height: 14px; outline-color: Black; }.mcl-report-body-ncute  { font-size: 8pt; color: Black; font-family: Arial, 'Arial Narrow'; }.mcl-cell-padding-ncute td { padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; }.mcl-cell-border-ncute td { border-top-style: solid; border-top-color: Gainsboro; border-top-width: 1px; border-right-style: solid; border-right-color: Gainsboro; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: Gainsboro; border-bottom-width: 1px; border-left-style: solid; border-left-color: Gainsboro; border-left-width: 1px; }.mcl-cell-border-ncute block { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-cell-shade-ncute td { background-color: #ECECEC; }.mcl-report-label-ncute  { font-weight: bold; font-size: 10pt; color: Black; font-family: Arial; }.mcl-table-ie-compatibility-ncute  { border-collapse: collapse; margin-left: auto; margin-right: auto; }
+				/*]]&gt;*/
+			</style>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <title>Risk Based Pricing Disclosure</title>
+    <style type="text/css">
+				/*&lt;![CDATA[*/
+				.rbmerged-table-format  { border-width: 0; width: 100%; border-collapse: collapse; }.rbmerged-table-ie-compatibility  { border-collapse: collapse; margin-left: auto; margin-right: auto; }@media print{.rbmerged-address  { font-size: 8pt; }}@media print{.rbmerged-body  { font-size: 7pt; }}@media print{.rbmerged-table  { font-size: 7pt; }}@media print{.rbmerged-table td { font-size: 7pt; }}@media print{.rbmerged-section-content-space  { line-height: 7pt; height: 10px; }}@media print{.rbmerged-reportsection  { font-size: 8pt; }}.rbmerged-address  { font-size: 9pt; }.rbmerged-body  { font-size: 8pt; }.rbmerged-table  { font-size: 8pt; }.rbmerged-section-content-space  { line-height: 9pt; height: 16px; }.rbmerged-reportsection  { font-size: 9pt; }.rbmerged-table  { width: 100%; }.rbmerged-cell td { vertical-align: top; }.rbmerged-cell-border td { border-top-style: solid; border-top-color: Gray; border-top-width: 1px; border-right-style: solid; border-right-color: Gray; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: Gray; border-bottom-width: 1px; border-left-style: solid; border-left-color: Gray; border-left-width: 1px; }.rbmerged-cell-border block { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.rbmerged-cell-border ul { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; }.rbmerged-cell-no-border td { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; }.rbmerged-cell-padding td { padding-top: 2px; padding-bottom: 2px; padding-left: 3px; padding-right: 3px; }.rbmerged-column-label  { background-color: silver; font-weight: bold; }.rbmerged-reportsection  { font-weight: bold; font-size: 9pt; color: white; font-family: Arial; background-color: darkcyan; }.rbmerged-section-space  { line-height: 5pt; height: 8px; }.rbmerged-list  { list-style-position: inside; margin: 0; padding-top: 0.1em; padding-bottom: 0; padding-left: 3em; padding-right: 0; }.reportbody  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.reportlabel  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.reporthyperlink  { color: blue; text-decoration: underline; }.reportsection  { font-weight: bold; font-size: 9pt; color: white; font-family: Arial; background-color: darkcyan; }.reporttitle  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.invoiceheader  { font-weight: normal; font-size: 12pt; color: black; font-family: 'Courier New', Arial; }.reportheaderlabel  { font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; background-color: lightblue; }.reportbody2  { font-size: 9pt; color: black; background-color: seashell; }.footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.reportTableBorder  { border-collapse: separate; border-right-style: groove; border-right-width: 1px; border-right-color: DarkGray; border-bottom-style: groove; border-bottom-width: 1px; border-bottom-color: DarkGray; }.reportTableBorder th, .reportTableBorder td { border-style: groove; border-width: 1px; border-color: white; border-right-color: white; border-bottom-color: white; }.reportTableBorder block { border-top-style: none; border-right-style: none; border-bottom-style: none; border-left-style: none; }.reportTableNoBorder  { border-width: 0px; }.reportTableNoBorder th, .reportTableNoBorder td { border-width: 0px; }.noWrap  { white-space: pre; }.mcl-report-section  { background-color: darkcyan; font-weight: bold; font-size: 9pt; color: white; font-family: Arial; }.mcl-report-header-label  { background-color: lightblue; font-weight: bold; font-size: 7pt; color: black; line-height: 7pt; font-family: Arial; }.mcl-report-body2  { background-color: seashell; font-size: 9pt; color: black; }.mcl-tradeline-header td { border-collapse: collapse; border-top-style: solid; border-top-color: darkcyan; border-top-width: 1px; border-right-style: solid; border-right-color: darkcyan; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: darkcyan; border-bottom-width: 1px; border-left-style: solid; border-left-color: darkcyan; border-left-width: 1px; }.mcl-section-content-width-ncute  { width: 60%; }.mcl-tu-credit-summary-label  { text-align: right; }.mcl-cell-padding td { padding-top: 2px; padding-bottom: 2px; padding-left: 2px; padding-right: 2px; }.mcl-cell-more-padding td { padding-top: 2px; padding-bottom: 5px; padding-left: 2px; padding-right: 2px; }.mcl-cell-no-padding td { padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-report-body  { font-size: 9pt; color: black; font-family: Arial, 'Arial Narrow'; }.mcl-report-label  { font-weight: bold; font-size: 8pt; color: black; font-family: Arial; }.mcl-hyperlink  { color: blue; text-decoration: underline; }.mcl-hyperlink-help  { color: blue; text-decoration: none; }.mcl-report-title  { font-size: 12pt; color: black; font-family: Arial; font-weight: bold; }.mcl-MLA-disclaimer_dagger  { font-size: 9pt; color: black; font-family: 'Arial Narrow', Arial; font-weight: bold; }.mcl-MLA-disclaimer  { font-size: 8pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-footer  { font-size: 6pt; color: black; font-family: 'Arial Narrow', Arial; }.mcl-attribute-summary-cell  { font-size: 9pt; }.mcl-checkbox  { width: 14px; height: 14px; outline-color: Black; }.mcl-report-body-ncute  { font-size: 8pt; color: Black; font-family: Arial, 'Arial Narrow'; }.mcl-cell-padding-ncute td { padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; }.mcl-cell-border-ncute td { border-top-style: solid; border-top-color: Gainsboro; border-top-width: 1px; border-right-style: solid; border-right-color: Gainsboro; border-right-width: 1px; border-bottom-style: solid; border-bottom-color: Gainsboro; border-bottom-width: 1px; border-left-style: solid; border-left-color: Gainsboro; border-left-width: 1px; }.mcl-cell-border-ncute block { border-top-style: none; border-top-width: 0; border-right-style: none; border-right-width: 0; border-bottom-style: none; border-bottom-width: 0; border-left-style: none; border-left-width: 0; padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0; }.mcl-cell-shade-ncute td { background-color: #ECECEC; }.mcl-report-label-ncute  { font-weight: bold; font-size: 10pt; color: Black; font-family: Arial; }.mcl-table-ie-compatibility-ncute  { border-collapse: collapse; margin-left: auto; margin-right: auto; }
+				/*]]&gt;*/
+			</style>
+  </head>
+  <body class="reportbody">
+    <span>
+      <span>
+        <table cellspacing="0" class="rbmerged-body rbmerged-table-format rbmerged-table-ie-compatibility">
+          <colgroup>
+            <col style="width:50%;">
+            </col>
+            <col style="width:50%;">
+            </col>
+          </colgroup>
+          <tr style="font-weight:bold;">
+            <td class="rbmerged-address">LIONSIDE FINANCIAL - TRAINING<span style="font-weight:normal;"><br />TRAINING DEPARTMENT<br />INTERNAL USE ONLY<br /></span></td>
+            <td style="text-align:right;vertical-align:top;">
+							REPORT #: 20488517<br />REFERENCE #: PF-TRAIN-0001</td>
+          </tr>
+        </table>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-body rbmerged-address" style="padding-left:6em;">
+					RETURN SERVICE REQUESTED
+					<br /><br />DENISE PRATT <br />2207 BRUSHY CREEK LOOP APT 14B<br />ROUND ROCK, TX  78664</div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <div class="rbmerged-body" style="text-align:center;font-weight:bold;">Your Credit Score and the Price You Pay for Credit</div>
+      </span>
+      <span>
+        <div class="rbmerged-section-content-space">
+        </div>
+        <table cellspacing="0" class="rbmerged-body rbmerged-table rbmerged-cell rbmerged-cell-padding rbmerged-cell-border rbmerged-table-ie-compatibility">
+          <colgroup>
+            <col style="width:17%;">
+            </col>
+            <col style="width:12%;">
+            </col>
+            <col style="width:53%;">
+            </col>
+            <col style="width:18%;">
+            </col>
+          </colgroup>
+          <thead>
+            <tr>
+              <td colspan="4" class="rbmerged-reportsection">Your Credit Score</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2" class="rbmerged-column-label">
+										Your credit score
+									</td>
+              <td style="text-align:center;font-weight:bold;">SCORE</td>
+              <td style="text-align:center;font-weight:bold;">SOURCE / MODEL</td>
+              <td style="text-align:center;font-weight:bold;">DATE</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;">528 </td>
+              <td style="text-align:center;">EQUIFAX/VANTAGESCORE 4.0 </td>
+              <td style="text-align:center;">12/04/26</td>
+            </tr>
+          </tbody>
+        </table>
+        <table cellspacing="0" class="rbmerged-body rbmerged-table rbmerged-cell rbmerged-cell-padding rbmerged-cell-border rbmerged-table-ie-compatibility">
+          <colgroup>
+            <col style="width:17%;">
+            </col>
+            <col style="width:83%;">
+            </col>
+          </colgroup>
+          <thead>
+            <tr>
+              <td colspan="2" style="border-top-style:none;border-top-width:0;border-right-style:none;border-right-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;padding-bottom:0;padding-left:0;padding-right:0;">
+                <div class="rbmerged-section-space">
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" class="rbmerged-reportsection">Understanding Your Credit Score</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rbmerged-column-label">
+													What you should know about credit scores
+												</td>
+              <td>
+													Your credit score is a number that reflects the information in your credit report.
+													<br /><br />
+													Your credit report is a record of your credit history.
+													It includes information about whether you pay your bills on time and how much you owe to creditors.
+													<br /><br />
+													Your credit score can change, depending on how your credit history changes.
+												</td>
+            </tr>
+            <tr>
+              <td class="rbmerged-column-label">
+											How we use your credit score
+										</td>
+              <td>
+											Your credit score can affect whether you can get a loan and how much you will have to pay for that loan.
+										</td>
+            </tr>
+            <tr>
+              <td class="rbmerged-column-label">
+										The range of scores
+									</td>
+              <td>EQUIFAX: Scores range from a low of 300 to a high of 850.<br /><br />
+										Generally, the higher your score, the more likely you are to be offered better credit terms.
+										</td>
+            </tr>
+            <tr>
+              <td class="rbmerged-column-label">
+											How your score compares to the scores of other consumers
+										</td>
+              <td>EQUIFAX: Your credit score ranks higher than 9 percent of U.S. consumers.</td>
+            </tr>
+            <tr>
+              <td class="rbmerged-column-label">
+											Key <span style="text-decoration:underline;">factors</span> that adversely affected your credit score
+										</td>
+              <td>EQUIFAX<ul class="rbmerged-list"><li>TOO MANY REVOLVING ACCOUNTS WITH HIGH BALANCE COMPARED TO CREDIT LIMIT.</li><li>SERIOUS DELINQUENCY, AND PUBLIC RECORD OR COLLECTION FILED.</li><li>TOO MANY BANKCARDS WITH HIGH BALANCE COMPARED TO CREDIT LIMIT.</li><li>UNPAID COLLECTIONS.</li><li>NUMBER OF INQUIRIES ADVERSELY AFFECTED THE SCORE, BUT NOT SIGNIFICANTLY</li></ul></td>
+            </tr>
+          </tbody>
+        </table>
+      </span>
+      <span>
+        <div class="rbmerged-section-space">
+        </div>
+        <table cellspacing="0" class="rbmerged-body rbmerged-table rbmerged-cell rbmerged-cell-padding rbmerged-cell-border rbmerged-table-ie-compatibility">
+          <colgroup>
+            <col style="width:17%;">
+            </col>
+            <col style="width:10%;">
+            </col>
+            <col style="width:73%;">
+            </col>
+          </colgroup>
+          <thead>
+            <tr>
+              <td colspan="3" class="rbmerged-reportsection">Checking Your Credit Report</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2" class="rbmerged-column-label">
+									What if there are mistakes in your credit report?
+								</td>
+              <td colspan="2" style="border-bottom-style:none;border-bottom-width:0;">
+									You have a right to dispute any inaccurate information in your credit report.
+									If you find mistakes on your credit report, contact the consumer reporting agency.
+									<br /><br />
+									It is a good idea to check your credit report to make sure the information it contains is accurate.
+									<br /><br /></td>
+            </tr>
+            <tr>
+              <td colspan="2" style="border-top-width:0;">
+                <table cellspacing="0">
+                  <tr>
+                    <td style="padding-left:0;border-top-width:0;border-right-width:0;border-bottom-width:0;border-left-width:0;">P.O. BOX 40417<br />COLUMBUS, OH 43240<br />800-555-0142</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td rowspan="4" class="rbmerged-column-label">
+									How can you obtain a copy of your credit report?
+								</td>
+              <td colspan="2" style="border-top-style:none;border-top-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-bottom:0;">
+									Under federal law, you have the right to obtain a free copy of your credit report from each of the
+									nationwide consumer reporting agencies once a year.
+									<br /><br />
+									To order your free annual credit report:
+									<br /><br /></td>
+            </tr>
+            <tr>
+              <td style="font-style:italic;border-top-style:none;border-top-width:0;border-right-style:none;border-right-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									By telephone:
+								</td>
+              <td style="border-top-style:none;border-top-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									Call toll-free: 1-877-322-8228
+								</td>
+            </tr>
+            <tr>
+              <td style="font-style:italic;border-top-style:none;border-top-width:0;border-right-style:none;border-right-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									On the web:
+								</td>
+              <td style="border-top-style:none;border-top-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									Visit <span style="text-decoration:underline;">www.annualcreditreport.com</span></td>
+            </tr>
+            <tr>
+              <td style="font-style:italic;border-top-style:none;border-top-width:0;border-right-style:none;border-right-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									By mail:
+								</td>
+              <td style="border-top-style:none;border-top-width:0;border-bottom-style:none;border-bottom-width:0;border-left-style:none;border-left-width:0;padding-top:0;">
+									Mail your completed Annual Credit Report Request Form
+									(which you can obtain from the Federal Trade Commission's web site at
+									<span style="text-decoration:underline;">http://www.ftc.gov/bcp/conline/include/requestformfinal.pdf</span>)
+									to:
+									<br /><br />
+									Annual Credit Report Request Service<br />
+									P.O. Box 105281<br />
+									Atlanta, GA 30348-5281
+								</td>
+            </tr>
+            <tr>
+              <td class="rbmerged-column-label">
+								How can you get more information?
+							</td>
+              <td colspan="2">For more information about credit reports and your rights under Federal law, visit the Consumer Financial Protection Bureau's web site at www.consumerfinance.gov/learnmore.</td>
+            </tr>
+          </tbody>
+        </table>
+      </span>
+      <p style="background-color:white;color:white;font:1px monospace;margin:0;padding:0;page-break-before:always;height:0;">_</p>
+    </span>
+    <span>
+      <span>
+        <div class="rbmerged-body">
+          <br />
+          <div style="font-weight:bold;text-align:center;">
+								Notice to the Home Loan Applicant
+							</div>
+          <br />
+							In connection with your application for a home loan, the lender must disclose to you the score that a
+							consumer reporting agency distributed to users and the lender used in connection with your home loan,
+							and the key factors affecting your credit scores.
+							<br /><br />
+							The credit score is a computer generated summary calculated at the time of the request and based on
+							information that a consumer reporting agency or lender has on file.
+							The scores are based on data about your credit history and payment patterns.
+							Credit scores are important because they are used to assist the lender in determining whether you will obtain a loan.
+							They may also be used to determine what interest rate you may be offered on the mortgage.
+							Credit scores can change over time, depending on your conduct, how your credit history and payment patterns change,
+							and how credit scoring technologies change.
+							<br /><br />
+							Because the score is based on information in your credit history, it is very important that you review the
+							credit-related information that is being furnished to make sure it is accurate.
+							Credit records may vary from one company to another.
+							<br /><br />
+							If you have questions about your credit score or the credit information that is furnished to you,
+							contact the consumer reporting agency at the address and telephone number provided with this notice,
+							or contact the lender, if the lender developed or generated the credit score.
+							The consumer reporting agency plays no part in the decision to take any action on the loan application
+							and is unable to provide you with specific reasons for the decision on a loan application.
+							<br /><br /><div style="text-align:center;">Your credit scores were provided by the following credit reporting agency:</div><br /><table cellspacing="0" class="rbmerged-body rbmerged-cell-no-border rbmerged-table-ie-compatibility" align="center" style="border-width:0;width:75%;text-align:left;"><colgroup><col style="width:25%;"></col><col style="width:25%;"></col><col style="width:25%;"></col></colgroup><tr style="vertical-align:top;"><td></td><td>EQUIFAX</td><td></td></tr><tr style="vertical-align:top;"><td></td><td>PO BOX 740241</td><td></td></tr><tr style="vertical-align:top;"><td></td><td>ATLANTA, GA 30374</td><td></td></tr><tr style="vertical-align:top;"><td></td><td>800-685-1111</td><td></td></tr><tr style="vertical-align:top;"><td></td><td>www.equifax.com/fcra</td><td></td></tr></table><br />
+							If you have questions concerning the terms of the loan, contact the lender.
+						</div>
+        <div class="rbmerged-section-content-space">
+        </div>
+      </span>
+    </span>
+  </body>
+</html>
+<!-- MCL_END_REPORT:RISK_BASED_PRICING_DISCLOSURE_MORTGAGE_MERGED -->
+
