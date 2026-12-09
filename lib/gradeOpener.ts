@@ -98,10 +98,13 @@ export function openerDisclaimers(compliance: { item: string; status: string }[]
  * approved one doesn't count as good.
  */
 /** 0-1 for the answer key's good / mixed / poor: the approved rebuttal = 1, partly = 1/2, none or no concern asked = 0. */
-export const rebuttalCredit = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => (r.asked_concerns === "no" ? 0 : r.used_approved === "yes" ? 1 : r.used_approved === "partly" ? 0.5 : 0);
-export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns">) => r.used_approved === "yes" && r.asked_concerns !== "no";
+export const rebuttalCredit = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns" | "rating">) =>
+  r.rating ? (r.rating === "good" ? 1 : r.rating === "mixed" ? 0.5 : 0) : r.asked_concerns === "no" ? 0 : r.used_approved === "yes" ? 1 : r.used_approved === "partly" ? 0.5 : 0;
+export const rebuttalIsGood = (r: Pick<OpenerRebuttal, "used_approved" | "asked_concerns" | "rating">) => (r.rating ? r.rating === "good" : r.used_approved === "yes" && r.asked_concerns !== "no");
 
 export type OpenerRebuttal = {
+  /** The manager's standard (good / mixed / poor), rated by the grader. Older grades don't have it. */
+  rating?: "good" | "mixed" | "poor";
   at: number | null;
   /** What the client said, in a few words. */
   objection: string;
@@ -207,8 +210,9 @@ export const OPENER_SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["at", "objection", "matched", "asked_concerns", "used_approved", "tie_down", "result", "note"],
+        required: ["at", "objection", "matched", "asked_concerns", "used_approved", "tie_down", "rating", "result", "note"],
         properties: {
+          rating: { type: "string", enum: ["good", "mixed", "poor"] },
           at: timeT,
           objection: str,
           matched: str,
@@ -265,7 +269,7 @@ RULES
 - questions: one row per item in this exact list and order: ${OPENER_QUESTIONS.join(" | ")}. asked yes/partly/no, or not_reached if the call ended before it. A question the client answered before being asked (they volunteered it) counts as yes when the rep confirmed it back (partly if the rep just let it go by unconfirmed). The middle name is no longer required. time: seconds where it was asked.
 - readbacks: one row per item in this exact list: ${OPENER_READBACKS.join(" | ")}. done = the rep repeated it back to the client to confirm (spelling the email back counts for the email).
 - compliance: one row per item in this exact list: ${OPENER_COMPLIANCE.join(" | ")}. yes = said in substance as written (the meaning must be intact: soft pull AND no effect on the score; permission to SUBMIT; permission for lenders / 3rd parties to contact by PHONE AND EMAIL; TEXT messages; the FS is part of our team). no = skipped or changed in a way that loses the meaning while the call got that far. not_reached = the call ended before it. evidence: the quote.
-- rebuttals: every time the client pushed back, stalled or hesitated ("let me think about it", "call me back", "not interested", "is this a scam", "I don't want to give my social", "talk to my spouse"...). asked_concerns: did the rep first ask "What questions or concerns do you have?" (or close to it) where the library says to -- "n/a" for questions that just need an answer. matched: the library rebuttal that fits, by its title, or "" if none does. used_approved: did they give that rebuttal (yes / partly / no -- "no" if they argued, made something up or caved). tie_down: did they end with a tie-down ("okay?", "sound good?", "fair enough?"). result: kept_going (the application continued), callback (a callback was set), lost (client left), unclear.
+- rebuttals: every real objection that called for a rebuttal -- the client pushed back, stalled or hesitated ("let me think about it", "call me back", "is this a real check?" when it's about trust, "I don't want to give my social", "not interested" or "talk to my spouse" when they're still open to talking). NOT rebuttals (leave them out): a plain informational question; a client who is extremely upset or hostile ("you guys are scammers!"), asks to be removed from the list, or is firm about ending the call -- there the rep should stay professional and let them go, and is never marked down for not rebutting. rating, the manager's standard: good = acknowledged the concern, gave an accurate and complete answer using the approved rebuttal or similar wording (exact words not needed; the meaning and all the important information must be there), confidently, and ended on a closing question or tie-down ("Sound good?", "Does that make sense?", "Okay?", "Did that answer your question?") -- and if the client was still on the fence, offered a scheduled follow-up where it fit. mixed = a reasonable effort that misses an important part of the rebuttal, doesn't fully answer the concern, or forgets the closing question. poor = avoided the objection, gave incorrect or misleading information, used the wrong rebuttal, or moved on without addressing it. Never rate a rebuttal poor just because the client still said no. asked_concerns: did the rep first ask "What questions or concerns do you have?" (or close to it) where the library says to -- "n/a" for questions that just need an answer. matched: the library rebuttal that fits, by its title, or "" if none does. used_approved: did they give that rebuttal (yes / partly / no -- "no" if they argued, made something up or caved). tie_down: did they end with a tie-down ("okay?", "sound good?", "fair enough?"). result: kept_going (the application continued), callback (a callback was set), lost (client left), unclear.
 - PERSISTENCE (the manager's rule): never just accept a stall or a "no" the first time. The rep asks what their questions or concerns are, gives the matching rebuttal, and keeps going. Only when the client gives the SAME objection a second time is it real -- then booking a set callback (or letting them go) is the right move, not a mistake.
 - let_go_early: true when the rep accepted a callback or let the client go before the client had given that same objection twice -- for example on the first "call me back" or "not interested", or without asking their concerns and giving the matching rebuttal. Not "early" when the same objection came back after a rebuttal, or when the client has no client ID or isn't the client and the rep handled it the way the library says.
 - control: two plain sentences on pace, energy and dead air. The library says to set urgency with tonality and pace when a client says they're too busy -- note if the rep did. Long silences while typing are worth one mention only if they cost the call.
@@ -310,6 +314,7 @@ export function finishOpener(raw: Record<string, unknown>): Grade {
     asked_concerns: yes(r.asked_concerns, ["yes", "no", "n/a"], "n/a") as OpenerRebuttal["asked_concerns"],
     used_approved: yes(r.used_approved, ["yes", "partly", "no"], "no") as OpenerRebuttal["used_approved"],
     tie_down: yes(r.tie_down, ["yes", "no"], "no") as OpenerRebuttal["tie_down"],
+    ...(["good", "mixed", "poor"].includes(String(r.rating)) ? { rating: String(r.rating) as "good" } : {}),
     result: yes(r.result, ["kept_going", "callback", "lost", "unclear"], "unclear") as OpenerRebuttal["result"],
     note: s(r.note),
   }));
