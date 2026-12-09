@@ -137,6 +137,10 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "ytp": 14,
    "dn": 57680,
    "two_pct": 288.4
+  },
+  "bolton": {
+   "payment": 314.39,
+   "term": 24
   }
  },
  "2": {
@@ -261,6 +265,10 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "ytp": 12,
    "dn": 49940,
    "two_pct": 249.7
+  },
+  "bolton": {
+   "payment": 276.5,
+   "term": 24
   }
  },
  "3": {
@@ -357,6 +365,10 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "ytp": 20,
    "dn": 80320,
    "two_pct": 401.6
+  },
+  "bolton": {
+   "payment": 425.23,
+   "term": 24
   }
  },
  "4": {
@@ -505,6 +517,10 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "ytp": 22,
    "dn": 86552,
    "two_pct": 432.76
+  },
+  "bolton": {
+   "payment": 455.74,
+   "term": 24
   }
  },
  "5": {
@@ -597,6 +613,10 @@ export const PREFLIGHT_KEYS: Record<string, PreflightKey> = {
    "ytp": 15,
    "dn": 59600,
    "two_pct": 298
+  },
+  "bolton": {
+   "payment": 323.79,
+   "term": 24
   }
  }
 };

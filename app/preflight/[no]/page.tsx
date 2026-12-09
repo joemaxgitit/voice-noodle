@@ -93,7 +93,7 @@ export default function PreflightExercise() {
       </Link>
       <h1 style={{ marginBottom: 4 }}>{client.name}</h1>
       <p className="muted" style={{ marginTop: 0 }}>
-        {client.city} · age {client.age} · CRM ID <b>{client.crm_id}</b>
+        {client.city} · age {client.age}
       </p>
 
       {result && (
@@ -114,16 +114,70 @@ export default function PreflightExercise() {
       <section className="card">
         <ol style={{ margin: 0, paddingLeft: 18, fontSize: 14 }}>
           <li>
-            Open <b>{client.crm_id}</b> in the CRM: build the profile from the Main and Budget tabs, and open the credit report from Documents (or{" "}
+            Build the profile from the Main and Budget tabs below, and compare everything to the{" "}
             <a href={`/api/preflight/report/${client.no}`} target="_blank" rel="noopener">
-              open it here ↗
+              credit report ↗
             </a>
-            ).
+            .
           </li>
-          <li>Work the Debt / Creditors tab below: push every unsecured debt over $100 to Yes, push No what can&rsquo;t be enrolled (joint accounts stay No until we have the other person&rsquo;s credit report), fix wrong balances and Whose, and add any debt the CRM missed.</li>
-          <li>Get the Bolton quote from the CRM&rsquo;s Bolton tab, then write your Special Notes, the story, and your preflight numbers, and hand it in.</li>
+          <li>Work the Debt / Creditors tab: push every unsecured debt over $100 to Yes, push No what can&rsquo;t be enrolled (joint accounts stay No until we have the other person&rsquo;s credit report), fix wrong balances and Whose, and add any debt the CRM missed.</li>
+          <li>Write your Special Notes, the story, and your preflight numbers, then hand it in.</li>
         </ol>
       </section>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14, marginTop: 14 }}>
+        <section className="card" style={{ fontSize: 14 }}>
+          <b>Main</b>
+          {(
+            [
+              ["Name", client.name],
+              ["Address", client.profile.address],
+              ["Date of birth", client.profile.dob],
+              ["SSN", `***-**-${client.profile.ssn_last4}`],
+              ["Phone", client.profile.phone],
+              ["Email", client.profile.email],
+              ["FICO", String(client.profile.fico)],
+            ] as [string, string][]
+          ).map(([k, v]) => (
+            <div key={k} className="row" style={{ justifyContent: "space-between", gap: 10, borderBottom: "1px solid var(--line, #eee)", padding: "3px 0" }}>
+              <span className="muted">{k}</span>
+              <span style={{ textAlign: "right" }}>{v}</span>
+            </div>
+          ))}
+        </section>
+        <section className="card" style={{ fontSize: 14 }}>
+          <b>Budget</b>
+          {(
+            [
+              ["Employer", client.profile.employer],
+              ["Job title", client.profile.title],
+              ["Employment status", client.profile.status],
+              ["Time on the job", client.profile.tenure],
+              ["Gross monthly income", client.profile.income],
+              ["Other income", client.profile.other_income],
+              ["Rent or own", client.profile.housing],
+              ["Monthly rent / mortgage", client.profile.housing_pay],
+              ["Residency", client.profile.residency],
+            ] as [string, string][]
+          ).map(([k, v]) => (
+            <div key={k} className="row" style={{ justifyContent: "space-between", gap: 10, borderBottom: "1px solid var(--line, #eee)", padding: "3px 0" }}>
+              <span className="muted">{k}</span>
+              <span style={{ textAlign: "right" }}>{v}</span>
+            </div>
+          ))}
+        </section>
+        <section className="card" style={{ fontSize: 14 }}>
+          <b>Bolton</b>
+          <div className="row" style={{ justifyContent: "space-between", padding: "3px 0", borderBottom: "1px solid var(--line, #eee)" }}>
+            <span className="muted">Monthly payment</span>
+            <span>{usd(client.bolton.payment)}</span>
+          </div>
+          <div className="row" style={{ justifyContent: "space-between", padding: "3px 0" }}>
+            <span className="muted">Term</span>
+            <span>{client.bolton.term} months</span>
+          </div>
+        </section>
+      </div>
 
       <section className="card" style={{ marginTop: 14 }}>
         <div className="row" style={{ justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

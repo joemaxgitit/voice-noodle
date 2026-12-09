@@ -1,19 +1,22 @@
 /*
-  Preflight trainer (sales): five fictional practice clients. Reps build the
-  profile in the real CRM (IDs 000001-000005), then work the Debt / Creditors
-  tab here -- the real CRM can't hold a minimum payment for a mock client --
-  and write the Special Notes and preflight numbers. Answers are checked on the
+  Preflight trainer (sales): five fictional practice clients, worked entirely
+  here (the real CRM can't hold a mock client's minimum payments): the Main and
+  Budget tabs, the Bolton quote, the credit report, a practice Debt / Creditors
+  tab, then the Special Notes and preflight numbers. Answers are checked on the
   server against lib/preflightKey.ts, which never reaches the browser.
   Rows: [debt name, type, whose, account #, push, balance, payment, credit limit],
   as the CRM starts them -- mistakes planted on purpose.
 */
 export type CrmRow = [string, string, string, string, "Yes" | "No", number, number, number];
-export type PreflightClient = { no: number; name: string; city: string; age: number; crm_id: string; rows: CrmRow[] };
+export type PreflightProfile = {
+  address: string; dob: string; phone: string; email: string; ssn_last4: string; fico: number;
+  employer: string; title: string; status: string; tenure: string; income: string; other_income: string; housing: string; housing_pay: string; residency: string;
+};
+/** profile = the CRM's Main and Budget tabs; bolton = the real quote from the Bolton tab. */
+export type PreflightClient = { no: number; name: string; city: string; age: number; crm_id: string; profile: PreflightProfile; bolton: { payment: number; term: number }; rows: CrmRow[] };
 
 /** The numbers a rep fills in, in Special Notes order. */
 export const NUMBER_FIELDS: { key: string; label: string; money?: boolean }[] = [
-  { key: "bolton_payment", label: "Bolton payment (from the CRM)", money: true },
-  { key: "bolton_term", label: "Bolton term (months)" },
   { key: "true_total", label: "True unsecured total", money: true },
   { key: "true_payment", label: "True unsecured payment", money: true },
   { key: "program_cost", label: "Bolton program cost", money: true },
@@ -306,7 +309,28 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     0,
     0
    ]
-  ]
+  ],
+  "profile": {
+   "address": "6127 Stone Haven Dr, Columbus, OH 43229",
+   "dob": "03-22-1982",
+   "phone": "614-555-0142",
+   "email": "mwebb82@example.com",
+   "ssn_last4": "2286",
+   "fico": 541,
+   "employer": "DoorDash",
+   "title": "Driver",
+   "status": "Self-employed / gig",
+   "tenure": "1 yr 5 mo",
+   "income": "$2,900",
+   "other_income": "$1,800 (spouse)",
+   "housing": "Own",
+   "housing_pay": "$1,240",
+   "residency": "U.S. Citizen"
+  },
+  "bolton": {
+   "payment": 314.39,
+   "term": 24
+  }
  },
  {
   "no": 2,
@@ -565,7 +589,28 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     0,
     0
    ]
-  ]
+  ],
+  "profile": {
+   "address": "8820 W Campbell Ave Apt 2104, Phoenix, AZ 85037",
+   "dob": "11-03-1993",
+   "phone": "602-555-0163",
+   "email": "lupe.ortiz93@example.com",
+   "ssn_last4": "7731",
+   "fico": 588,
+   "employer": "Banner Health",
+   "title": "Patient Access Rep",
+   "status": "Full-time",
+   "tenure": "1 yr 4 mo",
+   "income": "$3,150",
+   "other_income": "$0",
+   "housing": "Rent",
+   "housing_pay": "$1,395",
+   "residency": "U.S. Citizen"
+  },
+  "bolton": {
+   "payment": 276.5,
+   "term": 24
+  }
  },
  {
   "no": 3,
@@ -754,7 +799,28 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     0,
     0
    ]
-  ]
+  ],
+  "profile": {
+   "address": "9014 N Highland Ave, Tampa, FL 33604",
+   "dob": "09-14-1974",
+   "phone": "813-555-0129",
+   "email": "kim@oseicleaning.example.com",
+   "ssn_last4": "8162",
+   "fico": 512,
+   "employer": "Hillsborough Co Schools",
+   "title": "Custodian",
+   "status": "Full-time",
+   "tenure": "0 yr 5 mo",
+   "income": "$2,450",
+   "other_income": "$0",
+   "housing": "Own",
+   "housing_pay": "$1,520",
+   "residency": "U.S. Citizen"
+  },
+  "bolton": {
+   "payment": 425.23,
+   "term": 24
+  }
  },
  {
   "no": 4,
@@ -1073,7 +1139,28 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     0,
     0
    ]
-  ]
+  ],
+  "profile": {
+   "address": "2207 Brushy Creek Loop Apt 14B, Round Rock, TX 78664",
+   "dob": "07-19-1971",
+   "phone": "512-555-0186",
+   "email": "dholloway71@example.com",
+   "ssn_last4": "4417",
+   "fico": 528,
+   "employer": "St Davids Healthcare",
+   "title": "Billing Specialist",
+   "status": "Full-time",
+   "tenure": "8 yr",
+   "income": "$3,850",
+   "other_income": "$0",
+   "housing": "Rent",
+   "housing_pay": "$1,325",
+   "residency": "U.S. Citizen"
+  },
+  "bolton": {
+   "payment": 455.74,
+   "term": 24
+  }
  },
  {
   "no": 5,
@@ -1252,6 +1339,27 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     0,
     0
    ]
-  ]
+  ],
+  "profile": {
+   "address": "514 Bragg Ridge Rd, Fayetteville, NC 28303",
+   "dob": "05-30-1959",
+   "phone": "910-555-0177",
+   "email": "ray.tolliver59@example.com",
+   "ssn_last4": "5049",
+   "fico": 498,
+   "employer": "Retired (Cumberland Co Schools)",
+   "title": "Retired bus mechanic",
+   "status": "Retired",
+   "tenure": "-",
+   "income": "$1,850 (pension)",
+   "other_income": "$1,920 (Social Security)",
+   "housing": "Own (reverse mortgage)",
+   "housing_pay": "$0",
+   "residency": "U.S. Citizen"
+  },
+  "bolton": {
+   "payment": 323.79,
+   "term": 24
+  }
  }
 ];

@@ -29,8 +29,7 @@ export default function PreflightHome() {
       <div className="eyebrow">Training</div>
       <h1>Preflight practice</h1>
       <p className="muted">
-        Five practice clients, easiest first. For each one: open the client in the CRM (Main, Budget, Documents), read the credit report, then work the Debt tab here and write your Special Notes and preflight
-        numbers. The numbers and your Yes/No pushes are checked the moment you hand it in. Try as many times as you like.
+        Five practice clients, easiest first. For each one: read the Main and Budget tabs and the credit report, work the Debt tab, then write your Special Notes and preflight numbers. The numbers and your Yes/No pushes are checked the moment you hand it in. Try as many times as you like.
       </p>
       <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
         {order.map((n, i) => {
@@ -42,7 +41,7 @@ export default function PreflightHome() {
                   {i + 1}. {c.name}
                 </b>
                 <div className="muted" style={{ fontSize: 13 }}>
-                  {c.city} · age {c.age} · CRM ID {c.crm_id}
+                  {c.city} · age {c.age}
                 </div>
               </div>
               {best[n] != null ? <span className={`pill ${best[n] >= 90 ? "good" : best[n] >= 70 ? "" : "poor"}`}>Best {best[n]}%</span> : <span className="muted">Not tried</span>}

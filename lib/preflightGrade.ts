@@ -51,10 +51,6 @@ export function gradePreflight(key: PreflightKey, a: PreflightAnswers): Prefligh
   // Bolton-based numbers: from the real quote once it's in the key, else from the quote the rep read off the CRM's Bolton tab.
   const bp = key.bolton?.payment ?? num(a.numbers.bolton_payment);
   const bt = key.bolton?.term ?? num(a.numbers.bolton_term);
-  if (key.bolton) {
-    numbers.bolton_payment = near(num(a.numbers.bolton_payment) ?? NaN, key.bolton.payment, 0.5);
-    numbers.bolton_term = num(a.numbers.bolton_term) === key.bolton.term;
-  }
   if (bp !== null && bt !== null) {
     const cost = bp * bt;
     const monthly = key.numbers.minimum - bp;
