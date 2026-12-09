@@ -269,6 +269,8 @@ export default function RepShell({
             {!(data?.scripts || []).some((sc) => sc.id === loops[0]?.script_id) && group("loops", "Loops", "loop", loops)}
           </div>
 
+          {/* Every published training video for their team (lib/training.ts materials). */}
+          <div className="af-group">{item("videos", "/videos", es ? "Capacitación" : "Training", "cap", path.startsWith("/videos"))}</div>
           {/* The official scripts as PDFs, to read and print (lib/library.ts). Sales for now. */}
           {data && data.team !== "ams" && data.team !== "openers" && (
             <div className="af-group">{item("library", "/library", es ? "Biblioteca de guiones" : "Script library", "script", path.startsWith("/library"))}</div>
