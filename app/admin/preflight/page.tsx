@@ -7,6 +7,16 @@ import type { PreflightAnswers, PreflightResult } from "@/lib/preflightGrade";
 
 type Attempt = { id: string; user_id: string; client_no: number; score: number; created_at: string; answers: PreflightAnswers; result: PreflightResult };
 
+/** 7:20, or 1:05:09 past an hour. */
+const clock = (secs?: number) => {
+  if (secs == null) return null;
+  const t = Math.round(secs);
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const ss = String(t % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+};
+
 /* Every preflight attempt by the reps this manager can see: score, what was missed, and their Special Notes and story to review. */
 export default function PreflightReview() {
   const supabase = useMemo(() => createClient(), []);
@@ -27,6 +37,17 @@ export default function PreflightReview() {
       }
     })();
   }, [supabase]);
+  // Which try this was for that rep on that client (1 = first hand-in).
+  const tryNo = useMemo(() => {
+    const m = new Map<string, number>();
+    const seen = new Map<string, number>();
+    for (const a of [...(rows ?? [])].reverse()) {
+      const k = `${a.user_id}|${a.client_no}`;
+      seen.set(k, (seen.get(k) ?? 0) + 1);
+      m.set(a.id, seen.get(k)!);
+    }
+    return m;
+  }, [rows]);
   const clientName = (n: number) => PREFLIGHT_CLIENTS.find((c) => c.no === n)?.name ?? `Client ${n}`;
   return (
     <main className="shell" style={{ maxWidth: 1000 }}>
@@ -39,6 +60,12 @@ export default function PreflightReview() {
       {err && <div className="error">{err}</div>}
       {!rows && !err && <p className="muted">Loading…</p>}
       {rows?.length === 0 && <p className="muted">No attempts yet.</p>}
+      {rows && rows.length > 0 && (
+        <p className="muted" style={{ fontSize: 13 }}>
+          Time is how long they worked the client up to that hand-in, counting reading the credit report in another tab and leaving out stretches of 10+ minutes with no activity. Hand-ins
+          after the first keep adding to it, so the last one is their total time to get it right.
+        </p>
+      )}
       <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
         {rows?.map((a) => {
           const miss = a.result.rows.filter((r) => !r.ok);
@@ -50,7 +77,11 @@ export default function PreflightReview() {
                   <b>{names.get(a.user_id) ?? "…"}</b> · {clientName(a.client_no)}
                   <span className="muted"> · {new Date(a.created_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span>
                 </span>
-                <span className={`pill ${a.score >= 90 ? "good" : a.score >= 70 ? "" : "poor"}`}>{a.score}%</span>
+                <span className="row" style={{ gap: 8, alignItems: "center" }}>
+                  {clock(a.answers.active_secs) && <span className="muted" title="Time spent working this client">{clock(a.answers.active_secs)}</span>}
+                  <span className="muted" style={{ fontSize: 13 }}>try {tryNo.get(a.id)}</span>
+                  <span className={`pill ${a.score >= 90 ? "good" : a.score >= 70 ? "" : "poor"}`}>{a.score}%</span>
+                </span>
               </button>
               {open === a.id && (
                 <div style={{ marginTop: 10, fontSize: 14 }}>

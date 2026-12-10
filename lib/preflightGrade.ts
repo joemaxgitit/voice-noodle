@@ -6,6 +6,9 @@ export type PreflightAnswers = {
   numbers: Record<string, string>;
   notes: string;
   story: string;
+  /** Time spent working the client up to this hand-in (counted on the page; idle stretches left out). */
+  active_secs?: number;
+  started_at?: string;
 };
 export type RowResult = { acct: string; name: string; ok: boolean; issue?: "push" | "balance" | "extra" };
 export type PreflightResult = {

@@ -24,6 +24,8 @@ export async function POST(req: Request) {
     numbers: body.numbers ?? {},
     notes: String(body.notes ?? "").slice(0, 8000),
     story: String(body.story ?? "").slice(0, 8000),
+    active_secs: Math.max(0, Math.min(Number(body.active_secs) || 0, 24 * 3600)),
+    started_at: typeof body.started_at === "string" ? body.started_at.slice(0, 40) : undefined,
   };
   const result = gradePreflight(key, answers);
   const { data: p } = await supabase.from("profiles").select("org_id").eq("id", user.id).single();

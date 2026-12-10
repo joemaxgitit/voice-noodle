@@ -17,13 +17,15 @@ const usd = (n: number) => `$${n.toLocaleString(undefined, { maximumFractionDigi
 const TYPES = ["CreditCard", "InstallmentLoan", "Collection", "ChargeAccount", "AutoLoan", "Mortgage", "Educational"];
 const WHOSE = ["Individual", "Joint", "Authorized User", "Co-Signer", "Co-Borrower"];
 
-type Draft = { rows: CrmRow[]; numbers: Record<string, string>; notes: string; story: string };
+/** active_secs: time spent working this client (it keeps counting while they read the credit report in another tab, and stops after 10 minutes with no activity here). */
+type Draft = { rows: CrmRow[]; numbers: Record<string, string>; notes: string; story: string; active_secs?: number; started_at?: string };
+const IDLE_MS = 10 * 60_000;
 
 export default function PreflightExercise() {
   const { no } = useParams<{ no: string }>();
   const client = PREFLIGHT_CLIENTS.find((c) => String(c.no) === no);
   const draftKey = `vn-preflight-${no}`;
-  const fresh = (): Draft => ({ rows: (client?.rows ?? []).map((r) => [...r] as CrmRow), numbers: {}, notes: "", story: "" });
+  const fresh = (): Draft => ({ rows: (client?.rows ?? []).map((r) => [...r] as CrmRow), numbers: {}, notes: "", story: "", active_secs: 0, started_at: new Date().toISOString() });
   const [d, setD] = useState<Draft>(fresh);
   const [filter, setFilter] = useState<"All" | "Yes" | "No">("All");
   const [result, setResult] = useState<PreflightResult | null>(null);
@@ -40,6 +42,25 @@ export default function PreflightExercise() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draftKey]);
+  // The clock: adds the time since the last tick while they've been active here in the last 10 minutes.
+  useEffect(() => {
+    let lastActive = Date.now();
+    let lastTick = Date.now();
+    const mark = () => (lastActive = Date.now());
+    const evs = ["pointerdown", "keydown", "input", "scroll", "focus"] as const;
+    evs.forEach((e) => window.addEventListener(e, mark, { passive: true, capture: true }));
+    const t = window.setInterval(() => {
+      const now = Date.now();
+      const add = now - lastActive < IDLE_MS ? Math.min(now - lastTick, IDLE_MS) : 0;
+      lastTick = now;
+      if (add > 0) setD((x) => ({ ...x, active_secs: (x.active_secs ?? 0) + add / 1000, started_at: x.started_at ?? new Date().toISOString() }));
+    }, 5000);
+    return () => {
+      window.clearInterval(t);
+      evs.forEach((e) => window.removeEventListener(e, mark, { capture: true }));
+    };
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(draftKey, JSON.stringify(d));
@@ -74,7 +95,7 @@ export default function PreflightExercise() {
   async function handIn() {
     setBusy(true);
     setMsg("");
-    const res = await fetch("/api/preflight/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client: client!.no, ...d }) });
+    const res = await fetch("/api/preflight/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client: client!.no, ...d, active_secs: Math.round(d.active_secs ?? 0) }) });
     const j = (await res.json().catch(() => ({}))) as { result?: PreflightResult; saved?: boolean; error?: string };
     setBusy(false);
     if (!res.ok || !j.result) return setMsg(j.error || `Couldn't check it (${res.status}).`);
