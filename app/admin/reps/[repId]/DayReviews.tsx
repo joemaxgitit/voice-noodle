@@ -395,12 +395,19 @@ function Glance({ v }: { v: DayReview }) {
   return (
     <section className="card dr-glance">
       <h3 className="rx-sec-title">The day at a glance</h3>
+      <p className="dr-sub" style={{ marginBottom: 6 }}>
+        How far the day&rsquo;s conversations got, step by step.{worst > 0 ? ` Red is where most of them stopped: ${worstDrop} of ${f[worst - 1].n} never got to ${f[worst].label}.` : ""}
+      </p>
       <div className="dr-funnel">
         {f.map((s, i) => (
           <div key={s.label} className={`step${i === worst ? " drop" : ""}${i === f.length - 1 ? " last" : ""}`}>
             <div className="v">{s.n}</div>
             <div className="k">{s.label}</div>
-            {i > 0 && f[i - 1].n - s.n > 0 && <div className="lost">−{f[i - 1].n - s.n}</div>}
+            {i > 0 && f[i - 1].n - s.n > 0 && (
+              <div className="lost">
+                {f[i - 1].n - s.n} didn&rsquo;t get here
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -462,7 +469,7 @@ function Glance({ v }: { v: DayReview }) {
               ))}
             </ul>
           ) : (
-            <p className="muted dr-tight">No call reached the pitch.</p>
+            <p className="muted dr-tight">{(f.find((x) => x.label === "The Pitch")?.n ?? 0) > 0 ? "Not read for this review -- run the day again." : "No call reached the pitch."}</p>
           )}
         </div>
         <div>
@@ -477,7 +484,7 @@ function Glance({ v }: { v: DayReview }) {
               ))}
             </ul>
           ) : (
-            <p className="muted dr-tight">None set.</p>
+            <p className="muted dr-tight">{(v.score?.callbacks ?? 0) > 0 ? "Not read for this review -- run the day again." : "None set."}</p>
           )}
         </div>
       </div>
