@@ -136,7 +136,7 @@ export async function POST(request: Request) {
     voicemail: calls.filter((c) => c.quick?.kind === "voicemail").length,
     short: calls.filter((c) => c.quick?.kind === "short").length,
     enrolled: fulls.filter((c) => c.outcome === "enrolled").length,
-    callbacks: fulls.filter((c) => c.outcome === "callback").length,
+    callbacks: fulls.filter((c) => c.outcome === "callback" || c.outcome === "callback_vague").length,
     furthest: furthestIdx >= 0 ? ROADMAP[furthestIdx].label : "",
   };
   // The day as a funnel: how many full calls got at least to each step.
@@ -208,7 +208,16 @@ Rules: plain English, no jargon, no shorthand like "n=", no client names. Never 
 
   after(async () => {
     try {
-      const { data, usd } = await askJsonCost<Omit<DayReview, "day" | "calls">>([{ type: "text", text: prompt }], SCHEMA, key, "The day review", 12000);
+      const got = await askJsonCost<Record<string, unknown>>([{ type: "text", text: prompt }], SCHEMA, key, "The day review", 12000);
+      const usd = got.usd;
+      // If the answer came back wrapped ({"review": {...}}), unwrap it; an answer with no headline and no needs is a failed read, not a blank review.
+      let raw = got.data;
+      if (typeof raw.headline !== "string") {
+        const inner = Object.values(raw).find((x) => x && typeof x === "object" && !Array.isArray(x) && typeof (x as Record<string, unknown>).headline === "string");
+        if (inner) raw = inner as Record<string, unknown>;
+      }
+      if (typeof raw.headline !== "string" || !raw.headline.trim()) throw new Error(`The day review came back empty (got: ${Object.keys(raw).slice(0, 8).join(", ") || "nothing"}). Run it again.`);
+      const data = raw as unknown as Omit<DayReview, "day" | "calls">;
       const arr = <T,>(x: T[] | undefined) => (Array.isArray(x) ? x : []);
       const str = (x: unknown) => (typeof x === "string" ? x : "");
       const review: DayReview = {

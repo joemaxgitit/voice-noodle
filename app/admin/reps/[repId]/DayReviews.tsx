@@ -406,7 +406,7 @@ function Glance({ v }: { v: DayReview }) {
       </div>
       <p className="dr-sub">
         {v.score ? `${v.score.contacts} calls read: ${v.score.full} conversations, ${v.score.voicemail} voicemails, ${v.score.short} short calls. ` : ""}
-        {(v.callbacks_set?.length ?? 0) > 0 ? `${v.callbacks_set!.length} callback${v.callbacks_set!.length === 1 ? "" : "s"} set.` : ""}
+        {(v.score?.callbacks ?? 0) > 0 ? `${v.score!.callbacks} callback${v.score!.callbacks === 1 ? "" : "s"} set.` : ""}
       </p>
       {v.broke && <p className="dr-broke">{v.broke}</p>}
 
