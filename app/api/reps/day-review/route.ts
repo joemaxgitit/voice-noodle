@@ -22,8 +22,15 @@ export const maxDuration = 300;
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["headline", "story", "mood", "opening", "needs", "strength", "slipping", "per_call", "coach_now", "questions_to_ask"],
+  required: ["headline", "broke", "lost", "close_attempts", "callbacks_set", "story", "mood", "opening", "needs", "strength", "slipping", "per_call", "coach_now", "questions_to_ask"],
   properties: {
+    broke: { type: "string" },
+    lost: {
+      type: "array",
+      items: { type: "object", additionalProperties: false, required: ["n", "stage", "ended", "at", "note"], properties: { n: { type: "integer" }, stage: { type: "string" }, ended: { type: "string" }, at: { type: "string" }, note: { type: "string" } } },
+    },
+    close_attempts: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "count", "note"], properties: { n: { type: "integer" }, count: { type: "integer" }, note: { type: "string" } } } },
+    callbacks_set: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "when", "promised"], properties: { n: { type: "integer" }, when: { type: "string" }, promised: { type: "string" } } } },
     needs: {
       type: "array",
       items: {
@@ -105,10 +112,19 @@ export async function POST(request: Request) {
     if (b) bestText = `${b.call_date ?? ""}\n${digest(b as unknown as DigestRow)}`;
   }
 
+  // How far each full call got on the roadmap (index into ROADMAP; -1 = not even the opening).
+  const furthestOf = (c: Row) => {
+    const idx = ((c.grade as { emotional_arc?: { stage: string; landed: string }[] } | null)?.emotional_arc ?? [])
+      .filter((a) => a.landed !== "not_reached")
+      .map((a) => ROADMAP.findIndex((r) => r.stage.toLowerCase() === a.stage.toLowerCase()))
+      .filter((x) => x >= 0);
+    return idx.length ? Math.max(...idx) : -1;
+  };
   const list: DayReview["calls"] = calls.map((c, i) => {
     const qk = c.quick;
     const what = qk ? (qk.kind === "voicemail" ? `voicemail ${qk.score}` : SHORT_LABEL[qk.what]) : `${c.outcome ?? "call"} · SLP ${c.slp_score ?? "--"}`;
-    return { n: i + 1, id: c.id, date: c.call_date ?? null, time: c.call_time ?? null, what, kind: qk ? qk.kind : "full", outcome: qk ? null : c.outcome, slp: qk ? null : c.slp_score };
+    const f = qk ? -1 : furthestOf(c);
+    return { n: i + 1, id: c.id, date: c.call_date ?? null, time: c.call_time ?? null, what, kind: qk ? qk.kind : "full", outcome: qk ? null : c.outcome, slp: qk ? null : c.slp_score, client: c.client_label ?? null, secs: c.duration_secs ?? null, furthest: f >= 0 ? ROADMAP[f].label : null };
   });
   // The day in numbers, from the calls themselves (no AI).
   const fulls = calls.filter((c) => !c.quick);
@@ -123,6 +139,17 @@ export async function POST(request: Request) {
     callbacks: fulls.filter((c) => c.outcome === "callback").length,
     furthest: furthestIdx >= 0 ? ROADMAP[furthestIdx].label : "",
   };
+  // The day as a funnel: how many full calls got at least to each step.
+  const reach = fulls.map(furthestOf);
+  const at = (stage: string) => ROADMAP.findIndex((r) => r.stage === stage);
+  const funnel: NonNullable<DayReview["funnel"]> = [
+    { label: "Conversations", n: fulls.length },
+    { label: "Hardship", n: reach.filter((x) => x >= at("Intelligence gathering (hardship)")).length },
+    { label: "Three Options", n: reach.filter((x) => x >= at("Light at the end of the tunnel")).length },
+    { label: "The Pitch", n: reach.filter((x) => x >= at("The pitch")).length },
+    { label: "The Close", n: reach.filter((x) => x >= at("The close")).length },
+    { label: "Enrolled", n: score.enrolled },
+  ];
   const graded_through = calls.map((c) => (c.grade as { graded_at?: string } | null)?.graded_at ?? "").filter(Boolean).sort().pop() ?? null;
   const fixes = await correctionsFor(supabase, [
     ...calls.filter((c) => c.grade).map((c) => ({ id: c.id, graded_at: (c.grade as { graded_at?: string } | null)?.graded_at ?? null })),
@@ -143,6 +170,8 @@ export async function POST(request: Request) {
 REP: ${rep?.full_name ?? "the rep"}
 ${multi ? `DAYS: ${niceDay(day)} to ${niceDay(to)} (${new Set(calls.map((c) => c.call_date)).size} days with calls)` : `DAY: ${day}`}${busy ? ` (${busy} more call${busy === 1 ? " is" : "s are"} still processing and not included)` : ""}
 ${focus ? `THE MANAGER ASKED YOU TO LOOK ESPECIALLY AT: ${focus}\n` : ""}
+THE DAY AS A FUNNEL (full calls that got at least this far): ${funnel.map((f) => `${f.label} ${f.n}`).join(" -> ")}${score.callbacks ? `; ${score.callbacks} callback${score.callbacks === 1 ? "" : "s"} set` : ""}
+
 THE DAY'S CALLS, IN ORDER:
 ${lines.join("\n\n")}
 
@@ -153,6 +182,10 @@ ${multi ? `THIS REVIEW COVERS SEVERAL DAYS. Wherever the instructions below say 
 
 ` : ""}Write the day review. The manager opens it to decide what to coach tomorrow, in ten seconds:
 - headline: one plain sentence on what went wrong (or right) today.
+- broke: one plain sentence on where the day broke down -- the step in the funnel where the most conversations were lost, and why (e.g. "Six conversations, but four died at the money objection after the pitch because she rebutted instead of looping"). Never blame the leads: every lost deal is something the rep can do better.
+- lost: one row per FULL call that didn't enroll, in call order. n = the call's #number; stage = where it was lost, using one of these step names exactly: ${ROADMAP.map((r) => r.label).join(", ")}; ended = what ended it, 2-5 words ("money objection", "wants to talk to spouse", "hung up during hardship", "callback booked"); at = how far into the call it was lost, as m:ss from the times shown for that call; note = one line on what the rep did, or didn't do, at that moment. Skip voicemails and short calls.
+- close_attempts: one row per full call that reached The Pitch or later: n, count = how many times the rep clearly asked for the sale (0 if never), note = a few words (e.g. "asked once, took the first no", "never asked").
+- callbacks_set: one row per callback the rep set: n, when = the day and time agreed, or "no set time" if none was pinned down, promised = what the rep said would happen on that call, in a few words. Empty if none.
 - needs: the TWO most urgent coaching needs of the day, most urgent first -- the manager picks whichever fits the rep. Rank by how much it cost deals today, how many calls it showed up on, and how clearly the calls show it. Both must be clearly supported by today's calls: if only one is, return one. Never a need about a call that didn't reach that moment. Each: title (the behavior to change, as an instruction, a few words), why (one line: why it ranks here -- e.g. "showed up on 3 calls and cost the 46-minute deal"), moments (1-3 moments that show it, CLEAREST FIRST: n = the call's #number, at = the time inside that call as m:ss, taken from the times shown for that call above, note = what happened there in a few words; each call at most once), coach (what to coach: the replacement behavior, one or two sentences), drill (one practice exercise), check (what to listen for on the next calls to know it improved), ask (one question for the manager to ask the rep about it, in plain words). A voicemail need is about the message itself -- never coach putting the client's debts or pain on a voicemail.
 - strength: one thing the rep did well today worth protecting: text, n (the call's #number, or 0), at (m:ss inside that call, or "").
 - story: 2-4 sentences on how the day went from first call to last -- did it start well and fade, never get going, fall apart after a bad call?
@@ -175,11 +208,16 @@ Rules: plain English, no jargon, no shorthand like "n=", no client names. Never 
 
   after(async () => {
     try {
-      const { data, usd } = await askJsonCost<Omit<DayReview, "day" | "calls">>([{ type: "text", text: prompt }], SCHEMA, key, "The day review", 8000);
+      const { data, usd } = await askJsonCost<Omit<DayReview, "day" | "calls">>([{ type: "text", text: prompt }], SCHEMA, key, "The day review", 12000);
       const arr = <T,>(x: T[] | undefined) => (Array.isArray(x) ? x : []);
       const str = (x: unknown) => (typeof x === "string" ? x : "");
       const review: DayReview = {
         headline: str(data.headline),
+        broke: str(data.broke),
+        lost: arr(data.lost).filter((x) => x && x.n >= 1 && x.n <= list.length),
+        close_attempts: arr(data.close_attempts).filter((x) => x && x.n >= 1 && x.n <= list.length),
+        callbacks_set: arr(data.callbacks_set).filter((x) => x && x.n >= 1 && x.n <= list.length),
+        funnel,
         story: str(data.story),
         mood: str(data.mood),
         opening: str(data.opening),

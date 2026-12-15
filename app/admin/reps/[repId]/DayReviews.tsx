@@ -182,7 +182,8 @@ function DayView({ v, shown, ctx }: { v: DayReview; shown: Shown; ctx: Ctx }) {
           {shown.focus ? <p className="hint">Focus: {shown.focus}</p> : null}
         </div>
       </div>
-      {sc && (
+      {v.funnel && v.funnel[0].n > 0 && <Glance v={v} />}
+      {sc && !v.funnel && (
         <div className="rx-tiles">
           {tile("Contacts", sc.contacts)}
           {tile("Full calls", sc.full)}
@@ -345,12 +346,159 @@ function DayView({ v, shown, ctx }: { v: DayReview; shown: Shown; ctx: Ctx }) {
         .dr-need .lbl { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
         .dr-need.first { border-color: var(--live); }
         @media print {
+          @page { margin: 12mm 12mm 14mm; }
           body * { visibility: hidden; }
           .dr-print, .dr-print * { visibility: visible; }
-          .dr-print { position: absolute; left: 0; top: 0; width: 100%; }
+          .dr-print { position: absolute; left: 0; top: 0; width: 100%; font-size: 9.5pt; }
+          .dr-print .card, .dr-print .rx-trend, .dr-print .dr-need, .dr-print tr { break-inside: avoid; }
+          .dr-print .card { padding: 10px 12px; margin: 8px 0; border-radius: 8px; box-shadow: none; }
+          .dr-print .rx-sec-title { font-size: 10pt; margin: 0 0 6px; }
+          .dr-print .headline { font-size: 15pt; line-height: 1.25; }
+          .dr-print .fold > summary { display: none; }
+          .dr-print .fold-body { display: block !important; }
+          .dr-print .rx-grid2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+          .dr-glance { break-after: page; }
+          .dr-glance .dr-funnel .step .v { font-size: 18pt; }
+          .dr-glance table td, .dr-glance table th { padding: 4px 6px; font-size: 8.5pt; }
+          .dr-print a { color: #8a5a12 !important; }
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
       `}</style>
     </div>
+  );
+}
+
+/** "40:12" long, from seconds. */
+const mmss = (secs?: number | null) => (secs == null ? "" : `${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, "0")}`);
+
+/**
+ * The day at a glance, built for a no-deal day: the funnel (where conversations
+ * dropped out), the one-line verdict, every lost deal with where and why it
+ * ended, the close attempts and the callbacks to check tomorrow. Prints as
+ * page one.
+ */
+function Glance({ v }: { v: DayReview }) {
+  const f = v.funnel!;
+  // The biggest drop between two steps is where the day broke.
+  let worst = -1;
+  let worstDrop = 0;
+  for (let i = 1; i < f.length; i++) {
+    const d = f[i - 1].n - f[i].n;
+    if (d > worstDrop) (worst = i), (worstDrop = d);
+  }
+  const call = (n: number) => v.calls.find((c) => c.n === n);
+  const when = (n: number) => {
+    const c = call(n);
+    return c ? `${v.to && c.date ? `${niceDay(c.date)} ` : ""}${c.time ? fmtTime(c.time) : `Call #${n}`}` : `Call #${n}`;
+  };
+  const asks = v.close_attempts ?? [];
+  return (
+    <section className="card dr-glance">
+      <h3 className="rx-sec-title">The day at a glance</h3>
+      <div className="dr-funnel">
+        {f.map((s, i) => (
+          <div key={s.label} className={`step${i === worst ? " drop" : ""}${i === f.length - 1 ? " last" : ""}`}>
+            <div className="v">{s.n}</div>
+            <div className="k">{s.label}</div>
+            {i > 0 && f[i - 1].n - s.n > 0 && <div className="lost">−{f[i - 1].n - s.n}</div>}
+          </div>
+        ))}
+      </div>
+      <p className="dr-sub">
+        {v.score ? `${v.score.contacts} calls read: ${v.score.full} conversations, ${v.score.voicemail} voicemails, ${v.score.short} short calls. ` : ""}
+        {(v.callbacks_set?.length ?? 0) > 0 ? `${v.callbacks_set!.length} callback${v.callbacks_set!.length === 1 ? "" : "s"} set.` : ""}
+      </p>
+      {v.broke && <p className="dr-broke">{v.broke}</p>}
+
+      {(v.lost?.length ?? 0) > 0 && (
+        <>
+          <h4 className="dr-h4">Where each deal was lost</h4>
+          <div style={{ overflowX: "auto" }}>
+            <table className="rx-table dr-lost">
+              <thead>
+                <tr>
+                  <th>Call</th>
+                  <th>Client</th>
+                  <th>Length</th>
+                  <th>Lost at</th>
+                  <th>What ended it</th>
+                  <th>What happened</th>
+                </tr>
+              </thead>
+              <tbody>
+                {v.lost!.map((l) => {
+                  const c = call(l.n);
+                  const t = secsOf(l.at);
+                  return (
+                    <tr key={l.n}>
+                      <td style={{ whiteSpace: "nowrap" }}>{c ? <Link href={`/admin/calls/${c.id}${t !== null ? `?t=${t}` : ""}`}>{when(l.n)}</Link> : when(l.n)}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{c?.client ?? ""}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{mmss(c?.secs)}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>
+                        <b>{l.stage}</b>
+                        {l.at ? <span className="muted">, {l.at} in</span> : null}
+                      </td>
+                      <td>{l.ended}</td>
+                      <td>{l.note}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      <div className="rx-grid2" style={{ marginTop: 10 }}>
+        <div>
+          <h4 className="dr-h4">Asked for the sale</h4>
+          {asks.length ? (
+            <ul className="plain-list dr-tight">
+              {asks.map((a) => (
+                <li key={a.n}>
+                  <b>{when(a.n)}</b>: {a.count === 0 ? <span style={{ color: "var(--bad)", fontWeight: 600 }}>never asked</span> : `asked ${a.count === 1 ? "once" : `${a.count} times`}`}
+                  {a.note ? <span className="muted"> · {a.note}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted dr-tight">No call reached the pitch.</p>
+          )}
+        </div>
+        <div>
+          <h4 className="dr-h4">Callbacks to check tomorrow</h4>
+          {(v.callbacks_set?.length ?? 0) > 0 ? (
+            <ul className="plain-list dr-tight">
+              {v.callbacks_set!.map((c) => (
+                <li key={c.n}>
+                  <b>{call(c.n)?.client ?? when(c.n)}</b> · {c.when === "no set time" ? <span style={{ color: "var(--bad)", fontWeight: 600 }}>no set time</span> : c.when}
+                  {c.promised ? <span className="muted"> · {c.promised}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted dr-tight">None set.</p>
+          )}
+        </div>
+      </div>
+      <style>{`
+        .dr-funnel { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; }
+        .dr-funnel .step { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 8px; text-align: center; background: var(--ink-2); }
+        .dr-funnel .step:not(:first-child)::before { content: "›"; position: absolute; left: -7px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+        .dr-funnel .step .v { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+        .dr-funnel .step .k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+        .dr-funnel .step .lost { font-size: 11px; color: var(--muted); margin-top: 2px; }
+        .dr-funnel .step.drop { border-color: var(--bad); background: rgba(224, 104, 95, .08); }
+        .dr-funnel .step.drop .lost { color: var(--bad); font-weight: 700; }
+        .dr-funnel .step.last .v { color: var(--live); }
+        .dr-sub { margin: 0; font-size: 13px; color: var(--muted); }
+        .dr-broke { margin: 10px 0 2px; padding: 10px 12px; border-left: 4px solid var(--live); background: var(--ink-3); border-radius: 0 8px 8px 0; font-weight: 600; line-height: 1.45; }
+        .dr-h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+        .dr-lost td { vertical-align: top; font-size: 13.5px; }
+        .dr-tight { margin: 0; font-size: 13.5px; line-height: 1.5; }
+        @media (max-width: 640px) { .dr-funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dr-funnel .step::before { display: none; } }
+      `}</style>
+    </section>
   );
 }
 

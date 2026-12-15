@@ -12,13 +12,23 @@ export type DayReview = {
   per_call: { n: number; line: string }[];
   coach_now: { skill: string; drill: string }[];
   questions_to_ask: string[];
-  calls: { n: number; id: string; date?: string | null; time: string | null; what: string; kind?: "full" | "voicemail" | "short"; outcome?: string | null; slp?: number | null }[];
+  calls: { n: number; id: string; date?: string | null; time: string | null; what: string; kind?: "full" | "voicemail" | "short"; outcome?: string | null; slp?: number | null; client?: string | null; secs?: number | null; furthest?: string | null }[];
   /** v2: the top 2 coaching needs of the day, each with its clearest moments (best first). */
   needs?: DayNeed[];
   /** v2: one strength to protect. */
   strength?: { text: string; n: number | null; at: string };
   /** v2: the day in numbers, worked out from the calls (no AI). */
   score?: { contacts: number; full: number; voicemail: number; short: number; enrolled: number; callbacks: number; furthest: string };
+  /** v3: the day as a funnel, from the grades (no AI): how many calls got to each stage. */
+  funnel?: { label: string; n: number }[];
+  /** v3: one plain sentence on where the day broke down. */
+  broke?: string;
+  /** v3: each full call that didn't enroll -- where it was lost and what ended it. */
+  lost?: { n: number; stage: string; ended: string; at: string; note: string }[];
+  /** v3: the calls where the rep asked for the sale, and the ones that reached the pitch without an ask. */
+  close_attempts?: { n: number; count: number; note: string }[];
+  /** v3: every callback set today: when it was set for and what was promised. */
+  callbacks_set?: { n: number; when: string; promised: string }[];
   /** v2: the newest grade among the day's calls when the review was written (to spot re-grades since). */
   graded_through?: string | null;
 };
