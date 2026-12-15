@@ -372,6 +372,10 @@ function DayView({ v, shown, ctx }: { v: DayReview; shown: Shown; ctx: Ctx }) {
           .dr-glance .dr-funnel .step .v { font-size: 17pt; }
           .dr-glance .dr-funnel .step .k { font-size: 7pt; }
           .dr-glance .dr-funnel .step::before { display: none; }
+          .dr-glance .dr-ends .end { padding: 6px 8px; }
+          .dr-glance .dr-ends .end .v { font-size: 16pt; }
+          .dr-glance .dr-ends .end .k { font-size: 7pt; }
+          .dr-glance .dr-ends .end .t { font-size: 7.5pt; }
           .dr-glance .dr-broke { padding: 7px 10px; margin: 6px 0 2px; }
           .dr-glance .dr-h4 { margin: 9px 0 4px; font-size: 7.5pt; }
           .dr-glance table th { font-size: 7pt; padding: 3px 6px; }
@@ -402,6 +406,21 @@ function Glance({ v }: { v: DayReview }) {
     const d = f[i - 1].n - f[i].n;
     if (d > worstDrop) (worst = i), (worstDrop = d);
   }
+  // Every full call accounted for: where each sales conversation ended, the enrolled ones, and the calls that weren't sales.
+  const ends = (() => {
+    if (!v.lost) return null;
+    const order = ["Opening", "Hardship", "Create the Villain", "SuperMoney (loan offer)", "SuperMoney (no loan)", "Three Options", "The Pitch", "Credit Review", "More About Bolton", "The Close", "Contract & Compliance", "The Button Up"];
+    const by = new Map<string, number[]>();
+    for (const l of v.lost) by.set(l.stage, [...(by.get(l.stage) ?? []), l.n]);
+    const rows = [...by.entries()].sort((a, b) => (order.indexOf(a[0]) + 99) % 99 - ((order.indexOf(b[0]) + 99) % 99)).map(([label, calls]) => ({ label, calls, top: false }));
+    const most = Math.max(0, ...rows.map((r) => r.calls.length));
+    if (most > 1) rows.forEach((r) => (r.top = r.calls.length === most));
+    const won = v.calls.filter((c) => c.kind === "full" && c.outcome === "enrolled").map((c) => c.n);
+    if (won.length) rows.push({ label: "Enrolled", calls: won, top: false });
+    if (v.not_sales?.length) rows.push({ label: "Not a sales call", calls: v.not_sales.map((x) => x.n), top: false });
+    return rows.length ? rows : null;
+  })();
+  const sales = (v.lost?.length ?? 0) + v.calls.filter((c) => c.kind === "full" && c.outcome === "enrolled").length;
   const call = (n: number) => v.calls.find((c) => c.n === n);
   const when = (n: number) => {
     const c = call(n);
@@ -411,6 +430,23 @@ function Glance({ v }: { v: DayReview }) {
   return (
     <section className="card dr-glance">
       <h3 className="rx-sec-title">The day at a glance</h3>
+      {ends ? (
+        <>
+          <p className="dr-sub" style={{ marginBottom: 6 }}>
+            Where each of the day&rsquo;s {sales} sales conversation{sales === 1 ? "" : "s"} ended{(v.not_sales?.length ?? 0) > 0 ? ` (plus ${v.not_sales!.length} call${v.not_sales!.length === 1 ? "" : "s"} that weren't sales -- listed at the end)` : ""}. Red is where the most were lost.
+          </p>
+          <div className="dr-ends">
+            {ends.map((e) => (
+              <div key={e.label} className={`end${e.top ? " drop" : ""}${e.label === "Enrolled" ? " win" : ""}${e.label === "Not a sales call" ? " other" : ""}`}>
+                <div className="v">{e.calls.length}</div>
+                <div className="k">{e.label === "Enrolled" || e.label === "Not a sales call" ? e.label : `Lost at ${e.label}`}</div>
+                <div className="t">{e.calls.map((n) => when(n)).join(", ")}</div>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+      <>
       <p className="dr-sub" style={{ marginBottom: 6 }}>
         How far the day&rsquo;s conversations got, step by step.{worst > 0 ? ` Red is where most of them stopped: ${worstDrop} of ${f[worst - 1].n} never got to ${f[worst].label}.` : ""}
       </p>
@@ -427,6 +463,8 @@ function Glance({ v }: { v: DayReview }) {
           </div>
         ))}
       </div>
+      </>
+      )}
       <p className="dr-sub">
         {v.score ? `${v.score.contacts} calls read: ${v.score.full} conversations, ${v.score.voicemail} voicemails, ${v.score.short} short calls. ` : ""}
         {(v.score?.callbacks ?? 0) > 0 ? `${v.score!.callbacks} callback${v.score!.callbacks === 1 ? "" : "s"} set.` : ""}
@@ -504,6 +542,11 @@ function Glance({ v }: { v: DayReview }) {
           )}
         </div>
       </div>
+      {(v.not_sales?.length ?? 0) > 0 && (
+        <p className="dr-sub" style={{ marginTop: 10 }}>
+          <b>Not sales calls:</b> {v.not_sales!.map((x) => `${when(x.n)} (${x.what})`).join(" · ")}
+        </p>
+      )}
       <style>{`
         .dr-funnel { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; }
         .dr-funnel .step { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 8px; text-align: center; background: var(--ink-2); }
@@ -514,6 +557,15 @@ function Glance({ v }: { v: DayReview }) {
         .dr-funnel .step.drop { border-color: var(--bad); background: rgba(224, 104, 95, .08); }
         .dr-funnel .step.drop .lost { color: var(--bad); font-weight: 700; }
         .dr-funnel .step.last .v { color: var(--live); }
+        .dr-ends { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; margin: 4px 0 8px; }
+        .dr-ends .end { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px 8px; background: var(--ink-2); }
+        .dr-ends .end .v { font-size: 24px; font-weight: 800; line-height: 1; }
+        .dr-ends .end .k { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+        .dr-ends .end .t { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+        .dr-ends .end.drop { border-color: var(--bad); background: rgba(224, 104, 95, .08); }
+        .dr-ends .end.drop .v, .dr-ends .end.drop .k { color: var(--bad); }
+        .dr-ends .end.win .v { color: var(--ok); }
+        .dr-ends .end.other { border-style: dashed; }
         .dr-sub { margin: 0; font-size: 13px; color: var(--muted); }
         .dr-broke { margin: 10px 0 2px; padding: 10px 12px; border-left: 4px solid var(--live); background: var(--ink-3); border-radius: 0 8px 8px 0; font-weight: 600; line-height: 1.45; }
         .dr-h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }

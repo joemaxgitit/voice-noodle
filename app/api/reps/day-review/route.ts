@@ -22,13 +22,14 @@ export const maxDuration = 300;
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["headline", "broke", "lost", "close_attempts", "callbacks_set", "story", "mood", "opening", "needs", "strength", "slipping", "per_call", "coach_now", "questions_to_ask"],
+  required: ["headline", "broke", "lost", "not_sales", "close_attempts", "callbacks_set", "story", "mood", "opening", "needs", "strength", "slipping", "per_call", "coach_now", "questions_to_ask"],
   properties: {
     broke: { type: "string" },
     lost: {
       type: "array",
       items: { type: "object", additionalProperties: false, required: ["n", "stage", "ended", "at", "note"], properties: { n: { type: "integer" }, stage: { type: "string" }, ended: { type: "string" }, at: { type: "string" }, note: { type: "string" } } },
     },
+    not_sales: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "what"], properties: { n: { type: "integer" }, what: { type: "string" } } } },
     close_attempts: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "count", "note"], properties: { n: { type: "integer" }, count: { type: "integer" }, note: { type: "string" } } } },
     callbacks_set: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "when", "promised"], properties: { n: { type: "integer" }, when: { type: "string" }, promised: { type: "string" } } } },
     needs: {
@@ -183,7 +184,8 @@ ${multi ? `THIS REVIEW COVERS SEVERAL DAYS. Wherever the instructions below say 
 ` : ""}Write the day review. The manager opens it to decide what to coach tomorrow, in ten seconds:
 - headline: one plain sentence on what went wrong (or right) today.
 - broke: one plain sentence on where the day broke down -- the step in the funnel where the most conversations were lost, and why (e.g. "Six conversations, but four died at the money objection after the pitch because she rebutted instead of looping"). Never blame the leads: every lost deal is something the rep can do better.
-- lost: one row per FULL call that didn't enroll, in call order. n = the call's #number; stage = where it was lost, using one of these step names exactly: ${ROADMAP.map((r) => r.label).join(", ")}; ended = what ended it, 2-5 words ("money objection", "wants to talk to spouse", "hung up during hardship", "callback booked"); at = how far into the call it was lost, as m:ss from the times shown for that call; note = one line on what the rep did, or didn't do, at that moment. Skip voicemails and short calls.
+- not_sales: every FULL call that wasn't a sales conversation -- servicing a client who's already enrolled, a third party or wrong person, a call about something else. n and what (a few words, e.g. "servicing an enrolled client"). These are left out of lost.
+- lost: one row per FULL sales call that didn't enroll, in call order -- every full call must be in exactly one of: lost, not_sales, or enrolled. n = the call's #number; stage = where it was lost, using one of these step names exactly: ${ROADMAP.map((r) => r.label).join(", ")}; ended = what ended it, 2-5 words ("money objection", "wants to talk to spouse", "hung up during hardship", "callback booked"); at = how far into the call it was lost, as m:ss from the times shown for that call; note = one line on what the rep did, or didn't do, at that moment. Skip voicemails and short calls.
 - close_attempts: one row per full call that reached The Pitch or later: n, count = how many times the rep clearly asked for the sale (0 if never), note = a few words (e.g. "asked once, took the first no", "never asked").
 - callbacks_set: one row per callback the rep set: n, when = the day and time agreed, or "no set time" if none was pinned down, promised = what the rep said would happen on that call, in a few words. Empty if none.
 - needs: the TWO most urgent coaching needs of the day, most urgent first -- the manager picks whichever fits the rep. Rank by how much it cost deals today, how many calls it showed up on, and how clearly the calls show it. Both must be clearly supported by today's calls: if only one is, return one. Never a need about a call that didn't reach that moment. Each: title (the behavior to change, as an instruction, a few words), why (one line: why it ranks here -- e.g. "showed up on 3 calls and cost the 46-minute deal"), moments (1-3 moments that show it, CLEAREST FIRST: n = the call's #number, at = the time inside that call as m:ss, taken from the times shown for that call above, note = what happened there in a few words; each call at most once), coach (what to coach: the replacement behavior, one or two sentences), drill (one practice exercise), check (what to listen for on the next calls to know it improved), ask (one question for the manager to ask the rep about it, in plain words). A voicemail need is about the message itself -- never coach putting the client's debts or pain on a voicemail.
@@ -224,6 +226,7 @@ Rules: plain English, no jargon, no shorthand like "n=", no client names. Never 
         headline: str(data.headline),
         broke: str(data.broke),
         lost: arr(data.lost).filter((x) => x && x.n >= 1 && x.n <= list.length),
+        not_sales: arr(data.not_sales).filter((x) => x && x.n >= 1 && x.n <= list.length),
         close_attempts: arr(data.close_attempts).filter((x) => x && x.n >= 1 && x.n <= list.length),
         callbacks_set: arr(data.callbacks_set).filter((x) => x && x.n >= 1 && x.n <= list.length),
         funnel,

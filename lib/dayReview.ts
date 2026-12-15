@@ -25,6 +25,8 @@ export type DayReview = {
   broke?: string;
   /** v3: each full call that didn't enroll -- where it was lost and what ended it. */
   lost?: { n: number; stage: string; ended: string; at: string; note: string }[];
+  /** v3: full calls that weren't a sales conversation (servicing an enrolled client, a wrong person...). */
+  not_sales?: { n: number; what: string }[];
   /** v3: the calls where the rep asked for the sale, and the ones that reached the pitch without an ask. */
   close_attempts?: { n: number; count: number; note: string }[];
   /** v3: every callback set today: when it was set for and what was promised. */
