@@ -346,22 +346,38 @@ function DayView({ v, shown, ctx }: { v: DayReview; shown: Shown; ctx: Ctx }) {
         .dr-need .lbl { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
         .dr-need.first { border-color: var(--live); }
         @media print {
-          @page { margin: 12mm 12mm 14mm; }
+          /* No browser header/footer (date, URL, page count): margin 0 on the page, padding on the review. */
+          @page { size: letter; margin: 0; }
           body * { visibility: hidden; }
           .dr-print, .dr-print * { visibility: visible; }
-          .dr-print { position: absolute; left: 0; top: 0; width: 100%; font-size: 9.5pt; }
-          .dr-print .card, .dr-print .rx-trend, .dr-print .dr-need, .dr-print tr { break-inside: avoid; }
-          .dr-print .card { padding: 10px 12px; margin: 8px 0; border-radius: 8px; box-shadow: none; }
-          .dr-print .rx-sec-title { font-size: 10pt; margin: 0 0 6px; }
-          .dr-print .headline { font-size: 15pt; line-height: 1.25; }
+          .dr-print { position: absolute; left: 0; top: 0; width: 100%; box-sizing: border-box; padding: 11mm 12mm; margin: 0 !important; font-size: 9.5pt; line-height: 1.4; }
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          /* Let sections flow across pages; only keep small pieces whole, and never strand a heading. */
+          .dr-print .card { padding: 9px 12px; margin: 0 0 8px; border-radius: 8px; box-shadow: none; break-inside: auto; }
+          .dr-print .rx-trend, .dr-print .dr-need, .dr-print tr, .dr-print li, .dr-print .dr-funnel, .dr-print .dr-broke { break-inside: avoid; }
+          .dr-print h3, .dr-print h4, .dr-print .rx-sec-title, .dr-print .dr-h4 { break-after: avoid; }
+          .dr-print .rx-sec-title { font-size: 9.5pt; margin: 0 0 5px; }
+          .dr-print .rx-verdict { margin: 0 0 8px; padding: 10px 12px; }
+          .dr-print .headline { font-size: 14pt; line-height: 1.25; }
           .dr-print .fold > summary { display: none; }
           .dr-print .fold-body { display: block !important; }
           .dr-print .rx-grid2 { grid-template-columns: 1fr 1fr; gap: 8px; }
-          .dr-glance { break-after: page; }
-          .dr-glance .dr-funnel .step .v { font-size: 18pt; }
-          .dr-glance table td, .dr-glance table th { padding: 4px 6px; font-size: 8.5pt; }
+          .dr-print .rx-table td { padding: 4px 6px; font-size: 8.5pt; }
+          .dr-print .dr-need { padding: 9px 11px; font-size: 8.8pt; }
+          .dr-print .dr-need .lbl { margin-top: 6px; font-size: 7.5pt; }
+          .dr-print .rx-trend { padding: 4px 0 4px 10px; margin: 0 0 6px; }
+          .dr-print .rx-trend p { margin: 2px 0; }
+          .dr-glance .dr-funnel { gap: 5px; }
+          .dr-glance .dr-funnel .step { padding: 7px 4px 6px; }
+          .dr-glance .dr-funnel .step .v { font-size: 17pt; }
+          .dr-glance .dr-funnel .step .k { font-size: 7pt; }
+          .dr-glance .dr-funnel .step::before { display: none; }
+          .dr-glance .dr-broke { padding: 7px 10px; margin: 6px 0 2px; }
+          .dr-glance .dr-h4 { margin: 9px 0 4px; font-size: 7.5pt; }
+          .dr-glance table th { font-size: 7pt; padding: 3px 6px; }
+          .dr-glance .dr-tight { font-size: 8.5pt; }
           .dr-print a { color: #8a5a12 !important; }
-          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .dr-print .tr-sm, .dr-print button { display: none !important; }
         }
       `}</style>
     </div>
@@ -464,7 +480,7 @@ function Glance({ v }: { v: DayReview }) {
               {asks.map((a) => (
                 <li key={a.n}>
                   <b>{when(a.n)}</b>: {a.count === 0 ? <span style={{ color: "var(--bad)", fontWeight: 600 }}>never asked</span> : `asked ${a.count === 1 ? "once" : `${a.count} times`}`}
-                  {a.note ? <span className="muted"> · {a.note}</span> : null}
+                  {a.note && !/^(never asked|asked (once|\d+ times))[.,]?$/i.test(a.note.trim()) ? <span className="muted"> · {a.note.replace(/^(never asked|asked (once|\d+ times))[,;]?\s*/i, "")}</span> : null}
                 </li>
               ))}
             </ul>
