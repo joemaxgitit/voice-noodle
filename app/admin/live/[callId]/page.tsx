@@ -116,7 +116,10 @@ export default function ListenIn() {
     };
   }, [supabase, callId]);
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [lines.length]);
+  // Braces matter: newer Chrome returns a promise from scrollIntoView, and React would try to run it as cleanup.
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [lines.length]);
 
   function listen() {
     setAudio("connecting");
