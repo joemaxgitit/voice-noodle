@@ -863,7 +863,7 @@ export default function RoleplayAdmin() {
           <label className="field">
             <span>Difficulty</span>
             <select value={d.difficulty} onChange={(e) => set("difficulty", e.target.value as Difficulty)}>
-              {(["easy", "medium", "hard"] as const).map((x) => (
+              {(["starter", "easy", "medium", "hard"] as const).map((x) => (
                 <option key={x} value={x}>
                   {DIFFICULTY_LABEL[x]}
                 </option>

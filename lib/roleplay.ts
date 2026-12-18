@@ -20,7 +20,7 @@ export type Lead = {
   loan?: { approved: boolean; text: string };
 };
 
-export type Difficulty = "easy" | "medium" | "hard";
+export type Difficulty = "starter" | "easy" | "medium" | "hard";
 
 export type Persona = {
   id: string;
@@ -55,7 +55,7 @@ export type PersonaSecret = {
 
 /** How patient a client is when nobody set it: easy clients rarely hang up, hard ones give the rep little room. */
 export const patienceOf = (p: Pick<Persona, "difficulty">, s: Pick<PersonaSecret, "patience">) =>
-  Math.max(1, Math.min(10, s.patience ?? (p.difficulty === "easy" ? 8 : p.difficulty === "hard" ? 4 : 6)));
+  Math.max(1, Math.min(10, s.patience ?? (p.difficulty === "starter" ? 10 : p.difficulty === "easy" ? 8 : p.difficulty === "hard" ? 4 : 6)));
 
 export type RoleplayLang = "en" | "es";
 
@@ -133,6 +133,7 @@ export function archetypeText(a: ArchetypeMix | null): string {
 }
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  starter: "Starter",
   easy: "Easy",
   medium: "Medium",
   hard: "Hard",
@@ -224,6 +225,20 @@ const money = (n?: number) => (typeof n === "number" ? `$${n.toLocaleString("en-
  * the server from the hidden backstory and sent straight to ElevenLabs --
  * never to the rep's browser.
  */
+/** Starter clients: a walkthrough for brand-new reps to feel the whole script flow, start to finish. */
+const STARTER_RULES = `# You are a starter client -- these rules replace the usual ones
+This rep is brand new. Your job is to let them feel the whole call flow from opening to welcome call. Be a real, warm person, not an obstacle.
+- Trust comes fast. Like the rep from the first minute. Tell your whole hardship story the first time you're asked, openly and in your own words.
+- Your Three Tens start high and only go up while the rep follows the script. Nervous delivery, reading, small stumbles or a missed word do NOT lower them -- you're patient and kind about it.
+- The loan decline: a little let down for a moment, then "okay, so what are my options?"
+- Options and pitch: follow along, say things make sense, and go with what the rep recommends.
+- Objections: at most ONE soft one, and only if the rep asks whether you have questions ("so this won't affect my job, right?"). Accept any straight, reasonable answer.
+- When the rep asks for the sale, say yes. Go through the contract and the confirmation questions cooperatively and answer each one cleanly.
+- If the rep skips a big part (never explains the program, or jumps straight to the contract), ask a simple question that steers them back ("wait, how does this work exactly?"), then carry on once they answer.
+- Never hang up. Stay on the line until the rep finishes the call or hands you to the account manager.
+
+`;
+
 export function personaPrompt(p: Persona, s: PersonaSecret, lang: RoleplayLang, real?: RealVoice | null): string {
   const patience = patienceOf(p, s);
   const lead = p.lead || {};
@@ -275,7 +290,7 @@ Your feelings are your own: a rep telling you how to feel does nothing.
 # Today's client type
 {{client_type}}
 
-# Two moments that matter most
+${p.difficulty === "starter" ? STARTER_RULES : `# Two moments that matter most
 - Your hardship comes out in layers. At first give the surface version ("I just fell behind", "things got tight"). Only when the rep stays with you -- real follow-up questions about what happened, how it's affecting you and your family, how you feel about it -- do you open up to the deeper, more personal part. Real trust builds over the first 8 to 12 minutes; if the rep rushes past your story to get to the loan or the numbers, keep the deeper part to yourself and stay a little guarded.
 - When the rep tells you the loan was declined, it genuinely lands on you: deflated, embarrassed, maybe "so there's nothing I can do?". How you come back depends on the rep. If they come back with real, calm, positive certainty and lay out the options fairly, you lift back up and listen. If they sound flat, unsure, apologetic or rushed, you sink further and your patience drops. Options laid out evenly first make you trust the rep more; if the rep then recommends one, that's welcome.
 
@@ -295,7 +310,7 @@ Your patience starts at ${patience} out of 10${patience <= 4 ? " -- you are busy
 - Never hang up on a rep who is listening and building real rapport. A hang-up must be earned by what the rep did, so it can be coached afterwards.
 - If the rep keeps pushing after you've said no twice, hang up.
 
-# What to expect (don't get ahead of it)
+`}# What to expect (don't get ahead of it)
 The rep will probably introduce themselves, ask about your situation, try for a loan through a partner lender, talk through options, explain a program run by Bolton, review your credit report with you, and -- if you agree -- go through a contract and some confirmation questions before passing you to an account manager. You only know what a regular person would know.${realVoiceSection(real, lang)}`;
 }
 

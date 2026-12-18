@@ -25,6 +25,7 @@
 .rp-persona button { margin-top: auto; }
 
 .rp-diff { align-self: flex-start; }
+.rp-diff.starter { color: var(--tone); border-color: var(--tone); }
 .rp-diff.easy { color: var(--ok); border-color: var(--ok); }
 .rp-diff.medium { color: var(--live); border-color: var(--live); }
 .rp-diff.hard { color: var(--bad); border-color: var(--bad); }

@@ -71,7 +71,8 @@ export async function POST(request: Request) {
   try {
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    if (key && base) {
+    // Starter clients are a walkthrough for new reps: no real-call mix layered on top.
+    if (key && base && persona.difficulty !== "starter") {
       const q = new URLSearchParams({ select: "body", org_id: `eq.${orgId}`, status: "eq.approved", order: "approved_at.desc", limit: "1" });
       const r = await fetch(`${base}/rest/v1/client_archetypes?${q}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store", signal: AbortSignal.timeout(8_000) });
       const rows = r.ok ? ((await r.json()) as { body: { archetypes?: (ArchetypeMix & { clients?: number })[] } }[]) : [];
