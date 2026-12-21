@@ -18,6 +18,10 @@ export type Lead = {
   accounts?: LeadAccount[];
   notes?: string;
   loan?: { approved: boolean; text: string };
+  /** Which preflight training report (1-5) this client's file is, so the rep can open it during the call. */
+  report_no?: number;
+  /** Everything else on that report: debts the client knows about that can't go in the program. */
+  other_debts?: LeadAccount[];
 };
 
 export type Difficulty = "starter" | "easy" | "medium" | "hard";
@@ -266,6 +270,7 @@ ${s.backstory.trim()}
 
 Your debts, as on your credit report (keep these numbers consistent):
 ${debts || "- (as described above)"}
+${lead.other_debts?.length ? `Also on your credit report -- you know about these too, roughly, and answer honestly if asked:\n${lead.other_debts.map((a) => `- ${a.creditor} (${a.type}): about ${money(a.balance)}, ${a.status.toLowerCase()}`).join("\n")}\n` : ""}
 ${lead.credit_score ? `Your credit score is around ${lead.credit_score}; you only know it roughly.` : ""}
 ${lead.source ? `How you came to Lionside: ${lead.source}.` : ""}
 

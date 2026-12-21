@@ -72,6 +72,11 @@ export default function LeadCard({ name, lead, es }: { name: string; lead: Lead;
               <div className="label" style={{ margin: 0 }}>{es ? "Reporte de crédito" : "Credit report"}</div>
               {lead.credit_score ? <span className="pill">{lead.credit_score}</span> : null}
             </div>
+            {lead.report_no ? (
+              <a href={`/api/preflight/report/${lead.report_no}`} target="_blank" rel="noopener" className="btn" style={{ display: "inline-block", marginBottom: 8, textDecoration: "none" }}>
+                {es ? "Abrir el reporte de crédito completo ↗" : "Open the full credit report ↗"}
+              </a>
+            ) : null}
             <table className="rp-accounts">
               <thead>
                 <tr>
