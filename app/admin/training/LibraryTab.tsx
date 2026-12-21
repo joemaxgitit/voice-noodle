@@ -67,6 +67,7 @@ export default function LibraryTab() {
     supabase
       .from("roleplay_personas")
       .select("id, name, title")
+      .not("slug", "like", "hardship-drill%")
       .order("sort_order")
       .then(({ data }) => setPersonas((data || []) as PersonaRef[]));
   }, [loadProgress, supabase]);

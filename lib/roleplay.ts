@@ -82,6 +82,8 @@ export type RoleplayInfo = {
   previous?: string | null;
   /** The client archetype mixed into this call (from the approved set), and exactly what the voice was told. */
   archetype?: { name: string; text: string } | null;
+  /** A hardship drill: the real-call story the client was given, and its report once graded. */
+  drill?: import("@/lib/drill").DrillInfo | null;
 };
 
 /** The parts of an approved client archetype a practice client is built from (see app/api/archetypes). */

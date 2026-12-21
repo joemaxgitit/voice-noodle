@@ -64,6 +64,7 @@ import SendToRep from "./SendToRep";
 import PhoneCalls from "./PhoneCalls";
 import PhoneField from "./PhoneField";
 import CoachThis from "./CoachThis";
+import DrillReport from "../../../roleplay/DrillReport";
 import "../calls.css";
 import "../../reps/reps.css";
 import { afterOutcomes } from "@/lib/outcomes";
@@ -1197,6 +1198,11 @@ export default function CallDetail() {
             );
           }}
         />
+      )}
+      {call.source === "roleplay" && call.status === "graded" && call.roleplay?.drill?.report && (
+        <section className="card">
+          <DrillReport drill={call.roleplay.drill} first={call.roleplay.persona.split(" ")[0]} who={call.profiles?.full_name || call.rep_name || "The rep"} />
+        </section>
       )}
       {g && call.source !== "roleplay" && call.status === "graded" && (
         <div className="no-print">

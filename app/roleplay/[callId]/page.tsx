@@ -15,6 +15,7 @@ import {
   type Outcome,
   type Transcript, clockify } from "@/lib/calls";
 import { RIGHT_OUTCOME_LABEL, verdictOf, type PersonaSecret, type RoleplayInfo } from "@/lib/roleplay";
+import DrillReport from "../DrillReport";
 import "../../admin/calls/calls.css";
 import "../roleplay.css";
 
@@ -185,7 +186,9 @@ export default function PracticeResult() {
           <span className="pill busy">{row.status === "grading" ? "Grading" : "Getting the transcript"}</span>
           <p className="muted" style={{ marginBottom: 0 }}>
             {row.status === "grading"
-              ? "Grading against the script and Straight Line. This usually takes a minute or two -- this page updates by itself."
+              ? rp.drill
+                ? "Grading the drill: what came out, your follow-ups and your recap. This page updates by itself."
+                : "Grading against the script and Straight Line. This usually takes a minute or two -- this page updates by itself."
               : "Fetching the call. This page updates by itself."}
           </p>
         </div>
@@ -197,6 +200,9 @@ export default function PracticeResult() {
           <button onClick={retry} disabled={busy}>Try again</button>
         </div>
       )}
+
+      {/* ---------- a hardship drill ---------- */}
+      {row.status === "graded" && rp.drill?.report && <DrillReport drill={rp.drill} first={first} />}
 
       {/* ---------- the grade ---------- */}
       {g && row.status === "graded" && (

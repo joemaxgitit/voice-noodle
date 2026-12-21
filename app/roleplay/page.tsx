@@ -203,8 +203,13 @@ export default function Roleplay() {
     micStream.current = null;
   }
 
-  async function start(p: Persona) {
+  // A hardship drill's client is made up on the server from a real call; this stands in while it's built.
+  const drillStandIn = { id: "drill", name: es ? "Simulacro" : "Hardship drill", title: es ? "Simulacro de dificultades" : "Hardship drill", lead: {} } as unknown as Persona;
+  const isDrill = useRef(false);
+
+  async function start(p: Persona, drill = false) {
     setError("");
+    isDrill.current = drill;
     setPersona(p);
     setPhase("connecting");
     setLines([]);
@@ -235,7 +240,7 @@ export default function Roleplay() {
     const res = await fetch("/api/roleplay/start", {
       method: "POST",
       headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ personaId: p.id, lang, mode: callMode }),
+      body: JSON.stringify(drill ? { drill: true, lang } : { personaId: p.id, lang, mode: callMode }),
     }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     if (!res || !res.ok) {
@@ -246,6 +251,7 @@ export default function Roleplay() {
     }
     callId.current = body.callId;
     info.current = body.info;
+    if (drill && body.persona) setPersona({ ...drillStandIn, ...body.persona } as Persona);
 
     try {
       const { VoiceConversation } = await import("@elevenlabs/client");
@@ -401,7 +407,14 @@ export default function Roleplay() {
         <div className="rp-live">
           <div className="rp-phone">
             <div className="name">{persona.name}</div>
-            <div className="timer">{clock(elapsed) || "0:00"}</div>
+            <div className="timer" style={isDrill.current && elapsed >= 480 ? { color: "var(--ok)" } : undefined}>{clock(elapsed) || "0:00"}</div>
+            {isDrill.current && (
+              <p className="hint" style={{ margin: 0, textAlign: "center" }}>
+                {es
+                  ? "Haz preguntas de seguimiento. Apunta a 8-12 min y resume su situación antes de colgar."
+                  : "Ask follow-up questions. Aim for 8-12 min, and recap the hardship before you hang up."}
+              </p>
+            )}
             <div className={`rp-orb ${phase === "live" ? mode : ""}`}>
               {phase === "connecting"
                 ? es ? "Marcando" : "Dialing"
@@ -489,6 +502,19 @@ export default function Roleplay() {
             </p>
           )}
 
+          <div className="rp-persona" style={{ marginTop: 14, maxWidth: 620 }}>
+            <span className="pill rp-diff starter">{es ? "Simulacro" : "Drill"}</span>
+            <h3>{es ? "Simulacro de dificultades" : "Hardship drill"}</h3>
+            <div className="facts" style={{ lineHeight: 1.5 }}>
+              {es
+                ? "Un cliente real de nuestras llamadas, con otro nombre. Te da poco al principio: todo lo demás sale solo con preguntas de seguimiento sobre lo que te acaba de decir. Mantenlo hablando, resume su situación al final. 8-12 minutos; se corta a los 12."
+                : "A real client's story from our calls, with a new name. They give you a little at first -- everything else only comes out with follow-up questions on what they just told you. Keep them talking, then recap the hardship at the end. 8-12 minutes; it ends at 12."}
+            </div>
+            <button className="primary" disabled={!enabled} onClick={() => start(drillStandIn, true)}>
+              {!enabled ? (es ? "Apagadas por ahora" : "Switched off for now") : es ? "Empezar simulacro" : "Start a hardship drill"}
+            </button>
+          </div>
+
           {error && <div className="error" style={{ marginTop: 12 }}>{error}</div>}
 
           {personas.length === 0 ? (
@@ -549,7 +575,9 @@ export default function Roleplay() {
                 </span>
                 <span className="row" style={{ gap: 6 }}>
                   {h.outcome && <span className="pill">{OUTCOME_LABEL[h.outcome as Outcome] ?? h.outcome}</span>}
-                  {h.status === "graded" ? (
+                  {h.status === "graded" && h.roleplay?.drill ? (
+                    <span className={`pill ${scoreBand(h.roleplay.drill.report?.score ?? null)}`}>Drill {h.roleplay.drill.report?.score ?? "--"}</span>
+                  ) : h.status === "graded" ? (
                     <>
                       <span className={`pill ${scoreBand(h.score)}`}>Script {h.score ?? "--"}</span>
                       <span className={`pill ${scoreBand(h.slp_score)}`}>SLP {h.slp_score ?? "--"}</span>

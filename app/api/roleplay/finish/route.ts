@@ -4,6 +4,8 @@ import { failCall, log, type Supa } from "@/lib/callsServer";
 import { prepareGrade } from "@/lib/gradeCall";
 import { getConversation, requireMember, type XiConversation } from "@/lib/roleplayServer";
 import { ROLEPLAY_USD_PER_MIN_DEFAULT, type RoleplayInfo } from "@/lib/roleplay";
+import { gradeDrill } from "@/lib/drillServer";
+import { logSpend } from "@/lib/spendServer";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -95,7 +97,7 @@ async function finish(
       throw new Error("Nothing the rep said was picked up on this call. Check the microphone and try again.");
     }
 
-    const { data: row } = await supabase.from("calls").select("roleplay").eq("id", callId).single();
+    const { data: row } = await supabase.from("calls").select("roleplay, org_id, rep_id").eq("id", callId).single();
     const info = ((row?.roleplay as RoleplayInfo | null) || {}) as RoleplayInfo;
 
     const { words, seconds } = wordsOf(turns, voice, conv.metadata?.call_duration_secs);
@@ -122,6 +124,28 @@ async function finish(
 
     const key = process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error("ANTHROPIC_API_KEY is not set on the server.");
+
+    // A hardship drill gets its own grade: what came out, the follow-ups, and whether the rep kept the client talking.
+    if (info.drill?.story) {
+      await supabase.from("calls").update({ status: "grading", updated_at: new Date().toISOString() }).eq("id", callId);
+      const lines = turns.map((t) => ({ who: (t.role === "user" ? "rep" : "client") as "rep" | "client", at: Number(t.time_in_call_secs) || 0, text: (t.message || "").trim() }));
+      const report = await gradeDrill(info.drill.story, lines, seconds, key);
+      const { error: gErr } = await supabase
+        .from("calls")
+        .update({
+          status: "graded",
+          error: null,
+          roleplay: { ...info, usd, drill: { ...info.drill, report } },
+          cost: { ...cost, roleplay_secs: seconds, roleplay_usd: usd, grade_usd: report.usd ?? null, grade_usd_total: (cost.grade_usd_total || 0) + (report.usd || 0) },
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", callId);
+      if (gErr) throw new Error(`Could not save the drill grade. ${gErr.message}`);
+      if (row?.org_id) await logSpend(supabase, { org_id: row.org_id as string, kind: "grade", usd: report.usd || 0, user_id: (row.rep_id as string) || null, ref_id: callId, note: "Hardship drill grade" });
+      log("roleplay", callId, started, `drill graded: ${report.found}/${report.total} facts`);
+      return;
+    }
+
     const prep = await prepareGrade(supabase, callId, key, started);
     if (!prep.ok) throw new Error(prep.error);
     if (prep.already) return;

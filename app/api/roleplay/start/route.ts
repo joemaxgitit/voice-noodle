@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import { requireMember, signedUrl, xiKey } from "@/lib/roleplayServer";
+import { drillAgent, makeStory, pickInsight } from "@/lib/drillServer";
+import { storyText } from "@/lib/drill";
+import { logSpend } from "@/lib/spendServer";
 import { archetypeText, callModeText, type ArchetypeMix, type Persona, type RoleplayInfo, type RoleplayLang, type RoleplayMode } from "@/lib/roleplay";
 
 export const runtime = "nodejs";
+// A hardship drill builds its client from a real call first (10-30 seconds).
+export const maxDuration = 90;
 
 /**
  * Starts a practice call: checks the switch, files the call, and hands the
@@ -18,17 +23,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Practice calls are not set up on the server yet (no ElevenLabs key)." }, { status: 500 });
   }
 
-  const body = (await request.json().catch(() => ({}))) as { personaId?: string; lang?: string; mode?: string };
+  const body = (await request.json().catch(() => ({}))) as { personaId?: string; lang?: string; mode?: string; drill?: boolean };
   const mode: RoleplayMode = body.mode === "followup" ? "followup" : "first";
   const lang: RoleplayLang = body.lang === "es" ? "es" : "en";
-  if (!body.personaId) return NextResponse.json({ error: "Pick a client first." }, { status: 400 });
+  if (!body.personaId && !body.drill) return NextResponse.json({ error: "Pick a client first." }, { status: 400 });
 
   // The switch is enforced here, not just by hiding the button, so a stale
   // tab cannot keep spending after a manager turns it off.
-  const { data: org } = await supabase.from("orgs").select("roleplay_enabled").eq("id", orgId).single();
+  const { data: org } = await supabase.from("orgs").select("roleplay_enabled, roleplay_llm").eq("id", orgId).single();
   if (!org?.roleplay_enabled) {
     return NextResponse.json({ error: "Practice calls are switched off." }, { status: 403 });
   }
+
+  if (body.drill) return startDrill(supabase, userId, orgId, lang, (org.roleplay_llm as string) || "claude-haiku-5-5");
 
   const { data: personaRow, error } = await supabase
     .from("roleplay_personas")
@@ -129,6 +136,76 @@ export async function POST(request: Request) {
     return NextResponse.json({ callId: call.id, signedUrl: url, info: { ...info, archetype: null }, dynamicVariables: { call_mode: callModeText(mode, previous), client_type: clientType } });
   } catch (e) {
     await supabase.from("calls").delete().eq("id", call.id);
+    return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 502 });
+  }
+}
+
+/** A hardship drill: a real client's story from the uploaded sales calls, new names, layered for follow-up questions. */
+async function startDrill(supabase: Awaited<ReturnType<typeof requireMember>> extends infer T ? (T extends { supabase: infer S } ? S : never) : never, userId: string, orgId: string, lang: RoleplayLang, llm: string) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return NextResponse.json({ error: "ANTHROPIC_API_KEY is not set on the server." }, { status: 500 });
+  try {
+    // Don't hand a rep a story they had in their last 15 drills.
+    const { data: past } = await supabase
+      .from("calls")
+      .select("roleplay")
+      .eq("rep_id", userId)
+      .eq("source", "roleplay")
+      .not("roleplay->drill", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(15);
+    const recent = (past || []).map((r) => String((r.roleplay as RoleplayInfo | null)?.drill?.story?.source_id || "")).filter(Boolean);
+
+    const ins = await pickInsight(orgId, lang, recent);
+    const { story, usd } = await makeStory(ins, lang, key);
+    await logSpend(supabase, { org_id: orgId, kind: "roleplay", usd, user_id: userId, note: "Hardship drill: building the client" });
+    const { agentId, row } = await drillAgent(orgId, story.gender, lang, llm);
+
+    const info: RoleplayInfo = {
+      mode: "first",
+      previous: null,
+      persona: story.name,
+      persona_title: "Hardship drill",
+      lang,
+      agent_id: agentId,
+      conversation_id: null,
+      started_at: new Date().toISOString(),
+      archetype: null,
+      drill: { story, report: null },
+    };
+    const { data: scriptRow } = await supabase.from("roleplay_personas").select("script_id").eq("id", row.id).maybeSingle();
+    const { data: call, error } = await supabase
+      .from("calls")
+      .insert({
+        org_id: orgId,
+        uploaded_by: userId,
+        rep_id: userId,
+        source: "roleplay",
+        persona_id: row.id,
+        script_id: scriptRow?.script_id ?? null,
+        client_label: `Hardship drill: ${story.name}`,
+        call_date: new Date().toISOString().slice(0, 10),
+        status: "live",
+        roleplay: info,
+      })
+      .select("id")
+      .single();
+    if (error || !call) return NextResponse.json({ error: `Could not start the drill. ${error?.message ?? ""}` }, { status: 500 });
+
+    try {
+      const url = await signedUrl(agentId);
+      return NextResponse.json({
+        callId: call.id,
+        signedUrl: url,
+        info, // kept whole: the page writes it back with the conversation id
+        persona: { name: story.name, title: "Hardship drill", lead: story.lead },
+        dynamicVariables: { drill_story: storyText(story, lang) },
+      });
+    } catch (e) {
+      await supabase.from("calls").delete().eq("id", call.id);
+      throw e;
+    }
+  } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : String(e) }, { status: 502 });
   }
 }

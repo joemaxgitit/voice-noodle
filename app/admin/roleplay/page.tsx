@@ -21,6 +21,7 @@ import {
   type RightOutcome,
   type RoleplayInfo,
 } from "@/lib/roleplay";
+import { isDrillSlug } from "@/lib/drill";
 import "../calls/calls.css";
 import "../../roleplay/roleplay.css";
 
@@ -275,7 +276,8 @@ export default function RoleplayAdmin() {
       );
     }
     setOrg((o.data as Org) ?? null);
-    setPersonas((p.data || []) as Persona[]);
+    // The hardship drill's voice rows are managed by the drill itself.
+    setPersonas(((p.data || []) as Persona[]).filter((x) => !isDrillSlug(x.slug)));
     setSecrets(new Map(((s.data || []) as SecretRow[]).map((x) => [x.persona_id, x])));
     setScripts(sc.data || []);
     setCalls((c.data || []) as unknown as PracticeRow[]);
