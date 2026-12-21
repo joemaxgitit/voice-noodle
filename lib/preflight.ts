@@ -324,7 +324,7 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
    "income": "$2,900",
    "other_income": "$1,800 (spouse)",
    "housing": "Own",
-   "housing_pay": "$1,240",
+   "housing_pay": "$1,412",
    "residency": "U.S. Citizen"
   },
   "bolton": {
@@ -553,7 +553,7 @@ export const PREFLIGHT_CLIENTS: PreflightClient[] = [
     "LVNVFUNDG",
     "Collection",
     "Individual",
-    "4447960183372209",
+    "4120650183372209",
     "Yes",
     740,
     0,
