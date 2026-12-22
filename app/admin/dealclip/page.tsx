@@ -352,6 +352,24 @@ export default function DealClip() {
             Show &ldquo;If Two a Day&rdquo;
           </label>
 
+          {/* Managers only: never part of the copy for sales chat. */}
+          {ranked.length > 0 && (() => {
+            const teamDeals = ranked.reduce((a, r) => a + r.deals, 0);
+            const perDay = gone ? teamDeals / gone : 0;
+            return (
+              <div className="row" style={{ gap: 22, flexWrap: "wrap", alignItems: "baseline", margin: "12px 0 0", padding: "10px 14px", border: "1px dashed var(--line)", borderRadius: 10 }}>
+                <span className="label" style={{ margin: 0 }}>Team projection</span>
+                <span>
+                  <b style={{ fontSize: 22 }}>{round1(clipOf(teamDeals, gone, total))}</b> <span className="muted">deals by month end</span>
+                </span>
+                <span className="muted">
+                  {teamDeals} so far &middot; {perDay.toFixed(1)} a day &middot; {left} work days left
+                </span>
+                <span className="hint" style={{ margin: 0 }}>Just for managers -- not in the copy</span>
+              </div>
+            );
+          })()}
+
           <div className="rx-scroll" style={{ marginTop: 10 }}>
             <table className="rx-table dc-table">
               <thead>
