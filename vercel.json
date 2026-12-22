@@ -3,5 +3,6 @@
     "deploymentEnabled": {
       "training-round-2": false
     }
-  }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)supabase' ':(exclude)*.md'"
 }
