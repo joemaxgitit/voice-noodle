@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "training-round-2": false
+    }
+  }
+}
